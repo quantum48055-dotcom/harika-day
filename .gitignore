@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.blend1
+/tmp/
+renders/
+*.mp4
+!state/previews/**/*.mp4

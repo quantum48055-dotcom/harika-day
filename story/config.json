@@ -1,0 +1,18 @@
+{
+  "film": "Harika's Day",
+  "duration_s": 300,
+  "duration_tol_s": 2,
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "preview_resolution": [480, 270],
+  "cast": {"girl": "Harika", "dog": "Coco", "cat": "Luna"},
+  "school_sign": "Monte Video",
+  "public_cut": false,
+  "public_cut_school_sign": "Sunbeam Primary",
+  "setting": "sunny, invented neighborhood",
+  "narration_lang": "en",
+  "music": "carnatic sarali varisai, adi tala, tanpura drone",
+  "dance": "adavu-style basics",
+  "drive_dir": "MyDrive/blender/harika_day",
+  "seed": 20261212
+}

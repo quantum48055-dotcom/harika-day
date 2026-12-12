@@ -1,0 +1,81 @@
+{
+  "loop": 1,
+  "gates": {
+    "G1": {
+      "pass": true,
+      "notes": [
+        "preview engine eevee"
+      ]
+    },
+    "G2": {
+      "pass": true,
+      "pending": true,
+      "notes": [
+        "story/shots.json not written yet (loop 2)"
+      ]
+    },
+    "G3": {
+      "pass": true,
+      "pending": true,
+      "notes": [
+        "no shots rendered yet"
+      ]
+    },
+    "G4": {
+      "pass": true,
+      "notes": [
+        "visual check pending (no frames)"
+      ]
+    }
+  },
+  "gates_pass": true,
+  "categories": {
+    "story": {
+      "points": 2,
+      "notes": [
+        "beat sheet 7 beats",
+        "story/script.md pending",
+        "story/narration.json pending",
+        "story/shots.json pending",
+        "visual readability (8) pending frames"
+      ]
+    },
+    "character": {
+      "points": 0,
+      "notes": [
+        "character appeal (20) pending artifacts"
+      ]
+    },
+    "animation": {
+      "points": 0,
+      "notes": [
+        "animation (25) pending artifacts"
+      ]
+    },
+    "look": {
+      "points": 0,
+      "notes": [
+        "look (15) pending artifacts"
+      ]
+    },
+    "sound": {
+      "points": 0,
+      "notes": [
+        "sound + edit (10) pending artifacts"
+      ]
+    },
+    "code_health": {
+      "points": 10,
+      "notes": []
+    }
+  },
+  "score": 12,
+  "metrics": {
+    "film_s": null,
+    "foot_slide_cm": null,
+    "beat_offset_f": null,
+    "bike_sync_err_deg": null,
+    "lufs": null,
+    "preview_render_s": 0
+  }
+}
