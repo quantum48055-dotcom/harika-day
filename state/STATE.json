@@ -1,0 +1,12 @@
+{
+  "film": "Harika's Day",
+  "loop": 1,
+  "loop_budget": 50,
+  "phase": "P0",
+  "lock": {"loop": 1, "started_utc": "2026-12-12T23:45:24Z"},
+  "last_kept": {"loop": null, "score": 0, "commit": null},
+  "best": {"loop": null, "score": 0, "commit": null},
+  "kept_commits": [],
+  "needs_you_loops": [3, 25, 40, 50],
+  "next_hint": "loop 1 in progress"
+}
