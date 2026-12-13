@@ -1,5 +1,5 @@
 {
-  "loop": 8,
+  "loop": 9,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 42592, preview 256.7s"
+        "samples 8, max tris 42640, preview 218.1s"
       ]
     },
     "G4": {
@@ -53,7 +53,7 @@
     "animation": {
       "points": 3,
       "notes": [
-        "s06: bike_sync_err_deg 0.0, foot_to_pedal_cm 0.0, hand_to_grip_cm 2.39, unreachable frames 0"
+        "s06: bike_sync_err_deg 0.0, foot_to_pedal_cm 0.0, hand_to_grip_cm 0.12, unreachable frames 0"
       ]
     },
     "look": {
@@ -82,6 +82,6 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 256.7
+    "preview_render_s": 218.1
   }
 }

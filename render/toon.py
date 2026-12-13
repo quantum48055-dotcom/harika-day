@@ -47,6 +47,11 @@ def toon_material(name, base_hex, style, seg):
     shadow = shadow_color(base, hex_rgb(seg["shadow_tint"]), ramp_spec["shadow_mix"],
                           ramp_spec.get("shadow_max_lum_ratio", 0.8))
     high = mix(base, hex_rgb(seg["key_color"]), ramp_spec["highlight_mix"])
+    # loop 9: per-material lift toward the base colour (1.0 = flat). Lids shade flat so a closed
+    # lid reads as skin with no embossed dome rings; the visor keeps its colour in side view.
+    ov = style.get("toon_overrides", {}).get(name, {})
+    shadow = mix(shadow, base, ov.get("shadow_lift", 0.0))
+    high = mix(high, base, ov.get("highlight_lift", 0.0))
     cols = {"shadow": shadow, "base": base, "highlight": high}
     mat = bpy.data.materials.new(name)
     if bpy.app.version < (5, 0, 0):

@@ -124,7 +124,7 @@
     "all_on_head_bone": true,
     "head_bone": "head",
     "eye_radius_m": 0.0339,
-    "face_tris": 2936
+    "face_tris": 2984
   },
   "hair": {
     "objects": [
@@ -165,7 +165,7 @@
   "turnaround": "chars/out/harika_turnaround.png",
   "expression_sheet": "chars/out/harika_expressions.png",
   "expression_mean_pixel_change": {
-    "blink": 1.065,
+    "blink": 1.077,
     "A": 0.153,
     "I": 0.083,
     "U": 0.051,
@@ -173,7 +173,7 @@
     "O": 0.115,
     "smile": 0.498,
     "look left": 0.881,
-    "look right": 1.015
+    "look right": 1.019
   },
   "expression_line_art_strokes": 47
 }

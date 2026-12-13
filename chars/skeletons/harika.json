@@ -220,7 +220,13 @@
    "lid_blink_deg": 158,
    "highlight_dist": 0.9,
    "highlight_radius": 0.14,
-   "lid_radius": 1.16
+   "lid_radius": 1.16,
+   "lid_edge_phi_deg": [
+    100,
+    112
+   ],
+   "lid_edge_lam_deg": 75,
+   "note_loop9": "Loop 9: lids shade flat (style.toon_overrides.lid_harika); a lid_edge lash strip of zero width while open sits at phi 100-112 deg (lam +-75) when closed."
   },
   "brow": {
    "el_above_eye": 24,
@@ -294,9 +300,10 @@
    "pupil": "pupil",
    "mouth": "mouth",
    "brow": "hair_harika",
-   "lid": "skin_harika",
+   "lid": "lid_harika",
    "blush": "blush",
-   "nose": "skin_harika"
+   "nose": "skin_harika",
+   "lid_edge": "lid_edge"
   },
   "note_loop6": "Loop 6: visemes exaggerated so A/I/U/E/O read apart at sheet size (I wide+thin, E mid-open, U small pucker, O round); eye protrude 0.42->0.32 and highlight_dist 0.97->0.9 keep the highlight inside the head in side view."
  },
@@ -706,7 +713,15 @@
       "spine",
       "hip_L",
       "hip_R"
-     ]
+     ],
+     "thigh_blend": {
+      "left": "knee_L",
+      "right": "knee_R",
+      "max": 0.85,
+      "front_gain": 1.4,
+      "blend_x_m": 0.06,
+      "note": "Loop 9: front half follows the thighs so a seated rider's knee lifts the hem (chars/outfits.py thigh_blend)."
+     }
     },
     {
      "id": "socks",
@@ -783,7 +798,9 @@
    "el_above_deg": 1,
    "half_width_R": 0.5,
    "depth_R": 0.16,
-   "tilt_deg": 8
+   "tilt_deg": 8,
+   "thickness_R": 0.09,
+   "note_loop9": "Loop 9: own thickness (0.09 R, was 0.6 x shell) and a lifted toon material so the side view reads orange, not a black sliver."
   },
   "vent_az_deg": 28,
   "vent_radius_R": 0.035,

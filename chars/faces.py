@@ -120,7 +120,7 @@ def build_eyes(hf, fc, arm, bone, mats, coll, name):
     e = fc["eye"]
     re = e["radius_R"] * hf["R"]
     pivots, parts = [], []
-    lids_basis, lids_blink, faces = [], [], []
+    lids_basis, lids_blink, faces, edge_faces = [], [], [], []
     nu, nv = 13, 7
     for side, sgn in (("L", 1), ("R", -1)):
         surf, nrm = surface_point(hf, sgn * e["az"], e["el"])
@@ -147,9 +147,24 @@ def build_eyes(hf, fc, arm, bone, mats, coll, name):
         lids_basis += lid_verts(center, re * e.get("lid_radius", 1.16), e["lid_open_deg"], nu, nv)
         lids_blink += lid_verts(center, re * e.get("lid_radius", 1.16), e["lid_blink_deg"], nu, nv)
         faces += grid_faces(nu, nv, base)
+        # loop 9: dark lid-edge (lash) strip just outside the lid's lower edge. Zero width while
+        # open (both rows at the open edge, so nothing renders); edge_deg wide when closed.
+        if mats.get("lid_edge") is not None:
+            rr = re * e.get("lid_radius", 1.16) * 1.006
+            p0, p1 = e.get("lid_edge_phi_deg", [e["lid_blink_deg"] - 10.0, e["lid_blink_deg"]])
+            sb = len(lids_basis)
+            for row in range(2):
+                lids_basis += lid_verts(center, rr, e["lid_open_deg"], nu, 2)[nu:]
+                lids_blink += lid_verts(center, rr, p1 if row else p0, nu, 2, lam_deg=e.get("lid_edge_lam_deg", 80.0))[nu:]
+            edge_faces += grid_faces(nu, 2, sb)
         pivots.append(piv)
         parts += [white, iris, pupil, hl]
-    lids = _mesh_object(f"{name}_lids", lids_basis, faces, mats["lid"], coll)
+    lids = _mesh_object(f"{name}_lids", lids_basis, faces + edge_faces, mats["lid"], coll)
+    if edge_faces:
+        lids.data.materials.append(mats["lid_edge"])
+        for p in lids.data.polygons[len(faces):]:
+            p.material_index = 1
+            p.use_smooth = False
     lids.shape_key_add(name="Basis", from_mix=False)
     kb = lids.shape_key_add(name="blink", from_mix=False)
     kb.value = 0.0          # new keys are not guaranteed to start at 0 (5.3 starts them at 1)

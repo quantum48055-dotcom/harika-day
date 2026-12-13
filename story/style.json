@@ -113,7 +113,9 @@
   "mouth": "#8A3F38",
   "helmet_vent": "#FBF7F0",
   "helmet_strap": "#E9E6DF",
-  "helmet_visor": "#CF5636"
+  "helmet_visor": "#B24E36",
+  "lid_harika": "#C68B62",
+  "lid_edge": "#3A2419"
  },
  "outfits": {
   "home": {
@@ -310,5 +312,23 @@
   "loop": 3,
   "shot": "s06",
   "decision": "keep this look: warm toon street with soft shadows (loop 3 s06 preview). Later loops refine within it (outlines, shadow darkening), they do not change direction (no brighter/saturated push, no flat picture-book)."
+ },
+ "toon_overrides": {
+  "note": "Loop 9: per-material lift of the toon shadow/highlight toward the base colour (1.0 = flat), render/toon.py.",
+  "lid_harika": {
+   "shadow_lift": 1.0,
+   "highlight_lift": 1.0
+  },
+  "lid_edge": {
+   "shadow_lift": 1.0,
+   "highlight_lift": 1.0
+  },
+  "helmet_visor": {
+   "shadow_lift": 0.65,
+   "highlight_lift": 0.5
+  },
+  "eye_white": {
+   "shadow_lift": 0.8
+  }
  }
 }

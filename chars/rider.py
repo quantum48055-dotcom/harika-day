@@ -69,10 +69,25 @@ def seat_rider(ch, bike, lay):
 
 def pose_upper(ch, to_arm, bike, lay):
     """Lean the chest forward, keep the head upright, hands on the grips (static pose).
-    Returns the max hand-to-grip miss in cm."""
+    Loop 9: if the grips are out of reach, lean 1 deg further at a time (up to
+    rider_lean_max_extra_deg) until both arms reach. Returns (keyed bones, miss cm, lean deg)."""
+    base = lay.get("rider_lean_deg", 14.0)
+    best = None
+    for extra in range(0, int(lay.get("rider_lean_max_extra_deg", 8)) + 1):
+        keyed, miss = _pose_upper_at(ch, to_arm, bike, lay, base + extra)
+        if best is None or miss < best[1]:
+            best = (keyed, miss, base + extra)
+        if miss <= lay.get("hand_tol_cm", 0.3):
+            break
+    if best[2] != base + extra:
+        keyed, miss = _pose_upper_at(ch, to_arm, bike, lay, best[2])
+    return best
+
+
+def _pose_upper_at(ch, to_arm, bike, lay, lean_deg):
     arm = ch["rig"]
     pose = arm.pose.bones
-    lean = math.radians(lay.get("rider_lean_deg", 14.0))
+    lean = math.radians(lean_deg)
     for bn in ("chest",):
         pb = pose[bn]
         head = pb.bone.head_local.copy()
@@ -185,13 +200,13 @@ def build_rider(coll, mat_fn, bike, lay, f0, f1, fps, speed, wheel_r):
                                  lay.get("rider_helmet", True))
     pack = add_backpack(ch, mat_fn("backpack", None), coll)
     to_arm = seat_rider(ch, bike, lay)
-    upper, hand_miss = pose_upper(ch, to_arm, bike, lay)
+    upper, hand_miss, lean_used = pose_upper(ch, to_arm, bike, lay)
     _key(upper, f0)
     gear = lay.get("gear_ratio", 2.0)
     legs = pedal_legs(ch, to_arm, bike, f0, f1, fps, speed, wheel_r, gear)
     rep = ch["report"]
     info = {"rider": "factory", "outfit": rep.get("outfit", {}).get("outfit"),
             "helmet_on": bool(rep.get("helmet")), "backpack": pack.name,
-            "hand_to_grip_cm": hand_miss, **legs,
+            "hand_to_grip_cm": hand_miss, "rider_lean_deg": lean_used, **legs,
             "necklines": rep.get("outfit", {}).get("necklines")}
     return ch, info

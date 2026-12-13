@@ -124,7 +124,7 @@
     "all_on_head_bone": true,
     "head_bone": "head",
     "eye_radius_m": 0.0339,
-    "face_tris": 2936
+    "face_tris": 2984
   },
   "hair": {
     "objects": [

@@ -46,3 +46,11 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   and legs by analytic two-bone IK; pedals turn at crank = wheel ÷ gear_ratio, keyed every 2
   frames; reports foot_to_pedal_cm, hand_to_grip_cm, bike_sync_err_deg). Used by
   `shots/build_shot.py` when the shot's layout has `"rider": "factory"` (s06).
+- Loop 9: `style.toon_overrides` lifts a material's toon shadow/highlight toward its base colour
+  (`render/toon.py`; 1.0 = flat): lids (`lid_harika`) shade flat, so a closed lid has no embossed
+  rings, and a `lid_edge` lash strip in the lid mesh has zero width while open and sits at
+  `face.eye.lid_edge_phi_deg` when closed. Visor: own thickness (`helmet.visor.thickness_R`),
+  lifted darker orange, Line Art occlusion-only (all-round ink made it a black sliver in side view).
+  Hem pieces can take `thigh_blend`: the skirt front blends from the pelvis at the waist to the
+  thighs at the hem, so a seated rider's knee lifts the hem. `rider.py` leans the chest up to
+  `rider_lean_max_extra_deg` (8) further until the arm IK reaches the grips (s06: 22°, 0.12 cm).

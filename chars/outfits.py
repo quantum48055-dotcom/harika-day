@@ -337,6 +337,33 @@ def weight_all(ob, arm, bone):
     ob.parent = arm
 
 
+def thigh_blend(ob, pelvis_bone, tb, z_top, z_bot):
+    """Loop 9: front half of a skirt cone follows the thighs. Weight to the thigh bone on each
+    side grows from 0 at the waist to tb["max"] at the hem (smoothstep), times a front factor
+    (1 at the front centre line of each leg, 0 at the side seam and behind). The pelvis keeps the
+    rest, so a seated rider's raised knee lifts the hem instead of poking through it."""
+    gp = ob.vertex_groups[pelvis_bone]
+    gl = ob.vertex_groups.new(name=tb.get("left", "knee_L"))
+    gr = ob.vertex_groups.new(name=tb.get("right", "knee_R"))
+    wmax = tb.get("max", 0.85)
+    for v in ob.data.vertices:
+        x, y, z = v.co
+        t = min(1.0, max(0.0, (z_top - z) / max(1e-6, z_top - z_bot)))
+        t = t * t * (3.0 - 2.0 * t)
+        r = math.hypot(x, y) or 1.0
+        front = max(0.0, -y / r)            # 1 at the front, 0 at the sides/back
+        front = min(1.0, front * tb.get("front_gain", 1.4))
+        w = wmax * t * front
+        if w <= 1e-4:
+            continue
+        side = min(1.0, max(0.0, 0.5 + x / max(1e-6, tb.get("blend_x_m", 0.06))))
+        gp.add([v.index], 1.0 - w, "REPLACE")
+        if side > 0.0:
+            gl.add([v.index], w * side, "REPLACE")
+        if side < 1.0:
+            gr.add([v.index], w * (1.0 - side), "REPLACE")
+
+
 def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
     """outfit: geometry block from the skeleton JSON; colors: story/style.json outfits[name]."""
     name, arm, body = sk["name"], ch["rig"], ch["body"]
@@ -362,6 +389,8 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
             ob = ring_tube(f"{name}_{oname}_{piece['id']}", z_top, z_bot, r_top, r_top * piece["flare"],
                            (ey + piece["margin_m"]) / r_top, mat, coll)
             weight_all(ob, arm, piece["bone"])
+            if piece.get("thigh_blend"):
+                thigh_blend(ob, piece["bone"], piece["thigh_blend"], z_top, z_bot)
             hems.append((z_top, z_bot, r_top, r_top * piece["flare"], (ey + piece["margin_m"]) / r_top))
             sol = ob.modifiers.new("Thickness", "SOLIDIFY")
             sol.thickness = piece.get("thickness_m", 0.006)
@@ -464,14 +493,18 @@ def build_helmet(ch, sk, k, lo_raw, mat_fn, coll):
     vverts = [(hw * math.cos(math.pi * i / 16), -dp * math.sin(math.pi * i / 16), 0.0) for i in range(17)]
     vme = bpy.data.meshes.new(f"{name}_helmet_visor")
     vme.from_pydata(vverts, [], [tuple(range(16, -1, -1))])
-    vme.polygons[0].use_smooth = True
+    vme.polygons[0].use_smooth = False   # loop 9: flat plate, no smoothed rim shading
     visor_mat = mat_fn(hm.get("visor_material", hm["material"]), None) if mat_fn else None
     if visor_mat is not None:
         vme.materials.append(visor_mat)
     visor = bpy.data.objects.new(f"{name}_helmet_visor", vme)
     coll.objects.link(visor)
     vs = visor.modifiers.new("Thickness", "SOLIDIFY")
-    vs.thickness = hm["thickness_R"] * R * 0.6
+    vs.thickness = hm["visor"].get("thickness_R", hm["thickness_R"] * 0.6) * R
+    if hasattr(visor, "lineart"):
+        # loop 9: inking a 1 cm plate all round made it a black sliver in side view; the visor
+        # still hides lines behind it and reads by its darker orange against the shell
+        visor.lineart.usage = hm["visor"].get("line_art_usage", "OCCLUSION_ONLY")
     tilt = Matrix.Rotation(math.radians(hm["visor"]["tilt_deg"]), 4, "X")
     parent_to_bone(visor, arm, bone, Matrix.Translation(vp) @ tilt)
     parts.append(visor)
