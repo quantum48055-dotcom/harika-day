@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 15,
+  "loop": 16,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 15,
-    "started": "2026-12-13T05:30:14Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 14,
-    "score": 64,
-    "commit": "c67157afd0db56b5b41e5af94a1195ed91495e69"
+    "loop": 15,
+    "score": 65,
+    "commit": "92c2a89bc17512d1b5fb2dc1c162425000d71e58"
   },
   "best": {
-    "loop": 14,
-    "score": 64,
-    "commit": "c67157afd0db56b5b41e5af94a1195ed91495e69"
+    "loop": 15,
+    "score": 65,
+    "commit": "92c2a89bc17512d1b5fb2dc1c162425000d71e58"
   },
   "kept_commits": [
     {
@@ -77,6 +74,11 @@
       "loop": 14,
       "score": 64,
       "commit": "c67157afd0db56b5b41e5af94a1195ed91495e69"
+    },
+    {
+      "loop": 15,
+      "score": 65,
+      "commit": "92c2a89bc17512d1b5fb2dc1c162425000d71e58"
     }
   ],
   "needs_you_loops": [
@@ -85,6 +87,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 15 (P1, SPEC Part E): teacher + crossing guard + 3-5 seeded classmates in one factory pass, with a group turnaround. Small first items (<=5 min each): top-level README section for chars/pets.py, Luna, Coco and motion/clips; move Luna's eye dir inward so the side view shows it inside the head; close Luna's tail tip (cap) and lift sit tail elev so the tip clears the ground; foot_slide_cm sample count covers the whole trot. See PENALTIES.md.",
+  "next_hint": "Loop 16 (P2 per SPEC Part E: bedroom set). Small first items (<=5 min each): map shots.json cast names (crossing_guard -> guard, classmates -> classmate_1..4) and make run_eval.py read the cast reports without 'None' rows; lineup spacing ~1.0 m so silhouettes separate; guard sign off the head in side view. See PENALTIES.md.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
