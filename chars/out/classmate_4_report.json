@@ -1,0 +1,166 @@
+{
+  "character": "classmate_4",
+  "height_m": 1.24,
+  "height_target_m": 1.24,
+  "heads_tall": 4.45,
+  "heads_tall_target": 4.36,
+  "bones": 22,
+  "bone_names": [
+    "ankle_L",
+    "ankle_R",
+    "chest",
+    "elbow_L",
+    "elbow_R",
+    "hand_L",
+    "hand_R",
+    "head",
+    "head_top",
+    "hip_L",
+    "hip_R",
+    "knee_L",
+    "knee_R",
+    "neck",
+    "pelvis",
+    "shoulder_L",
+    "shoulder_R",
+    "spine",
+    "toe_L",
+    "toe_R",
+    "wrist_L",
+    "wrist_R"
+  ],
+  "verts": 2535,
+  "tris": 5056,
+  "zero_weight_verts_auto": 0,
+  "zero_weight_verts": 0,
+  "scale_applied": 1.0016,
+  "deform_check_m": 0.347,
+  "hand_offset_x_m": 0.379,
+  "toe_ahead_of_ankle_m": 0.14,
+  "face": {
+    "objects": {
+      "eye_pivots": [
+        "classmate_4_eye_L",
+        "classmate_4_eye_R"
+      ],
+      "lids": "classmate_4_lids",
+      "brows": "classmate_4_brows",
+      "mouth": "classmate_4_mouth",
+      "nose": "classmate_4_nose",
+      "cheeks": [
+        "classmate_4_cheek_L",
+        "classmate_4_cheek_R"
+      ],
+      "look_target": "classmate_4_look_target"
+    },
+    "parts": [
+      "4_brows",
+      "4_cheek",
+      "4_eye_hl",
+      "4_eyeball",
+      "4_iris",
+      "4_lids",
+      "4_mouth",
+      "4_nose",
+      "4_pupil"
+    ],
+    "shape_keys": {
+      "lids": [
+        "blink"
+      ],
+      "brows": [
+        "brow_raise",
+        "brow_furrow"
+      ],
+      "mouth": [
+        "A",
+        "I",
+        "U",
+        "E",
+        "O",
+        "smile"
+      ]
+    },
+    "look_at": {
+      "target": "classmate_4_look_target",
+      "constrained": [
+        "classmate_4_eye_L",
+        "classmate_4_eye_R"
+      ]
+    },
+    "line_art_usage": {
+      "classmate_4_eyeball_L": "OCCLUSION_ONLY",
+      "classmate_4_iris_L": "OCCLUSION_ONLY",
+      "classmate_4_pupil_L": "OCCLUSION_ONLY",
+      "classmate_4_eye_hl_L": "EXCLUDE",
+      "classmate_4_eyeball_R": "OCCLUSION_ONLY",
+      "classmate_4_iris_R": "OCCLUSION_ONLY",
+      "classmate_4_pupil_R": "OCCLUSION_ONLY",
+      "classmate_4_eye_hl_R": "EXCLUDE",
+      "classmate_4_lids": "OCCLUSION_ONLY",
+      "classmate_4_brows": "OCCLUSION_ONLY",
+      "classmate_4_mouth": "OCCLUSION_ONLY",
+      "classmate_4_nose": "OCCLUSION_ONLY",
+      "classmate_4_cheek_L": "EXCLUDE",
+      "classmate_4_cheek_R": "EXCLUDE"
+    },
+    "shape_key_values_at_rest": {
+      "classmate_4_lids": [
+        0.0
+      ],
+      "classmate_4_brows": [
+        0.0,
+        0.0
+      ],
+      "classmate_4_mouth": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "all_on_head_bone": true,
+    "head_bone": "head",
+    "eye_radius_m": 0.0341,
+    "face_tris": 2984
+  },
+  "hair": {
+    "objects": [
+      "classmate_4_hair"
+    ],
+    "tris": 5120,
+    "on_head_bone": true,
+    "fringe_el_deg": 48.4,
+    "brow_top_el_deg": 27
+  },
+  "outfit": {
+    "outfit": "school_trousers",
+    "body_hidden_verts": {
+      "trousers": 819
+    },
+    "objects": [
+      "classmate_4_school_trousers_shirt",
+      "classmate_4_school_trousers_trousers",
+      "classmate_4_school_trousers_shoes"
+    ],
+    "tris": 5016,
+    "deformed_by_rig": true,
+    "colors": {
+      "shirt": "#FFFFFF",
+      "shoes": "#3B2F2A",
+      "trousers": "#2B3A55"
+    },
+    "hand_clip_verts": 0,
+    "necklines": {
+      "shirt": {
+        "edge_z_min": 0.8575,
+        "edge_z_max": 0.881,
+        "depth_m": 0.0235
+      }
+    }
+  },
+  "turnaround": "chars/out/cast_lineup.png",
+  "turnaround_note": "cast lineup rows: front, 3/4, side, back"
+}

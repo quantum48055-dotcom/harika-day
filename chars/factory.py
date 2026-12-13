@@ -210,6 +210,12 @@ def deform_check(body, arm, bone="shoulder_L", deg=60.0):
 
 def build_character(name, coll, mat_fn=None, outfit=None, helmet=False):
     sk = load_skeleton(name)
+    if mat_fn is not None and sk.get("palette"):
+        # loop 15: cast skeletons carry their own colours (skin, hair, lids) by material name
+        base_fn, pal_sk = mat_fn, sk["palette"]
+
+        def mat_fn(mname, hexv):
+            return base_fn(mname, hexv or pal_sk.get(mname))
     skel, names = skeleton_mesh(sk, coll)
     sub = skel.modifiers.new("Smooth", "SUBSURF")
     sub.levels = sub.render_levels = sk.get("subsurf_levels", 2)
@@ -263,7 +269,8 @@ def build_character(name, coll, mat_fn=None, outfit=None, helmet=False):
     outfit = outfit or sk.get("default_outfit")
     if outfit and outfit in sk.get("outfits", {}):
         from story import story_io
-        colors = story_io.load("style.json")["outfits"][outfit]["colors"]
+        # loop 15: a cast outfit may carry its own colours; else story/style.json outfits.<name>
+        colors = sk["outfits"][outfit].get("colors") or story_io.load("style.json")["outfits"][outfit]["colors"]
         report["outfit"] = outfits.build_outfit({"rig": arm, "body": body, "k": k, "lo_raw": lo_raw}, sk,
                                                 dict(sk["outfits"][outfit], name=outfit), colors, mat_fn, coll)
     if helmet:

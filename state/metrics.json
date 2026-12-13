@@ -1,5 +1,5 @@
 {
-  "loop": 14,
+  "loop": 15,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,15 +18,21 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 48594, preview 220.1s"
+        "samples 8, max tris 48594, preview 252.8s"
       ]
     },
     "G4": {
       "pass": true,
       "notes": [
         "s06: Coco stays on the footpath",
+        "classmate_1_report.json shirt: neckline scoop depth 0.0274 m (<= 0.045)",
+        "classmate_2_report.json shirt: neckline scoop depth 0.025 m (<= 0.045)",
+        "classmate_3_report.json shirt: neckline scoop depth 0.0283 m (<= 0.045)",
+        "classmate_4_report.json shirt: neckline scoop depth 0.0235 m (<= 0.045)",
+        "guard_report.json shirt: neckline scoop depth 0.0097 m (<= 0.045)",
         "harika_report.json kurta: neckline scoop depth 0.0274 m (<= 0.045)",
         "harika_report_school_helmet.json shirt: neckline scoop depth 0.0274 m (<= 0.045)",
+        "teacher_report.json blouse: neckline scoop depth 0.0142 m (<= 0.045)",
         "visual check: see contact sheets"
       ]
     }
@@ -43,10 +49,34 @@
     "character": {
       "points": 7,
       "notes": [
+        "None: height None m, None heads, None bones, zero-weight None, deform None m, turnaround no",
+        "None: face pending",
+        "None: hair/outfit pending",
+        "None: helmet + school outfit pending",
+        "classmate_1: height 1.329 m, 4.7 heads, 22 bones, zero-weight 0, deform 0.37 m, turnaround yes",
+        "classmate_1 face: parts ['1_brows', '1_cheek', '1_eye_hl', '1_eyeball', '1_iris', '1_lids', '1_mouth', '1_nose', '1_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_1 hair 3 parts on head bone True, fringe 37.3 deg vs brow top 27 deg; outfit school 5 pieces, rig-deformed True, colours match style True",
+        "classmate_1: helmet + school outfit pending",
+        "classmate_2: height 1.321 m, 4.69 heads, 22 bones, zero-weight 0, deform 0.372 m, turnaround yes",
+        "classmate_2 face: parts ['2_brows', '2_cheek', '2_eye_hl', '2_eyeball', '2_iris', '2_lids', '2_mouth', '2_nose', '2_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_2 hair 1 parts on head bone True, fringe 42.9 deg vs brow top 27 deg; outfit school_trousers 3 pieces, rig-deformed True, colours match style False",
+        "classmate_2: helmet + school outfit pending",
+        "classmate_3: height 1.271 m, 4.53 heads, 22 bones, zero-weight 0, deform 0.354 m, turnaround yes",
+        "classmate_3 face: parts ['3_brows', '3_cheek', '3_eye_hl', '3_eyeball', '3_iris', '3_lids', '3_mouth', '3_nose', '3_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_3 hair 1 parts on head bone True, fringe 31.6 deg vs brow top 27 deg; outfit school 5 pieces, rig-deformed True, colours match style True",
+        "classmate_3: helmet + school outfit pending",
+        "classmate_4: height 1.24 m, 4.45 heads, 22 bones, zero-weight 0, deform 0.347 m, turnaround yes",
+        "classmate_4 face: parts ['4_brows', '4_cheek', '4_eye_hl', '4_eyeball', '4_iris', '4_lids', '4_mouth', '4_nose', '4_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_4 hair 1 parts on head bone True, fringe 48.4 deg vs brow top 27 deg; outfit school_trousers 3 pieces, rig-deformed True, colours match style False",
+        "classmate_4: helmet + school outfit pending",
         "coco: height 0.6 m, 3.11 heads, 24 bones, zero-weight 0, deform None m, turnaround yes",
         "coco: face pending",
         "coco: hair/outfit pending",
         "coco: helmet + school outfit pending",
+        "guard: height 1.7 m, 6.2 heads, 22 bones, zero-weight 0, deform 0.494 m, turnaround yes",
+        "guard face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no",
+        "guard hair 1 parts on head bone True, fringe 46 deg vs brow top 27 deg; outfit guard 5 pieces, rig-deformed True, colours match style False",
+        "guard: helmet + school outfit pending",
         "harika: height 1.28 m, 4.62 heads, 22 bones, zero-weight 0, deform 0.357 m, turnaround yes",
         "harika face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet yes",
         "harika hair 3 parts on head bone True, fringe 36 deg vs brow top 27 deg; outfit home 4 pieces, rig-deformed True, colours match style True",
@@ -55,6 +85,10 @@
         "luna: face pending",
         "luna: hair/outfit pending",
         "luna: helmet + school outfit pending",
+        "teacher: height 1.62 m, 6.02 heads, 22 bones, zero-weight 0, deform 0.464 m, turnaround yes",
+        "teacher face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no",
+        "teacher hair 3 parts on head bone True, fringe 40 deg vs brow top 27 deg; outfit teacher 3 pieces, rig-deformed True, colours match style False",
+        "teacher: helmet + school outfit pending",
         "appeal (dance/evening outfits, other cast, on-model in shots) pending: Evaluator scores the rest"
       ]
     },
@@ -90,6 +124,6 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 220.1
+    "preview_render_s": 252.8
   }
 }

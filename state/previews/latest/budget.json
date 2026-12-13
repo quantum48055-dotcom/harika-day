@@ -3,7 +3,7 @@
     "s06": {
       "eevee_samples": 8,
       "tris": 48594,
-      "preview_render_s": 220.1,
+      "preview_render_s": 252.8,
       "frames_rendered": 40,
       "res": [
         480,
@@ -15,5 +15,5 @@
   },
   "eevee_samples": 8,
   "max_tris": 48594,
-  "preview_render_s": 220.1
+  "preview_render_s": 252.8
 }

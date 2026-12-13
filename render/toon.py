@@ -49,7 +49,9 @@ def toon_material(name, base_hex, style, seg):
     high = mix(base, hex_rgb(seg["key_color"]), ramp_spec["highlight_mix"])
     # loop 9: per-material lift toward the base colour (1.0 = flat). Lids shade flat so a closed
     # lid reads as skin with no embossed dome rings; the visor keeps its colour in side view.
-    ov = style.get("toon_overrides", {}).get(name, {})
+    ovs = style.get("toon_overrides", {})
+    # loop 15: cast lids (lid_<name>) shade flat like Harika's
+    ov = ovs.get(name) or (ovs.get("lid_harika", {}) if name.startswith("lid_") else {})
     shadow = mix(shadow, base, ov.get("shadow_lift", 0.0))
     high = mix(high, base, ov.get("highlight_lift", 0.0))
     cols = {"shadow": shadow, "base": base, "highlight": high}

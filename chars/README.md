@@ -93,3 +93,11 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   head counter-pitch, tail chain angles + sway). Note: the Skin root bone `hips` runs from a dummy
   head to the hips joint; pivot on its tail. `pets.py luna --turnaround` / `--poses` render
   `out/luna_turnaround.png` and `out/luna_poses.png` (stand, sit, stretch, tail wave x2).
+- Loop 15 `cast.py`: teacher, crossing guard and four seeded classmates (seed 15) derived from
+  `harika.json` (`derive`: body below z 0.97 stretched by `fz`, joint x by `wx`, radii by `wr`; head
+  ball moved with the neck so face/hair/helmet blocks stay valid; outfit cuts/necklines/hem z mapped
+  the same way). Skeletons carry `palette` (skin/hair/lid colours, read by `factory.build_character`)
+  and per-outfit `colors` (else `style.json` outfits). Waist cuts sit at z ≥ 0.63 with the hip bones
+  in the shell (at 0.60 the cut ran along the pelvis/hip bone border and left a ragged edge); trousers
+  include the spine bone. `--lineup` renders `out/cast_lineup.png` (front, 3/4, side, back rows) and
+  writes `out/<name>_report.json` per cast member plus `out/cast_report.json`.

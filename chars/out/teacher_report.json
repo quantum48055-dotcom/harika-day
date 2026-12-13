@@ -1,0 +1,166 @@
+{
+  "character": "teacher",
+  "height_m": 1.62,
+  "height_target_m": 1.62,
+  "heads_tall": 6.02,
+  "heads_tall_target": 6.0,
+  "bones": 22,
+  "bone_names": [
+    "ankle_L",
+    "ankle_R",
+    "chest",
+    "elbow_L",
+    "elbow_R",
+    "hand_L",
+    "hand_R",
+    "head",
+    "head_top",
+    "hip_L",
+    "hip_R",
+    "knee_L",
+    "knee_R",
+    "neck",
+    "pelvis",
+    "shoulder_L",
+    "shoulder_R",
+    "spine",
+    "toe_L",
+    "toe_R",
+    "wrist_L",
+    "wrist_R"
+  ],
+  "verts": 2622,
+  "tris": 5232,
+  "zero_weight_verts_auto": 0,
+  "zero_weight_verts": 0,
+  "scale_applied": 0.9664,
+  "deform_check_m": 0.464,
+  "hand_offset_x_m": 0.409,
+  "toe_ahead_of_ankle_m": 0.14,
+  "face": {
+    "objects": {
+      "eye_pivots": [
+        "teacher_eye_L",
+        "teacher_eye_R"
+      ],
+      "lids": "teacher_lids",
+      "brows": "teacher_brows",
+      "mouth": "teacher_mouth",
+      "nose": "teacher_nose",
+      "cheeks": [
+        "teacher_cheek_L",
+        "teacher_cheek_R"
+      ],
+      "look_target": "teacher_look_target"
+    },
+    "parts": [
+      "brows",
+      "cheek",
+      "eye_hl",
+      "eyeball",
+      "iris",
+      "lids",
+      "mouth",
+      "nose",
+      "pupil"
+    ],
+    "shape_keys": {
+      "lids": [
+        "blink"
+      ],
+      "brows": [
+        "brow_raise",
+        "brow_furrow"
+      ],
+      "mouth": [
+        "A",
+        "I",
+        "U",
+        "E",
+        "O",
+        "smile"
+      ]
+    },
+    "look_at": {
+      "target": "teacher_look_target",
+      "constrained": [
+        "teacher_eye_L",
+        "teacher_eye_R"
+      ]
+    },
+    "line_art_usage": {
+      "teacher_eyeball_L": "OCCLUSION_ONLY",
+      "teacher_iris_L": "OCCLUSION_ONLY",
+      "teacher_pupil_L": "OCCLUSION_ONLY",
+      "teacher_eye_hl_L": "EXCLUDE",
+      "teacher_eyeball_R": "OCCLUSION_ONLY",
+      "teacher_iris_R": "OCCLUSION_ONLY",
+      "teacher_pupil_R": "OCCLUSION_ONLY",
+      "teacher_eye_hl_R": "EXCLUDE",
+      "teacher_lids": "OCCLUSION_ONLY",
+      "teacher_brows": "OCCLUSION_ONLY",
+      "teacher_mouth": "OCCLUSION_ONLY",
+      "teacher_nose": "OCCLUSION_ONLY",
+      "teacher_cheek_L": "EXCLUDE",
+      "teacher_cheek_R": "EXCLUDE"
+    },
+    "shape_key_values_at_rest": {
+      "teacher_lids": [
+        0.0
+      ],
+      "teacher_brows": [
+        0.0,
+        0.0
+      ],
+      "teacher_mouth": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "all_on_head_bone": true,
+    "head_bone": "head",
+    "eye_radius_m": 0.027,
+    "face_tris": 2984
+  },
+  "hair": {
+    "objects": [
+      "teacher_hair",
+      "teacher_ponytail",
+      "teacher_hair_tie"
+    ],
+    "tris": 5984,
+    "on_head_bone": true,
+    "fringe_el_deg": 40,
+    "brow_top_el_deg": 27
+  },
+  "outfit": {
+    "outfit": "teacher",
+    "body_hidden_verts": {},
+    "objects": [
+      "teacher_teacher_blouse",
+      "teacher_teacher_sari_trim",
+      "teacher_teacher_sari"
+    ],
+    "tris": 1182,
+    "deformed_by_rig": true,
+    "colors": {
+      "blouse": "#B5524A",
+      "border": "#D9A441",
+      "sari": "#4E8C84"
+    },
+    "hand_clip_verts": 0,
+    "necklines": {
+      "blouse": {
+        "edge_z_min": 1.3052,
+        "edge_z_max": 1.3195,
+        "depth_m": 0.0142
+      }
+    }
+  },
+  "turnaround": "chars/out/cast_lineup.png",
+  "turnaround_note": "cast lineup rows: front, 3/4, side, back"
+}
