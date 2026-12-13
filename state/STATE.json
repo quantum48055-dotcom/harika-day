@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 6,
+  "loop": 7,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 6,
-    "started": "2026-12-13T02:41:00Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 5,
-    "score": 41,
-    "commit": "29c36653dfc5d88244967e0520c8895faa049f35"
+    "loop": 6,
+    "score": 44,
+    "commit": "e7574c0639df6ae1ed70a158fbb70b819c701657"
   },
   "best": {
-    "loop": 5,
-    "score": 41,
-    "commit": "29c36653dfc5d88244967e0520c8895faa049f35"
+    "loop": 6,
+    "score": 44,
+    "commit": "e7574c0639df6ae1ed70a158fbb70b819c701657"
   },
   "kept_commits": [
     {
@@ -42,6 +39,11 @@
       "loop": 5,
       "score": 41,
       "commit": "29c36653dfc5d88244967e0520c8895faa049f35"
+    },
+    {
+      "loop": 6,
+      "score": 44,
+      "commit": "e7574c0639df6ae1ed70a158fbb70b819c701657"
     }
   ],
   "needs_you_loops": [
@@ -50,6 +52,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 6 (P1): hair + home outfit on the factory Harika (outfits.py), plus cheap face fixes: smooth head normals or frontal studio key (shadow line over right eye), bigger viseme shapes, highlight inside head in side view. Keep the approved look.",
+  "next_hint": "Loop 7 (P1): cheap fixes first (neckline + waist seam with plane cuts/overlap, hands clear of the kurta, outfit Line Art chaining), then helmet fitted to the factory head + school uniform so s06 can swap the proxy rider. Keep the approved look.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
