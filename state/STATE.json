@@ -3,7 +3,11 @@
   "loop": 10,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": null,
+  "lock": {
+    "loop": 10,
+    "set_utc": "2026-12-13T03:54:30+00:00",
+    "by": "thread session loop 10"
+  },
   "last_kept": {
     "loop": 9,
     "score": 56,
