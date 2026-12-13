@@ -3,7 +3,11 @@
   "loop": 8,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": null,
+  "lock": {
+    "loop": 8,
+    "set_at": "2026-12-13T03:12:50Z",
+    "by": "thread loop 8"
+  },
   "last_kept": {
     "loop": 7,
     "score": 46,
