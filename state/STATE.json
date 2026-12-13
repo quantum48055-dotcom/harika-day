@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 13,
+  "loop": 14,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 13,
-    "started": "2026-12-13T04:51:11Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 12,
-    "score": 57,
-    "commit": "11ff99780a786f5317ee87ba0d0fe55de7cfe388"
+    "loop": 13,
+    "score": 63,
+    "commit": "b1ee3a4395bf96c9356a8234f4ecbeb2162873ff"
   },
   "best": {
-    "loop": 12,
-    "score": 57,
-    "commit": "11ff99780a786f5317ee87ba0d0fe55de7cfe388"
+    "loop": 13,
+    "score": 63,
+    "commit": "b1ee3a4395bf96c9356a8234f4ecbeb2162873ff"
   },
   "kept_commits": [
     {
@@ -67,6 +64,11 @@
       "loop": 12,
       "score": 57,
       "commit": "11ff99780a786f5317ee87ba0d0fe55de7cfe388"
+    },
+    {
+      "loop": 13,
+      "score": 63,
+      "commit": "b1ee3a4395bf96c9356a8234f4ecbeb2162873ff"
     }
   ],
   "needs_you_loops": [
@@ -75,6 +77,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 13 (P1): build factory Coco (dog) and swap it into s06 for the grey proxy (planted-foot trot, contrast on the cream wall > 2). Small first item (\u22645 min): give the white tights a contour-only outline (separate Line Art pass or outline from a slightly larger occlusion-only shell) and lift their toon shadow floor so the back view reads against the sky. See PENALTIES.md.",
+  "next_hint": "Loop 14 (P1, see SPEC Part E): build factory Luna (cat) with pets.py (sit, stretch, tail wave) and a cat turnaround. Small first items (<=5 min each): fix pets.foot_slide_cm to sample touch-down to lift-off inclusive (or subframes, >=2 samples per stance); pull Coco's collar out of the neck so it shows, bigger side-view eye, flatter ear (no ring). See PENALTIES.md.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
