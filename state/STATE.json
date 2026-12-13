@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 5,
+  "loop": 6,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 5,
-    "started_utc": "2026-12-13T02:25:11+00:00"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 4,
-    "score": 34,
-    "commit": "7688251b699b2c5666e93f09a1ecbe8730bcc316"
+    "loop": 5,
+    "score": 41,
+    "commit": "29c36653dfc5d88244967e0520c8895faa049f35"
   },
   "best": {
-    "loop": 4,
-    "score": 34,
-    "commit": "7688251b699b2c5666e93f09a1ecbe8730bcc316"
+    "loop": 5,
+    "score": 41,
+    "commit": "29c36653dfc5d88244967e0520c8895faa049f35"
   },
   "kept_commits": [
     {
@@ -37,6 +34,11 @@
       "loop": 4,
       "score": 34,
       "commit": "7688251b699b2c5666e93f09a1ecbe8730bcc316"
+    },
+    {
+      "loop": 5,
+      "score": 41,
+      "commit": "29c36653dfc5d88244967e0520c8895faa049f35"
     }
   ],
   "needs_you_loops": [
@@ -45,6 +47,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 5 (P1): wheel spokes/hub readable again (light material outside the shadow clamp or out of Line Art), then chars/faces.py on the factory Harika (eyes iris/pupil, blink shape keys, brows, mouth visemes, look-at) + A-pose arms and longer toes in harika.json. Keep the approved look.",
+  "next_hint": "Loop 6 (P1): hair + home outfit on the factory Harika (outfits.py), plus cheap face fixes: smooth head normals or frontal studio key (shadow line over right eye), bigger viseme shapes, highlight inside head in side view. Keep the approved look.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
