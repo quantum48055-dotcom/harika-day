@@ -3,7 +3,10 @@
   "loop": 4,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": null,
+  "lock": {
+    "loop": 4,
+    "started_utc": "2026-12-13T02:12:47+00:00"
+  },
   "last_kept": {
     "loop": 3,
     "score": 27,
