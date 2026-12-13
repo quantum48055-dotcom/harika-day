@@ -26,5 +26,15 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   (default from the skeleton's `default_outfit`).
 - Studio sheets (turnaround, expressions) use `style.render.studio_key_angle_deg`, a near-frontal
   key, so the shadow terminator stays off the face; shots keep their colour-script key.
-- Planned: school/dance/evening outfits, helmet on the factory head, rigs.py (IK, tail chains),
+- Loop 7: shells can take a `neckline` (elliptical prism of vertical planes that bisect the faces,
+  so the edge follows a smooth curve, not the bone boundary); small loose islands left by cuts are
+  dropped; `hand_clip_verts` in the outfit report counts hand/wrist verts inside a hem cone.
+  `outfits.school` (shirt with collar + short sleeves, pinafore bib cut by planes into straps,
+  skirt cone, knee socks, shoes). `build_helmet` (`--helmet`): parametric shell outside the hair
+  volume (front edge above the brows), visor, two vent strips, chin strap + buckle, all on the
+  head bone, from the skeleton's `helmet` block. Non-default runs write tagged files, e.g.
+  `out/harika_turnaround_school_helmet.png` + `out/harika_report_school_helmet.json`.
+  Line Art intersection lines are off (`style.line_art.intersections`): clothes sit just outside
+  the body and intersections drew jagged seams.
+- Planned: dance/evening outfits, factory Harika in shots (s06 riding pose), rigs.py (IK, tail chains),
   damped-spring ponytail in the P4 life layer.

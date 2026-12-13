@@ -451,8 +451,30 @@ def score_character():
         if fc_ok and ho_ok:
             pts = max(pts, min(got, 4) + 2)
         notes += ho_notes
-    notes.append("appeal (helmet, other outfits, on-model in shots) pending: Evaluator scores the rest")
-    return min(pts, 6), notes
+        hs_ok, hs_notes = helmet_school(name)
+        if fc_ok and ho_ok and hs_ok:
+            pts = max(pts, min(got, 4) + 3)
+        notes += hs_notes
+    notes.append("appeal (dance/evening outfits, other cast, on-model in shots) pending: Evaluator scores the rest")
+    return min(pts, 7), notes
+
+
+def helmet_school(name):
+    """Loop 7: helmet on the head bone, clear of the hair, front edge above the brows; school
+    outfit pieces rig-deformed with style.json colours; no hand verts inside the skirt/hem."""
+    path = f"chars/out/{name}_report_school_helmet.json"
+    if not os.path.exists(rel(path)):
+        return False, [f"{name}: helmet + school outfit pending"]
+    r = load_json(path)
+    h, o = r.get("helmet") or {}, r.get("outfit") or {}
+    cols = load_json("story/style.json").get("outfits", {}).get("school", {}).get("colors")
+    ok = bool(h.get("on_head_bone") and h.get("clears_hair") and h.get("above_brow")
+              and o.get("outfit") == "school" and o.get("deformed_by_rig") and o.get("colors") == cols
+              and o.get("hand_clip_verts", 1) == 0)
+    return ok, [f"{name} helmet {len(h.get('objects', []))} parts on head bone {h.get('on_head_bone')}, "
+                f"clears hair {h.get('clears_hair')}, above brow {h.get('above_brow')}; school outfit "
+                f"{len(o.get('objects', []))} pieces, colours match {o.get('colors') == cols}, "
+                f"hand clip verts {o.get('hand_clip_verts')}"]
 
 
 def hair_outfit(r):

@@ -105,9 +105,9 @@
   },
   "wrist_L": {
    "pos": [
-    0.315,
+    0.33,
     -0.01,
-    0.61
+    0.615
    ],
    "radius": [
     0.045,
@@ -117,9 +117,9 @@
   },
   "hand_L": {
    "pos": [
-    0.345,
+    0.365,
     -0.015,
-    0.565
+    0.572
    ],
    "radius": [
     0.062,
@@ -358,7 +358,7 @@
  "default_outfit": "home",
  "outfits": {
   "home": {
-   "note": "Loop 6: lilac kurta (torso + upper-arm sleeves + flared hem with a cream trim band) over leggings; bare feet indoors. Colours from story/style.json outfits.home. z in skeleton metres.",
+   "note": "Loop 6: lilac kurta (torso + upper-arm sleeves + flared hem with a cream trim band) over leggings; bare feet indoors. Colours from story/style.json outfits.home. z in skeleton metres. Loop 7: round neckline (24-plane elliptical prism, deeper at the front), waist cut on every bone, hem cone starts higher and hugs the shell so it overlaps the shell edge; wrists 1.5 cm wider.",
    "pieces": [
     {
      "id": "kurta",
@@ -376,27 +376,10 @@
       "wrist_L",
       "wrist_R",
       "hip_L",
-      "hip_R"
+      "hip_R",
+      "neck"
      ],
      "cuts": [
-      {
-       "co": [
-        0,
-        0,
-        0.87
-       ],
-       "no": [
-        0,
-        0,
-        1
-       ],
-       "bones": [
-        "chest",
-        "spine",
-        "shoulder_L",
-        "shoulder_R"
-       ]
-      },
       {
        "co": [
         0,
@@ -408,12 +391,7 @@
         0,
         -1
        ],
-       "bones": [
-        "pelvis",
-        "spine",
-        "hip_L",
-        "hip_R"
-       ]
+       "bones": []
       },
       {
        "co": [
@@ -454,8 +432,32 @@
         "hand_L",
         "hand_R"
        ]
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.97
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
       }
-     ]
+     ],
+     "neckline": {
+      "center": [
+       0,
+       -0.005
+      ],
+      "rx": 0.085,
+      "ry": 0.075,
+      "z0": 0.8,
+      "front_drop_m": 0.0,
+      "sides": 32
+     }
     },
     {
      "id": "leggings",
@@ -505,9 +507,9 @@
      "kind": "hem",
      "color": "top",
      "bone": "pelvis",
-     "z_top": 0.59,
+     "z_top": 0.63,
      "z_bot": 0.4,
-     "margin_m": 0.022,
+     "margin_m": 0.02,
      "flare": 1.22,
      "trim": {
       "height_m": 0.035,
@@ -521,6 +523,298 @@
      ]
     }
    ]
+  },
+  "school": {
+   "note": "Loop 7: white short-sleeved shirt (round collar), teal pinafore (sleeveless bib cut by planes + flared skirt cone to the knee), white knee socks, dark closed shoes. Colours from story/style.json outfits.school. z in skeleton metres.",
+   "pieces": [
+    {
+     "id": "shirt",
+     "kind": "shell",
+     "color": "shirt",
+     "offset_m": 0.01,
+     "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "shoulder_L",
+      "shoulder_R",
+      "elbow_L",
+      "elbow_R"
+     ],
+     "neckline": {
+      "center": [
+       0,
+       -0.005
+      ],
+      "rx": 0.078,
+      "ry": 0.07,
+      "z0": 0.8,
+      "front_drop_m": 0.0,
+      "sides": 32
+     },
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.97
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.6
+       ],
+       "no": [
+        0,
+        0,
+        -1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0.19,
+        0,
+        0.79
+       ],
+       "no": [
+        0.6,
+        0,
+        -0.8
+       ],
+       "bones": [
+        "shoulder_L",
+        "shoulder_R",
+        "elbow_L",
+        "elbow_R"
+       ]
+      },
+      {
+       "co": [
+        -0.19,
+        0,
+        0.79
+       ],
+       "no": [
+        -0.6,
+        0,
+        -0.8
+       ],
+       "bones": [
+        "shoulder_L",
+        "shoulder_R",
+        "elbow_L",
+        "elbow_R"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pinafore_bib",
+     "kind": "shell",
+     "color": "pinafore",
+     "offset_m": 0.02,
+     "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "shoulder_L",
+      "shoulder_R"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.84
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.62
+       ],
+       "no": [
+        0,
+        0,
+        -1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0.105,
+        0,
+        0
+       ],
+       "no": [
+        1,
+        0,
+        0
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        -0.105,
+        0,
+        0
+       ],
+       "no": [
+        -1,
+        0,
+        0
+       ],
+       "bones": []
+      }
+     ]
+    },
+    {
+     "id": "pinafore_skirt",
+     "kind": "hem",
+     "color": "pinafore",
+     "bone": "pelvis",
+     "z_top": 0.66,
+     "z_bot": 0.36,
+     "margin_m": 0.024,
+     "flare": 1.3,
+     "thickness_m": 0.008,
+     "extent_bones": [
+      "pelvis",
+      "spine",
+      "hip_L",
+      "hip_R"
+     ]
+    },
+    {
+     "id": "socks",
+     "kind": "shell",
+     "color": "socks",
+     "offset_m": 0.006,
+     "bones": [
+      "knee_L",
+      "knee_R",
+      "ankle_L",
+      "ankle_R",
+      "toe_L",
+      "toe_R"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.33
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      }
+     ]
+    },
+    {
+     "id": "shoes",
+     "kind": "shell",
+     "color": "shoes",
+     "offset_m": 0.014,
+     "bones": [
+      "ankle_L",
+      "ankle_R",
+      "toe_L",
+      "toe_R"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.105
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "helmet": {
+  "note": "Loop 7, chars/outfits.py build_helmet: shell over the hair on the head bone. Angles in degrees (0 = head-centre level); sizes in head radii R. Front edge above the fringe so eyes stay clear.",
+  "material": "helmet",
+  "vent_material": "helmet_vent",
+  "strap_material": "helmet_strap",
+  "front_half_deg": 45,
+  "front_el": 33,
+  "side_el": -6,
+  "back_el": -14,
+  "offset_R": 0.2,
+  "dome_R": 0.06,
+  "thickness_R": 0.07,
+  "visor": {
+   "el_above_deg": 1,
+   "half_width_R": 0.5,
+   "depth_R": 0.24,
+   "tilt_deg": -12
+  },
+  "vent_az_deg": 28,
+  "vent_radius_R": 0.035,
+  "strap": {
+   "lift_R": 0.03,
+   "radius_R": 0.03,
+   "path_az_el": [
+    [
+     84,
+     -2
+    ],
+    [
+     74,
+     -36
+    ],
+    [
+     52,
+     -60
+    ],
+    [
+     0,
+     -72
+    ],
+    [
+     -52,
+     -60
+    ],
+    [
+     -74,
+     -36
+    ],
+    [
+     -84,
+     -2
+    ]
+   ],
+   "buckle_R": 0.06
   }
  }
 }

@@ -1,6 +1,6 @@
 """Character factory: skeleton JSON (joints + radii) -> Skin modifier -> smoothing -> Skin
 "Create Armature" -> auto weights. One factory builds every character from chars/skeletons/*.json.
-Usage (headless): xvfb-run -a python3 chars/factory.py harika [--turnaround] [--expressions] [--outfit home] [--save out.blend]
+Usage (headless): xvfb-run -a python3 chars/factory.py harika [--turnaround] [--expressions] [--outfit home|school] [--helmet] [--save out.blend]
 Writes chars/out/<name>_report.json (+ <name>_turnaround.png with --turnaround).
 Functions only; guards API differences with bpy.app.version."""
 import json
@@ -208,7 +208,7 @@ def deform_check(body, arm, bone="shoulder_L", deg=60.0):
     return round(moved, 3)
 
 
-def build_character(name, coll, mat_fn=None, outfit=None):
+def build_character(name, coll, mat_fn=None, outfit=None, helmet=False):
     sk = load_skeleton(name)
     skel, names = skeleton_mesh(sk, coll)
     sub = skel.modifiers.new("Smooth", "SUBSURF")
@@ -266,6 +266,10 @@ def build_character(name, coll, mat_fn=None, outfit=None):
         colors = story_io.load("style.json")["outfits"][outfit]["colors"]
         report["outfit"] = outfits.build_outfit({"rig": arm, "body": body, "k": k, "lo_raw": lo_raw}, sk,
                                                 dict(sk["outfits"][outfit], name=outfit), colors, mat_fn, coll)
+    if helmet:
+        report["helmet"] = outfits.build_helmet({"rig": arm, "body": body}, sk, k, lo_raw, mat_fn, coll)
+        if report["helmet"] and hair:
+            report["helmet"]["above_brow"] = sk["helmet"]["front_el"] > (hair.get("brow_top_el_deg") or 0)
     return {"body": body, "rig": arm, "skel": skel, "report": report, "face": face}
 
 
@@ -282,7 +286,7 @@ def limb_metrics(sk):
     return out
 
 
-def studio(name, res, outfit=None):
+def studio(name, res, outfit=None, helmet=False):
     """Toon studio scene (bright-morning segment) with the character built: used by the
     turnaround and the expression sheet."""
     from render import toon
@@ -304,7 +308,7 @@ def studio(name, res, outfit=None):
         if mname not in cache:
             cache[mname] = toon.toon_material(mname, _hex or pal[mname], style, seg)
         return cache[mname]
-    ch = build_character(name, coll, mat_fn, outfit)
+    ch = build_character(name, coll, mat_fn, outfit, helmet)
     toon.sky_world(scene, seg)
     # loop 6: studio sheets use a near-frontal key (style.render.studio_key_angle_deg) so the
     # shadow terminator stays off the face; shots keep their colour-script key angle.
@@ -375,10 +379,10 @@ def expression_sheet(name, out_png, outfit=None):
     return ch
 
 
-def turnaround(name, out_png, outfit=None):
+def turnaround(name, out_png, outfit=None, helmet=False):
     """Front / three-quarter / side / back toon renders composited into one PNG strip."""
     from render import toon
-    scene, ch, cam, coll, style = studio(name, (270, 480), outfit)
+    scene, ch, cam, coll, style = studio(name, (270, 480), outfit, helmet)
     h = ch["report"]["height_m"]
     dist = 3.4
     la = toon.line_art(scene, coll, cam, style, 1.0, dist)
@@ -392,7 +396,7 @@ def turnaround(name, out_png, outfit=None):
         target = mathutils.Vector((0, 0, h * 0.5))
         cam.location = eye
         cam.rotation_euler = (target - eye).to_track_quat("-Z", "Y").to_euler()
-        scene.render.filepath = os.path.join(OUT, f"_turn_{i}.png")
+        scene.render.filepath = os.path.join(OUT, f"_turn_{os.path.basename(out_png)[:-4]}_{i}.png")
         bpy.ops.render.render(write_still=True)
         frames.append(scene.render.filepath)
     from PIL import Image
@@ -415,9 +419,11 @@ def main(argv):
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     outfit = argv[argv.index("--outfit") + 1] if "--outfit" in argv else None
+    helmet = "--helmet" in argv
     if "--turnaround" in argv:
-        png = os.path.join(OUT, f"{name}_turnaround.png")
-        ch = turnaround(name, png, outfit)
+        tag = f"_{outfit}" if outfit else ""
+        png = os.path.join(OUT, f"{name}_turnaround{tag}{'_helmet' if helmet else ''}.png")
+        ch = turnaround(name, png, outfit, helmet)
         ch["report"]["turnaround"] = os.path.relpath(png, ROOT)
         if "--expressions" in argv:
             turn_rep = ch["report"]
@@ -431,10 +437,12 @@ def main(argv):
     else:
         coll = bpy.data.collections.new("CAST")
         bpy.context.scene.collection.children.link(coll)
-        ch = build_character(name, coll, outfit=outfit)
+        ch = build_character(name, coll, outfit=outfit, helmet=helmet)
     rep = ch["report"]
     print("FACTORY", json.dumps(rep))
-    with open(os.path.join(OUT, f"{name}_report.json"), "w") as fh:
+    # loop 7: a non-default outfit/helmet run writes its own report so the default stays put
+    rtag = (f"_{outfit}" if outfit else "") + ("_helmet" if "--helmet" in argv else "")
+    with open(os.path.join(OUT, f"{name}_report{rtag}.json"), "w") as fh:
         json.dump(rep, fh, indent=2)
         fh.write("\n")
     if "--save" in argv:

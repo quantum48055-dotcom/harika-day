@@ -1,5 +1,5 @@
 {
-  "loop": 6,
+  "loop": 7,
   "gates": {
     "G1": {
       "pass": true,
@@ -38,12 +38,13 @@
       ]
     },
     "character": {
-      "points": 6,
+      "points": 7,
       "notes": [
-        "harika: height 1.28 m, 4.62 heads, 22 bones, zero-weight 0, deform 0.354 m, turnaround yes",
+        "harika: height 1.28 m, 4.62 heads, 22 bones, zero-weight 0, deform 0.357 m, turnaround yes",
         "harika face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet yes",
         "harika hair 3 parts on head bone True, fringe 36 deg vs brow top 27 deg; outfit home 4 pieces, rig-deformed True, colours match style True",
-        "appeal (helmet, other outfits, on-model in shots) pending: Evaluator scores the rest"
+        "harika helmet 6 parts on head bone True, clears hair True, above brow True; school outfit 5 pieces, colours match True, hand clip verts 0",
+        "appeal (dance/evening outfits, other cast, on-model in shots) pending: Evaluator scores the rest"
       ]
     },
     "animation": {
@@ -71,7 +72,7 @@
       "notes": []
     }
   },
-  "score": 31,
+  "score": 32,
   "metrics": {
     "film_s": 300.0,
     "foot_slide_cm": null,

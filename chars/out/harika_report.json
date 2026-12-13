@@ -34,8 +34,8 @@
   "zero_weight_verts_auto": 0,
   "zero_weight_verts": 0,
   "scale_applied": 0.9962,
-  "deform_check_m": 0.354,
-  "hand_offset_x_m": 0.345,
+  "deform_check_m": 0.357,
+  "hand_offset_x_m": 0.365,
   "toe_ahead_of_ankle_m": 0.14,
   "face": {
     "objects": {
@@ -145,15 +145,16 @@
       "harika_home_kurta_hem_trim",
       "harika_home_kurta_hem"
     ],
-    "tris": 2234,
+    "tris": 4180,
     "deformed_by_rig": true,
     "colors": {
       "top": "#C7B8E0",
       "bottom": "#9D8BC4",
       "trim": "#F2E3C9"
-    }
+    },
+    "hand_clip_verts": 0
   },
-  "turnaround_line_art_strokes": 50,
+  "turnaround_line_art_strokes": 34,
   "turnaround": "chars/out/harika_turnaround.png",
   "expression_sheet": "chars/out/harika_expressions.png",
   "expression_mean_pixel_change": {
@@ -167,5 +168,5 @@
     "look left": 0.881,
     "look right": 1.015
   },
-  "expression_line_art_strokes": 60
+  "expression_line_art_strokes": 55
 }

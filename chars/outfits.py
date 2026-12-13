@@ -152,7 +152,47 @@ def apply_cuts(bm, dl, names, cuts, k, lo_raw):
         bmesh.ops.delete(bm, geom=drop, context="VERTS")
 
 
-def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cuts=None, k=1.0, lo_raw=0.0):
+def apply_neckline(bm, dl, names, nk, k, lo_raw):
+    """Round neckline (loop 7): an elliptical prism around the neck axis, approximated by
+    nk["sides"] vertical planes. Each plane bisects the faces above z0 (so the edge follows the
+    polygon, not the face boundary), then every vertex inside the prism above z0 is removed.
+    Keep z0 below where the shell crosses the prism walls, so only the walls shape the edge.
+    nk: {"center": [x, y], "rx": m, "ry": m, "z0": m, "front_drop_m": m, "sides": n}, skeleton metres."""
+    cx, cy = nk["center"][0] * k, nk["center"][1] * k
+    rx, ry = nk["rx"] * k, nk["ry"] * k
+    z0 = (nk["z0"] - lo_raw) * k
+    drop_f = nk.get("front_drop_m", 0.0) * k
+    n = int(nk.get("sides", 20))
+    pts = [Vector((cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n), 0.0))
+           for i in range(n)]
+
+    def zcut(y):
+        # deeper scoop at the front (-Y): z0 falls by front_drop at the front-most point
+        return z0 - drop_f * max(0.0, (cy - y) / ry)
+
+    def inside(co):
+        for i in range(n):
+            a, b = pts[i], pts[(i + 1) % n]
+            e = b - a
+            if e.x * (co.y - a.y) - e.y * (co.x - a.x) < -1e-6:
+                return False
+        return True
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        e = (b - a).normalized()
+        no = Vector((e.y, -e.x, 0.0))
+        geom_f = [f for f in bm.faces if any(v.co.z > zcut(v.co.y) - 0.02 * k for v in f.verts)]
+        if not geom_f:
+            continue
+        geom = list({v for f in geom_f for v in f.verts}) + list({ed for f in geom_f for ed in f.edges}) + geom_f
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=a, plane_no=no, dist=1e-5)
+    bm.verts.ensure_lookup_table()
+    drop = [v for v in bm.verts if v.co.z > zcut(v.co.y) and inside(v.co)]
+    bmesh.ops.delete(bm, geom=drop, context="VERTS")
+
+
+def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cuts=None, k=1.0, lo_raw=0.0,
+                    neckline=None):
     """Copy of the weighted body kept where the dominant bone is in `bones`, pushed out along the
     normals by offset_m. Keeps the vertex groups, so an Armature modifier deforms it with the rig."""
     me = body.data.copy()
@@ -174,6 +214,10 @@ def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cu
     bmesh.ops.delete(bm, geom=drop, context="VERTS")
     if cuts:
         apply_cuts(bm, dl, names, cuts, k, lo_raw)
+    if neckline:
+        apply_neckline(bm, dl, names, neckline, k, lo_raw)
+    # drop loose bits left by the cuts (islands of < min_island faces)
+    _drop_small_islands(bm, 8)
     bm.normal_update()
     for v in bm.verts:
         v.co += v.normal * offset_m
@@ -186,6 +230,27 @@ def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cu
     mod.object = arm
     ob.parent = arm
     return ob
+
+
+def _drop_small_islands(bm, min_faces):
+    seen, drop = set(), []
+    for f in bm.faces:
+        if f in seen:
+            continue
+        stack, isl = [f], []
+        seen.add(f)
+        while stack:
+            g = stack.pop()
+            isl.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h not in seen:
+                        seen.add(h)
+                        stack.append(h)
+        if len(isl) < min_faces:
+            drop += isl
+    if drop:
+        bmesh.ops.delete(bm, geom=drop, context="FACES")
 
 
 def body_extent(body, z0, z1, bones):
@@ -227,14 +292,14 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
     name, arm, body = sk["name"], ch["rig"], ch["body"]
     oname = outfit["name"]
     mats = {key: (mat_fn(f"outfit_{oname}_{key}", hexv) if mat_fn else None) for key, hexv in colors.items()}
-    parts = []
+    parts, hems = [], []
     for piece in outfit["pieces"]:
         kind = piece["kind"]
         mat = mats.get(piece["color"])
         if kind == "shell":
             ob = shell_from_body(body, arm, set(piece["bones"]), f"{name}_{oname}_{piece['id']}",
                                  piece["offset_m"], mat, coll, piece.get("zrange"), piece.get("cuts"),
-                                 ch.get("k", 1.0), ch.get("lo_raw", 0.0))
+                                 ch.get("k", 1.0), ch.get("lo_raw", 0.0), piece.get("neckline"))
         elif kind == "hem":
             # z in skeleton metres (same frame as the joints), converted to the scaled body
             zk, zlo = ch.get("k", 1.0), ch.get("lo_raw", 0.0)
@@ -244,8 +309,9 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
             ob = ring_tube(f"{name}_{oname}_{piece['id']}", z_top, z_bot, r_top, r_top * piece["flare"],
                            (ey + piece["margin_m"]) / r_top, mat, coll)
             weight_all(ob, arm, piece["bone"])
+            hems.append((z_top, z_bot, r_top, r_top * piece["flare"], (ey + piece["margin_m"]) / r_top))
             sol = ob.modifiers.new("Thickness", "SOLIDIFY")
-            sol.thickness = 0.006
+            sol.thickness = piece.get("thickness_m", 0.006)
             sol.offset = -1.0
             if piece.get("trim"):
                 t = piece["trim"]
@@ -265,4 +331,146 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
     return {"outfit": oname, "objects": [o.name for o in parts], "tris": tris,
             "deformed_by_rig": all(any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)
                                    for o in parts),
-            "colors": colors}
+            "colors": colors, "hand_clip_verts": hand_clip(body, hems)}
+
+
+def hand_clip(body, hems, bones=("hand_L", "hand_R", "wrist_L", "wrist_R")):
+    """Loop 7 clip check: body verts of the hands/wrists that sit inside a hem cone (rest pose)."""
+    names = {g.index: g.name for g in body.vertex_groups}
+    n = 0
+    for v in body.data.vertices:
+        if dominant_bone({g.group: g.weight for g in v.groups}, names) not in bones:
+            continue
+        for z_top, z_bot, r_top, r_bot, ys in hems:
+            if z_bot <= v.co.z <= z_top:
+                r = r_bot + (r_top - r_bot) * (v.co.z - z_bot) / (z_top - z_bot)
+                if (v.co.x / r) ** 2 + (v.co.y / (r * ys)) ** 2 < 1.0:
+                    n += 1
+                    break
+    return n
+
+
+def helmet_bottom_el(hm, az_deg):
+    a = abs(az_deg)
+    if a <= hm["front_half_deg"]:
+        return hm["front_el"]
+    if a <= 90.0:
+        return _lerp(hm["front_el"], hm["side_el"], (a - hm["front_half_deg"]) / (90.0 - hm["front_half_deg"]))
+    return _lerp(hm["side_el"], hm["back_el"], (a - 90.0) / 90.0)
+
+
+def build_helmet(ch, sk, k, lo_raw, mat_fn, coll):
+    """Kid's bike helmet fitted over the hair (loop 7): a parametric shell like the hair cap,
+    offset outside the hair volume, cut higher at the front so the eyes and fringe stay clear,
+    a short visor, two vent stripes, and a chin strap (Skin chain) under the jaw. All on the
+    head bone. Driven by sk["helmet"] (sizes in head radii R, angles in degrees)."""
+    from chars.faces import head_frame, parent_to_bone, surface_point
+    hm = sk.get("helmet")
+    if not hm or not sk.get("head_ball"):
+        return None
+    name, arm, bone = sk["name"], ch["rig"], sk["head_ball"]["joint"]
+    hf = head_frame(sk, k, lo_raw)
+    mat = mat_fn(hm["material"], None) if mat_fn else None
+    vent_mat = mat_fn(hm["vent_material"], None) if mat_fn else None
+    strap_mat = mat_fn(hm["strap_material"], None) if mat_fn else None
+    s, c, R = hf["s"], hf["c"], hf["R"]
+    nu, nv = hm.get("nu", 48), hm.get("nv", 12)
+    dirs = [Vector((0.0, 0.0, 1.0))]
+    for j in range(1, nv + 1):
+        for i in range(nu):
+            az = -180.0 + 360.0 * i / nu
+            el = 90.0 - (90.0 - helmet_bottom_el(hm, az)) * j / nv
+            a, e = math.radians(az), math.radians(el)
+            dirs.append(Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))))
+    out = [c + Vector((d.x * s.x, d.y * s.y, d.z * s.z)) * R * (1.0 + hm["offset_R"] + hm["dome_R"] * max(0.0, d.z))
+           for d in dirs]
+    faces = [(0, 1 + (i + 1) % nu, 1 + i) for i in range(nu)]
+    for j in range(nv - 1):
+        b0, b1 = 1 + j * nu, 1 + (j + 1) * nu
+        faces += [(b0 + i, b0 + (i + 1) % nu, b1 + (i + 1) % nu, b1 + i) for i in range(nu)]
+    me = bpy.data.meshes.new(f"{name}_helmet")
+    me.from_pydata([tuple(v) for v in out], [], faces)
+    for p in me.polygons:
+        p.use_smooth = True
+    if mat is not None:
+        me.materials.append(mat)
+    shell = bpy.data.objects.new(f"{name}_helmet", me)
+    coll.objects.link(shell)
+    sol = shell.modifiers.new("Thickness", "SOLIDIFY")
+    sol.thickness = hm["thickness_R"] * R
+    sol.offset = 1.0
+    sol.use_even_offset = True
+    parent_to_bone(shell, arm, bone, Matrix.Identity(4))
+    parts = [shell]
+    # visor: a flattened half-disc sticking out over the forehead
+    vz = hm["front_el"] + hm["visor"]["el_above_deg"]
+    vp, vn = surface_point(hf, 0.0, vz, lift=hm["offset_R"] * R)
+    vbm = bmesh.new()
+    bmesh.ops.create_circle(vbm, cap_ends=True, segments=24, radius=hm["visor"]["half_width_R"] * R)
+    for v in vbm.verts:
+        v.co.y = -abs(v.co.y) * hm["visor"]["depth_R"] / hm["visor"]["half_width_R"]
+    vme = bpy.data.meshes.new(f"{name}_helmet_visor")
+    vbm.to_mesh(vme)
+    vbm.free()
+    if mat is not None:
+        vme.materials.append(mat)
+    visor = bpy.data.objects.new(f"{name}_helmet_visor", vme)
+    coll.objects.link(visor)
+    vs = visor.modifiers.new("Thickness", "SOLIDIFY")
+    vs.thickness = hm["thickness_R"] * R * 0.6
+    tilt = Matrix.Rotation(math.radians(hm["visor"]["tilt_deg"]), 4, "X")
+    parent_to_bone(visor, arm, bone, Matrix.Translation(vp) @ tilt)
+    parts.append(visor)
+    # vent stripes: thin raised strips running front to back on the dome
+    for side in (-1, 1):
+        pts = []
+        for t in range(9):
+            el = hm["front_el"] + 8.0 + (180.0 - 2 * (hm["front_el"] + 8.0)) * t / 8.0
+            elv = min(el, 180.0 - el)
+            az = side * hm["vent_az_deg"] if el <= 90.0 else 180.0 - side * hm["vent_az_deg"]
+            p, _n = surface_point(hf, az, elv, lift=(hm["offset_R"] + hm["dome_R"] * math.sin(math.radians(elv))
+                                                    + hm["thickness_R"]) * R)
+            pts.append(p)
+        vm = bpy.data.meshes.new(f"{name}_helmet_vent_{side}")
+        vm.from_pydata([tuple(p) for p in pts], [(i, i + 1) for i in range(len(pts) - 1)], [])
+        vo = bpy.data.objects.new(vm.name, vm)
+        coll.objects.link(vo)
+        sk_mod = vo.modifiers.new("Skin", "SKIN")
+        sk_mod.use_smooth_shade = True
+        for sv in vm.skin_vertices[0].data:
+            sv.radius = (hm["vent_radius_R"] * R, hm["vent_radius_R"] * R * 0.5)
+        if vent_mat is not None:
+            vm.materials.append(vent_mat)
+        parent_to_bone(vo, arm, bone, Matrix.Identity(4))
+        parts.append(vo)
+    # chin strap: ear -> under the jaw -> other ear
+    st = hm["strap"]
+    spts = [surface_point(hf, az, el, lift=st["lift_R"] * R)[0] for az, el in st["path_az_el"]]
+    sm = bpy.data.meshes.new(f"{name}_helmet_strap")
+    sm.from_pydata([tuple(p) for p in spts], [(i, i + 1) for i in range(len(spts) - 1)], [])
+    so = bpy.data.objects.new(sm.name, sm)
+    coll.objects.link(so)
+    smod = so.modifiers.new("Skin", "SKIN")
+    smod.use_smooth_shade = True
+    for sv in sm.skin_vertices[0].data:
+        sv.radius = (st["radius_R"] * R, st["radius_R"] * R)
+    if strap_mat is not None:
+        sm.materials.append(strap_mat)
+    parent_to_bone(so, arm, bone, Matrix.Identity(4))
+    parts.append(so)
+    if st.get("buckle_R"):
+        from chars.faces import _sphere
+        mid = spts[len(spts) // 2]
+        buckle = _sphere(f"{name}_helmet_buckle", st["buckle_R"] * R, strap_mat, coll, scale=(1.3, 0.6, 0.9))
+        parent_to_bone(buckle, arm, bone, Matrix.Translation(mid))
+        parts.append(buckle)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    tris = sum(sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).data.polygons) for o in parts)
+    # hair Solidify can push outward, so compare with the hair's largest extent at the back
+    hr = sk.get("hair")
+    clear = hm["offset_R"] > hr["offset_R"] + hr["back_volume_R"] + hr["thickness_R"] if hr else True
+    return {"objects": [o.name for o in parts], "tris": tris,
+            "on_head_bone": all(o.parent == arm and o.parent_bone == bone for o in parts),
+            "front_el_deg": hm["front_el"], "clears_hair": bool(clear),
+            "above_brow": None}

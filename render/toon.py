@@ -180,4 +180,12 @@ def line_art(scene, source_coll, camera, style, preview_scale, subject_dist_m=5.
     mod.opacity = la["opacity"]
     mod.use_crease = True
     mod.crease_threshold = math.radians(la["crease_deg"])
+    # loop 7: clothes sit just outside the body, so intersection lines draw jagged seams where
+    # shells touch; silhouettes/borders already outline every piece. Chain smoothing joins dashes.
+    if hasattr(mod, "use_intersection"):
+        mod.use_intersection = bool(la.get("intersections", False))
+    if hasattr(mod, "smooth_tolerance"):
+        mod.smooth_tolerance = la.get("smooth_tolerance", 0.1)
+    if hasattr(mod, "chaining_image_threshold"):
+        mod.chaining_image_threshold = la.get("chain_image_threshold", 0.01)
     return ob

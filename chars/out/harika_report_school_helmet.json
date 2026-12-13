@@ -1,0 +1,176 @@
+{
+  "character": "harika",
+  "height_m": 1.28,
+  "height_target_m": 1.28,
+  "heads_tall": 4.62,
+  "heads_tall_target": 4.5,
+  "bones": 22,
+  "bone_names": [
+    "ankle_L",
+    "ankle_R",
+    "chest",
+    "elbow_L",
+    "elbow_R",
+    "hand_L",
+    "hand_R",
+    "head",
+    "head_top",
+    "hip_L",
+    "hip_R",
+    "knee_L",
+    "knee_R",
+    "neck",
+    "pelvis",
+    "shoulder_L",
+    "shoulder_R",
+    "spine",
+    "toe_L",
+    "toe_R",
+    "wrist_L",
+    "wrist_R"
+  ],
+  "verts": 2494,
+  "tris": 4976,
+  "zero_weight_verts_auto": 0,
+  "zero_weight_verts": 0,
+  "scale_applied": 0.9962,
+  "deform_check_m": 0.357,
+  "hand_offset_x_m": 0.365,
+  "toe_ahead_of_ankle_m": 0.14,
+  "face": {
+    "objects": {
+      "eye_pivots": [
+        "harika_eye_L",
+        "harika_eye_R"
+      ],
+      "lids": "harika_lids",
+      "brows": "harika_brows",
+      "mouth": "harika_mouth",
+      "nose": "harika_nose",
+      "cheeks": [
+        "harika_cheek_L",
+        "harika_cheek_R"
+      ],
+      "look_target": "harika_look_target"
+    },
+    "parts": [
+      "brows",
+      "cheek",
+      "eye_hl",
+      "eyeball",
+      "iris",
+      "lids",
+      "mouth",
+      "nose",
+      "pupil"
+    ],
+    "shape_keys": {
+      "lids": [
+        "blink"
+      ],
+      "brows": [
+        "brow_raise",
+        "brow_furrow"
+      ],
+      "mouth": [
+        "A",
+        "I",
+        "U",
+        "E",
+        "O",
+        "smile"
+      ]
+    },
+    "look_at": {
+      "target": "harika_look_target",
+      "constrained": [
+        "harika_eye_L",
+        "harika_eye_R"
+      ]
+    },
+    "line_art_usage": {
+      "harika_eyeball_L": "OCCLUSION_ONLY",
+      "harika_iris_L": "OCCLUSION_ONLY",
+      "harika_pupil_L": "OCCLUSION_ONLY",
+      "harika_eye_hl_L": "EXCLUDE",
+      "harika_eyeball_R": "OCCLUSION_ONLY",
+      "harika_iris_R": "OCCLUSION_ONLY",
+      "harika_pupil_R": "OCCLUSION_ONLY",
+      "harika_eye_hl_R": "EXCLUDE",
+      "harika_lids": "OCCLUSION_ONLY",
+      "harika_brows": "OCCLUSION_ONLY",
+      "harika_mouth": "OCCLUSION_ONLY",
+      "harika_nose": "OCCLUSION_ONLY",
+      "harika_cheek_L": "EXCLUDE",
+      "harika_cheek_R": "EXCLUDE"
+    },
+    "shape_key_values_at_rest": {
+      "harika_lids": [
+        0.0
+      ],
+      "harika_brows": [
+        0.0,
+        0.0
+      ],
+      "harika_mouth": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "all_on_head_bone": true,
+    "head_bone": "head",
+    "eye_radius_m": 0.0339,
+    "face_tris": 2936
+  },
+  "hair": {
+    "objects": [
+      "harika_hair",
+      "harika_ponytail",
+      "harika_hair_tie"
+    ],
+    "tris": 6240,
+    "on_head_bone": true,
+    "fringe_el_deg": 36,
+    "brow_top_el_deg": 27
+  },
+  "outfit": {
+    "outfit": "school",
+    "objects": [
+      "harika_school_shirt",
+      "harika_school_pinafore_bib",
+      "harika_school_pinafore_skirt",
+      "harika_school_socks",
+      "harika_school_shoes"
+    ],
+    "tris": 4880,
+    "deformed_by_rig": true,
+    "colors": {
+      "shirt": "#FFFFFF",
+      "pinafore": "#2F6F8F",
+      "socks": "#FFFFFF",
+      "shoes": "#3B2F2A"
+    },
+    "hand_clip_verts": 0
+  },
+  "helmet": {
+    "objects": [
+      "harika_helmet",
+      "harika_helmet_visor",
+      "harika_helmet_vent_-1",
+      "harika_helmet_vent_1",
+      "harika_helmet_strap",
+      "harika_helmet_buckle"
+    ],
+    "tris": 3896,
+    "on_head_bone": true,
+    "front_el_deg": 33,
+    "clears_hair": true,
+    "above_brow": true
+  },
+  "turnaround_line_art_strokes": 53,
+  "turnaround": "chars/out/harika_turnaround_school_helmet.png"
+}
