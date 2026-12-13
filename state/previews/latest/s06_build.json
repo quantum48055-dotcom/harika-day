@@ -7,12 +7,12 @@
     1271
   ],
   "lens_mm": 28.0,
-  "tris": 42640,
+  "tris": 41541,
   "line_art": true,
   "line_art_source": "CAST",
-  "line_art_strokes": 151,
+  "line_art_strokes": 136,
   "line_art_radius_m": 0.0249,
-  "cast_objects": 77,
+  "cast_objects": 78,
   "set_objects": 343,
   "cast": [
     "harika",

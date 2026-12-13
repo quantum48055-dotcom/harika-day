@@ -226,7 +226,10 @@
     112
    ],
    "lid_edge_lam_deg": 75,
-   "note_loop9": "Loop 9: lids shade flat (style.toon_overrides.lid_harika); a lid_edge lash strip of zero width while open sits at phi 100-112 deg (lam +-75) when closed."
+   "note_loop9": "Loop 9: lids shade flat (style.toon_overrides.lid_harika); a lid_edge lash strip of zero width while open sits at phi 100-112 deg (lam +-75) when closed.",
+   "lid_edge_offset": 1.03,
+   "lid_edge_droop_deg": 6,
+   "note_loop10": "Loop 10: lash strip lifted to 1.03 x lid radius (no z-fight stipple) and drooping 6 deg at the middle so the closed line curves."
   },
   "brow": {
    "el_above_eye": 24,
@@ -704,7 +707,7 @@
      "color": "pinafore",
      "bone": "pelvis",
      "z_top": 0.66,
-     "z_bot": 0.36,
+     "z_bot": 0.335,
      "margin_m": 0.024,
      "flare": 1.3,
      "thickness_m": 0.008,
@@ -717,11 +720,12 @@
      "thigh_blend": {
       "left": "knee_L",
       "right": "knee_R",
-      "max": 0.85,
-      "front_gain": 1.4,
+      "max": 0.95,
+      "front_gain": 1.8,
       "blend_x_m": 0.06,
       "note": "Loop 9: front half follows the thighs so a seated rider's knee lifts the hem (chars/outfits.py thigh_blend)."
-     }
+     },
+     "note_loop10": "Loop 10: hem 2.5 cm lower (z_bot 0.36 -> 0.335) and more thigh weight at the front (max 0.95, front_gain 1.8) so the rider's knee stays under the skirt."
     },
     {
      "id": "socks",
@@ -729,6 +733,9 @@
      "color": "socks",
      "offset_m": 0.006,
      "bones": [
+      "pelvis",
+      "hip_L",
+      "hip_R",
       "knee_L",
       "knee_R",
       "ankle_L",
@@ -741,7 +748,7 @@
        "co": [
         0,
         0,
-        0.33
+        0.6
        ],
        "no": [
         0,
@@ -750,7 +757,20 @@
        ],
        "bones": []
       }
-     ]
+     ],
+     "note_loop10": "Loop 10: sock top 0.33 -> 0.40, hidden under the skirt (hem 0.335) when standing; on the bike the raised thigh near the knee reads as sock, not a skin crescent through the skirt.",
+     "line_art_crease_deg": 0,
+     "note_loop11": "Loop 11: the knee bone's verts end at the knee joint (z 0.30), so the 0.40 cut did nothing and the sock top sat at the knee; thigh bones now included so the cut is real (top hidden under the 0.335 hem when standing). Crease override 0 deg: no crease ink inside the sock. Usage NO_INTERSECTION: the bent knee pushing through the sock drew short intersection strokes inside it (s06 1098/1134).",
+     "line_art_usage": "OCCLUSION_ONLY",
+     "corrective_smooth": {
+      "factor": 1.0,
+      "iterations": 8
+     },
+     "hide_body_under": {
+      "z_max": 0.56
+     },
+     "note_loop12": "Loop 12: two reverts on the sock-top sliver -> opaque white tights (pelvis + leg bones, top cut 0.60, under the 0.66 skirt top) so no gap can open between hem and sock on the bike; body masked under them (z<0.56) so the bent knee cannot show through; Corrective Smooth after the Armature relaxes the knee crumple that drew fold contours.",
+     "note_loop12b": "Loop 12: knee contours still drew inside the near leg with tights + mask + smoothing (s06 1068-1164), so the tights are OCCLUSION_ONLY (like the visor): they hide lines behind them and draw none; the leg reads by the white against skirt, shoes and road."
     },
     {
      "id": "shoes",
@@ -840,6 +860,14 @@
    "buckle_R": 0.06
   },
   "visor_material": "helmet_visor",
-  "note_loop8": "Loop 8: front edge 29 deg (covers the fringe top at 36, 2 deg above the brow top 27), half-ellipse visor in a darker orange, light strap 1.5x thicker."
+  "note_loop8": "Loop 8: front edge 29 deg (covers the fringe top at 36, 2 deg above the brow top 27), half-ellipse visor in a darker orange, light strap 1.5x thicker.",
+  "rim": {
+   "material": "helmet_visor",
+   "inner_front_R": 0.03,
+   "inner_side_R": 0.12,
+   "inner_back_R": 0.15,
+   "outer_frac": 0.98,
+   "note_loop10": "Loop 10: rim lip closes the gap between the shell's bottom edge and the head (skin at the front, hair at the sides/back), so a low camera sees orange, not the dark hollow."
+  }
  }
 }

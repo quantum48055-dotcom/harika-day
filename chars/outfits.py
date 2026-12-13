@@ -127,6 +127,8 @@ def build_hair(ch, sk, k, lo_raw, mat_fn, coll):
 def dominant_bone(dvert, names):
     best, bw = None, 0.0
     for gi, w in dvert.items():
+        if (names.get(gi) or "").startswith("_"):
+            continue  # loop 12: helper groups (body masks) are not bones
         if w > bw:
             best, bw = names.get(gi), w
     return best
@@ -282,6 +284,35 @@ def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cu
     return ob
 
 
+def hide_body_under(body, bones, z_max, k, lo_raw, tag):
+    """Loop 12: mask the body verts that an opaque shell (tights) fully covers, so the bent knee
+    can never poke skin or its contour lines through the shell. z_max in skeleton metres; keep it
+    below the shell's top cut so the shell edge always overlaps visible body."""
+    zb = (z_max - lo_raw) * k
+    names = {g.index: g.name for g in body.vertex_groups}
+    vg = body.vertex_groups.new(name=f"_under_{tag}")
+    ids = []
+    for v in body.data.vertices:
+        best, bw = None, 0.0
+        for g in v.groups:
+            if (names.get(g.group) or "").startswith("_"):
+                continue
+            if g.weight > bw:
+                best, bw = names.get(g.group), g.weight
+        if best in bones and v.co.z < zb:
+            ids.append(v.index)
+    if ids:
+        vg.add(ids, 1.0, "REPLACE")
+    m = body.modifiers.new(f"hide_under_{tag}", "MASK")
+    m.mode = "VERTEX_GROUP"
+    m.vertex_group = vg.name
+    m.invert_vertex_group = True
+    if hasattr(body.modifiers, "move"):
+        body.modifiers.move(len(body.modifiers) - 1, 0)
+    body["hidden_under_" + tag] = len(ids)
+    return len(ids)
+
+
 def _drop_small_islands(bm, min_faces):
     seen, drop = set(), []
     for f in bm.faces:
@@ -371,6 +402,7 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
     mats = {key: (mat_fn(f"outfit_{oname}_{key}", hexv) if mat_fn else None) for key, hexv in colors.items()}
     parts, hems = [], []
     necklines = {}
+    hides = []
     for piece in outfit["pieces"]:
         kind = piece["kind"]
         mat = mats.get(piece["color"])
@@ -380,6 +412,24 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
                                  ch.get("k", 1.0), ch.get("lo_raw", 0.0), piece.get("neckline"))
             if "neckline" in ob:
                 necklines[piece["id"]] = dict(ob["neckline"])
+            if piece.get("line_art_crease_deg") is not None:
+                # loop 11: per-shell crease override (0 deg = no crease ink inside, outline kept)
+                ob.lineart.use_crease_override = True
+                ob.lineart.crease_threshold = math.radians(piece["line_art_crease_deg"])
+            if piece.get("line_art_usage"):
+                ob.lineart.usage = piece["line_art_usage"]
+            if piece.get("corrective_smooth"):
+                # loop 12: relax the bent-knee crumple on the shell so it draws no fold contours
+                cs = piece["corrective_smooth"]
+                m = ob.modifiers.new("corrective_smooth", "CORRECTIVE_SMOOTH")
+                m.factor = cs.get("factor", 1.0)
+                m.iterations = cs.get("iterations", 8)
+                m.smooth_type = cs.get("smooth_type", "LENGTH_WEIGHTED")
+                m.rest_source = "ORCO"
+            if piece.get("hide_body_under"):
+                # applied after every piece is built: the mask group must not join the
+                # dominant-bone test of later shells (it dropped the shoes)
+                hides.append((set(piece["bones"]), piece["hide_body_under"]["z_max"], piece["id"]))
         elif kind == "hem":
             # z in skeleton metres (same frame as the joints), converted to the scaled body
             zk, zlo = ch.get("k", 1.0), ch.get("lo_raw", 0.0)
@@ -407,10 +457,12 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
         else:
             continue
         parts.append(ob)
+    hidden = {tag: hide_body_under(body, bones, z_max, ch.get("k", 1.0), ch.get("lo_raw", 0.0), tag)
+              for bones, z_max, tag in hides}
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     tris = sum(sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).data.polygons) for o in parts)
-    return {"outfit": oname, "objects": [o.name for o in parts], "tris": tris,
+    return {"outfit": oname, "body_hidden_verts": hidden, "objects": [o.name for o in parts], "tris": tris,
             "deformed_by_rig": all(any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)
                                    for o in parts),
             "colors": colors, "hand_clip_verts": hand_clip(body, hems), "necklines": necklines}
@@ -484,6 +536,36 @@ def build_helmet(ch, sk, k, lo_raw, mat_fn, coll):
     sol.use_even_offset = True
     parent_to_bone(shell, arm, bone, Matrix.Identity(4))
     parts = [shell]
+    # loop 10: rim lip from the shell's outer bottom edge in to the head/hair, so a low or side
+    # camera no longer looks up into the dark hollow between shell and hair under the brim
+    rim = hm.get("rim")
+    if rim:
+        ring = dirs[1 + (nv - 1) * nu:]
+        rverts = []
+        for i, d in enumerate(ring):
+            az = -180.0 + 360.0 * i / nu
+            a = abs(az)
+            if a <= hm["front_half_deg"]:
+                inner = rim["inner_front_R"]
+            elif a <= 90.0:
+                inner = _lerp(rim["inner_front_R"], rim["inner_side_R"], (a - hm["front_half_deg"]) / (90.0 - hm["front_half_deg"]))
+            else:
+                inner = _lerp(rim["inner_side_R"], rim["inner_back_R"], (a - 90.0) / 90.0)
+            sd = Vector((d.x * s.x, d.y * s.y, d.z * s.z))
+            outer = 1.0 + hm["offset_R"] + hm["dome_R"] * max(0.0, d.z) + hm["thickness_R"] * rim.get("outer_frac", 0.98)
+            rverts += [tuple(c + sd * R * outer), tuple(c + sd * R * (1.0 + inner))]
+        rfaces = [(2 * i, 2 * ((i + 1) % nu), 2 * ((i + 1) % nu) + 1, 2 * i + 1) for i in range(nu)]
+        rme = bpy.data.meshes.new(f"{name}_helmet_rim")
+        rme.from_pydata(rverts, [], rfaces)
+        rmat = mat_fn(rim["material"], None) if mat_fn else None
+        if rmat is not None:
+            rme.materials.append(rmat)
+        rob = bpy.data.objects.new(rme.name, rme)
+        coll.objects.link(rob)
+        if hasattr(rob, "lineart"):
+            rob.lineart.usage = "OCCLUSION_ONLY"
+        parent_to_bone(rob, arm, bone, Matrix.Identity(4))
+        parts.append(rob)
     # visor: a flattened half-disc sticking out over the forehead
     vz = hm["front_el"] + hm["visor"]["el_above_deg"]
     vp, vn = surface_point(hf, 0.0, vz, lift=hm["offset_R"] * R)

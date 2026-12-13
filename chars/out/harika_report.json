@@ -139,6 +139,7 @@
   },
   "outfit": {
     "outfit": "home",
+    "body_hidden_verts": {},
     "objects": [
       "harika_home_kurta",
       "harika_home_leggings",
@@ -165,7 +166,7 @@
   "turnaround": "chars/out/harika_turnaround.png",
   "expression_sheet": "chars/out/harika_expressions.png",
   "expression_mean_pixel_change": {
-    "blink": 1.077,
+    "blink": 1.171,
     "A": 0.153,
     "I": 0.083,
     "U": 0.051,

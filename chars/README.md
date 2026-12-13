@@ -54,3 +54,18 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   Hem pieces can take `thigh_blend`: the skirt front blends from the pelvis at the waist to the
   thighs at the hem, so a seated rider's knee lifts the hem. `rider.py` leans the chest up to
   `rider_lean_max_extra_deg` (8) further until the arm IK reaches the grips (s06: 22°, 0.12 cm).
+- Loop 10: helmet `rim` (skeleton `helmet.rim`): a lip from the shell's outer bottom edge in to the
+  head (skin at the front, hair at the sides/back), lifted visor orange, occlusion-only ink, so a
+  low or side camera no longer sees the dark hollow under the brim. Lash strip: `lid_edge_offset`
+  (1.03 × lid radius, no z-fight stipple) and `lid_edge_droop_deg` (6°, lower in the middle, so
+  the closed line curves). School: skirt hem 2.5 cm lower with more front thigh weight, and the
+  socks run to 0.40 m (hidden under the skirt standing) so the rider's raised knee reads as sock.
+- Loop 11–12: shell pieces take Line Art overrides `line_art_crease_deg` (per-object crease
+  threshold; 0 = no crease ink inside) and `line_art_usage` (e.g. `OCCLUSION_ONLY`: hides lines
+  behind it, draws none). Loop 12 adds `corrective_smooth` (`{factor, iterations}`: a Corrective
+  Smooth after the Armature, relaxing bent-joint crumple) and `hide_body_under` (`{z_max}`: a Mask
+  modifier hides the body verts of the piece's bones below z_max, applied after all pieces so the
+  helper group `_under_<id>` never joins the dominant-bone test; groups starting with `_` are not
+  bones). School socks are now white tights (pelvis + legs, top 0.60 under the 0.66 skirt top,
+  body masked below 0.56, occlusion-only ink), so on the bike no skin gap opens under the hem and
+  no knee contour draws inside the leg.

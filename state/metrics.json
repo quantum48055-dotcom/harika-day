@@ -1,5 +1,5 @@
 {
-  "loop": 9,
+  "loop": 12,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 42640, preview 218.1s"
+        "samples 8, max tris 41541, preview 277.9s"
       ]
     },
     "G4": {
@@ -46,7 +46,7 @@
         "harika: height 1.28 m, 4.62 heads, 22 bones, zero-weight 0, deform 0.357 m, turnaround yes",
         "harika face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet yes",
         "harika hair 3 parts on head bone True, fringe 36 deg vs brow top 27 deg; outfit home 4 pieces, rig-deformed True, colours match style True",
-        "harika helmet 6 parts on head bone True, clears hair True, above brow True; school outfit 5 pieces, colours match True, hand clip verts 0",
+        "harika helmet 7 parts on head bone True, clears hair True, above brow True; school outfit 5 pieces, colours match True, hand clip verts 0",
         "appeal (dance/evening outfits, other cast, on-model in shots) pending: Evaluator scores the rest"
       ]
     },
@@ -82,6 +82,6 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 218.1
+    "preview_render_s": 277.9
   }
 }

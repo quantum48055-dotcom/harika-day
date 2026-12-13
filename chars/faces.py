@@ -150,12 +150,22 @@ def build_eyes(hf, fc, arm, bone, mats, coll, name):
         # loop 9: dark lid-edge (lash) strip just outside the lid's lower edge. Zero width while
         # open (both rows at the open edge, so nothing renders); edge_deg wide when closed.
         if mats.get("lid_edge") is not None:
-            rr = re * e.get("lid_radius", 1.16) * 1.006
+            # loop 10: lifted off the lid (lid_edge_offset, was 1.006: z-fight stipple) and
+            # drooping toward the middle (lid_edge_droop_deg) so the closed lash line curves
+            rr = re * e.get("lid_radius", 1.16) * e.get("lid_edge_offset", 1.006)
             p0, p1 = e.get("lid_edge_phi_deg", [e["lid_blink_deg"] - 10.0, e["lid_blink_deg"]])
+            lam_max = e.get("lid_edge_lam_deg", 80.0)
+            droop = e.get("lid_edge_droop_deg", 0.0)
             sb = len(lids_basis)
             for row in range(2):
                 lids_basis += lid_verts(center, rr, e["lid_open_deg"], nu, 2)[nu:]
-                lids_blink += lid_verts(center, rr, p1 if row else p0, nu, 2, lam_deg=e.get("lid_edge_lam_deg", 80.0))[nu:]
+                ph = p1 if row else p0
+                for i in range(nu):
+                    lam = math.radians(-lam_max + 2 * lam_max * i / (nu - 1))
+                    cmax = math.cos(math.radians(lam_max))
+                    phi = math.radians(ph + droop * (math.cos(lam) - cmax) / max(1e-6, 1.0 - cmax))
+                    lids_blink.append(center + Vector((math.sin(phi) * math.sin(lam), -math.sin(phi) * math.cos(lam),
+                                                       math.cos(phi))) * rr)
             edge_faces += grid_faces(nu, 2, sb)
         pivots.append(piv)
         parts += [white, iris, pupil, hl]
