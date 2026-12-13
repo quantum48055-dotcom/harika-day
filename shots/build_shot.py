@@ -118,7 +118,31 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
                                                              for s in b["spokes"]})}}
     if rider_info:
         info["rider"] = rider_info
-    if "coco" in shot["cast"]:
+    if "coco" in shot["cast"] and lay.get("coco") == "factory":
+        # loop 13: factory Coco (chars/pets.py) with a planted-foot flying trot
+        from chars import pets
+
+        def cmat(name, hex_color):
+            return mat_fn(name, hex_color or palette[name])
+        ch = pets.build_pet("coco", cast_coll, cmat)
+        root = bpy.data.objects.new("coco_root", None)
+        cast_coll.objects.link(root)
+        ox, oy, oz = lay["coco_offset"]
+        for f in (f0, f1):
+            px, py, pz = path(f)
+            root.location = (px + ox, py + oy, pz + oz)
+            root.keyframe_insert("location", frame=f)
+        linear_keys(root)
+        ch["rig"].parent = root
+        ch["rig"].rotation_euler = (0.0, 0.0, math.pi / 2)   # rig forward -Y -> shot +X
+        ch["report"]["trot"] = pets.key_trot(ch, f0, f1, fps, v, lay["coco_trot_hz"], step=1)
+        ch["report"]["foot_slide_cm"] = pets.foot_slide_cm(ch, f0, f1, bpy.context.scene)
+        info["cast"].append("coco")
+        info["coco"] = {"source": "factory", "trot": ch["report"]["trot"],
+                        "foot_slide_cm": ch["report"]["foot_slide_cm"], "tris": ch["report"]["tris"]}
+        info["foot_slide_cm"] = ch["report"]["foot_slide_cm"]
+        info["coco_y_range"] = [path(f0)[1] + oy - 0.35, path(f0)[1] + oy + 0.35]
+    elif "coco" in shot["cast"]:
         c = proxies.coco(cast_coll, mat_fn)
         ox, oy, oz = lay["coco_offset"]
         hz_trot = lay["coco_trot_hz"]

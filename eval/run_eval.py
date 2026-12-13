@@ -75,6 +75,11 @@ def gate_g1(env, touched):
             if not os.path.exists(rel(f"state/previews/latest/{art}")):
                 ok = False
                 notes.append(f"{shot_id}: missing {art}")
+        sheet, build = (rel(f"state/previews/latest/{a}") for a in (f"contact_sheets/{shot_id}.png",
+                                                                      f"{shot_id}_build.json"))
+        if os.path.exists(sheet) and os.path.exists(build) and os.path.getmtime(sheet) < os.path.getmtime(build):
+            ok = False      # loop 13: the contact sheet must be rebuilt after the shot
+            notes.append(f"{shot_id}: contact sheet older than the build")
         keys = rel(f"state/previews/latest/{shot_id}_keys")
         n_keys = len(os.listdir(keys)) if os.path.isdir(keys) else 0
         if n_keys != 8:
@@ -677,9 +682,21 @@ def evaluate(args):
         "gates_pass": gates_pass,
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
-        "metrics": {"film_s": film_seconds(), "foot_slide_cm": None, "beat_offset_f": None,
+        "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": None,
                     "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds()},
     }
+
+
+def foot_slide_worst():
+    """Loop 13: worst stance-foot drift (cm) reported by any built shot (pets.foot_slide_cm)."""
+    vals = []
+    d = rel("state/previews/latest")
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if fn.endswith("_build.json"):
+            v = load_json(f"state/previews/latest/{fn}").get("foot_slide_cm")
+            if v is not None:
+                vals.append(v)
+    return max(vals) if vals else None
 
 
 def main():

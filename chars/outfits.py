@@ -426,6 +426,11 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
                 m.iterations = cs.get("iterations", 8)
                 m.smooth_type = cs.get("smooth_type", "LENGTH_WEIGHTED")
                 m.rest_source = "ORCO"
+            if piece.get("outline_shell"):
+                # loop 13: contour-only ink for an occlusion-only shell (tights): an inverted hull
+                # (Solidify outward, flipped normals, back-face-culled ink material). Only the hull's
+                # far side shows, so it draws the outer silhouette and never a knee fold inside.
+                outline_shell(ob, piece["outline_shell"])
             if piece.get("hide_body_under"):
                 # applied after every piece is built: the mask group must not join the
                 # dominant-bone test of later shells (it dropped the shoes)
@@ -466,6 +471,44 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
             "deformed_by_rig": all(any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)
                                    for o in parts),
             "colors": colors, "hand_clip_verts": hand_clip(body, hems), "necklines": necklines}
+
+
+def outline_material(name, hex_color, alpha=1.0):
+    """Flat ink colour, back faces culled (camera and shadows): the inverted-hull outline."""
+    from render.toon import hex_rgb
+    mat = bpy.data.materials.get(name)
+    if mat is not None:
+        return mat
+    mat = bpy.data.materials.new(name)
+    if bpy.app.version < (5, 0, 0):
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    emit.inputs["Color"].default_value = (*hex_rgb(hex_color), alpha)
+    nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    mat.use_backface_culling = True
+    if hasattr(mat, "use_backface_culling_shadow"):
+        mat.use_backface_culling_shadow = True
+    mat.diffuse_color = (*hex_rgb(hex_color), 1.0)
+    return mat
+
+
+def outline_shell(ob, spec):
+    """Add the inverted-hull outline to a shell object (after its Armature/Corrective Smooth)."""
+    ink = outline_material("ink_outline", spec.get("color", "#3B2F2A"))
+    ob.data.materials.append(ink)
+    sol = ob.modifiers.new("outline_hull", "SOLIDIFY")
+    sol.thickness = spec.get("thickness_m", 0.005)
+    sol.offset = 1.0
+    sol.use_flip_normals = True
+    sol.use_rim = False
+    sol.material_offset = len(ob.data.materials) - 1
+    for m in ob.data.materials[:-1]:
+        if m is not None:
+            m.use_backface_culling = False
+    return sol
 
 
 def hand_clip(body, hems, bones=("hand_L", "hand_R", "wrist_L", "wrist_R")):

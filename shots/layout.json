@@ -12,7 +12,7 @@
       1.95,
       0.12
     ],
-    "coco_trot_hz": 2.6,
+    "coco_trot_hz": 3.0,
     "camera_offset": [
       3.7,
       -2.9,
@@ -40,6 +40,8 @@
     "rider_lean_deg": 14,
     "rider_pelvis_dx": 0.0,
     "rider_pelvis_dz": 0.065,
-    "rider_note": "Loop 8: factory Harika (school + helmet) rides; bike seat/bar fitted to her legs and arms; crank = wheel / gear_ratio, legs by analytic 2-bone IK (chars/rider.py)."
+    "rider_note": "Loop 8: factory Harika (school + helmet) rides; bike seat/bar fitted to her legs and arms; crank = wheel / gear_ratio, legs by analytic 2-bone IK (chars/rider.py).",
+    "coco": "factory",
+    "coco_note": "Loop 13: factory Coco (chars/pets.py) with a planted-foot flying trot at coco_trot_hz; coco_offset z puts its paws on the footpath."
   }
 }

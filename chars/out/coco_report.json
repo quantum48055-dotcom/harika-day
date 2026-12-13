@@ -1,0 +1,71 @@
+{
+  "character": "coco",
+  "height_m": 0.6,
+  "height_target_m": 0.6,
+  "heads_tall": 3.11,
+  "heads_tall_target": null,
+  "bones": 24,
+  "bone_names": [
+    "bhip_L",
+    "bhip_R",
+    "bknee_L",
+    "bknee_R",
+    "bpaw_L",
+    "bpaw_R",
+    "btoe_L",
+    "btoe_R",
+    "chest",
+    "felbow_L",
+    "felbow_R",
+    "fpaw_L",
+    "fpaw_R",
+    "fshoulder_L",
+    "fshoulder_R",
+    "ftoe_L",
+    "ftoe_R",
+    "head",
+    "hips",
+    "neck",
+    "snout",
+    "tail1",
+    "tail2",
+    "tail3"
+  ],
+  "verts": 2649,
+  "tris": 5296,
+  "zero_weight_verts_auto": 0,
+  "zero_weight_verts": 0,
+  "scale_applied": 0.8826,
+  "deform_check_m": null,
+  "pet_face": {
+    "eye_L": "coco_eye_L",
+    "eye_R": "coco_eye_R",
+    "ear_L": "coco_ear_L",
+    "ear_R": "coco_ear_R",
+    "collar": "coco_collar"
+  },
+  "legs": {
+    "FL": [
+      "felbow_L",
+      "fpaw_L",
+      "ftoe_L"
+    ],
+    "FR": [
+      "felbow_R",
+      "fpaw_R",
+      "ftoe_R"
+    ],
+    "BL": [
+      "bknee_L",
+      "bpaw_L",
+      "btoe_L"
+    ],
+    "BR": [
+      "bknee_R",
+      "bpaw_R",
+      "btoe_R"
+    ]
+  },
+  "turnaround": "chars/out/coco_turnaround.png",
+  "turnaround_line_art_strokes": 24
+}

@@ -1,0 +1,310 @@
+{
+ "name": "coco",
+ "note": "Loop 13: Coco the dog for the same character factory. Metres, Blender axes, dog faces -Y (the factory's forward), +Z up, +X = Coco's left. Leg chains: chest -> fshoulder -> felbow -> fpaw -> ftoe (front), hips -> bhip -> bknee -> bpaw -> btoe (back); bones are named after their tail joint, so the upper leg bone is felbow_X / bknee_X and the lower leg fpaw_X / bpaw_X. Skin + Subsurf shrink radii to ~0.6x.",
+ "height_m": 0.6,
+ "heads_tall_target": null,
+ "material": "coco_fur",
+ "subsurf_levels": 2,
+ "head_joint": "head",
+ "joints": {
+  "hips": {
+   "pos": [
+    0,
+    0.17,
+    0.37
+   ],
+   "radius": [
+    0.21,
+    0.2
+   ],
+   "parent": null
+  },
+  "chest": {
+   "pos": [
+    0,
+    -0.11,
+    0.39
+   ],
+   "radius": [
+    0.23,
+    0.22
+   ],
+   "parent": "hips"
+  },
+  "neck": {
+   "pos": [
+    0,
+    -0.21,
+    0.48
+   ],
+   "radius": [
+    0.11,
+    0.11
+   ],
+   "parent": "chest"
+  },
+  "head": {
+   "pos": [
+    0,
+    -0.28,
+    0.55
+   ],
+   "radius": [
+    0.08,
+    0.08
+   ],
+   "parent": "neck"
+  },
+  "snout": {
+   "pos": [
+    0,
+    -0.43,
+    0.525
+   ],
+   "radius": [
+    0.065,
+    0.06
+   ],
+   "parent": "head"
+  },
+  "tail1": {
+   "pos": [
+    0,
+    0.31,
+    0.43
+   ],
+   "radius": [
+    0.045,
+    0.045
+   ],
+   "parent": "hips"
+  },
+  "tail2": {
+   "pos": [
+    0,
+    0.38,
+    0.52
+   ],
+   "radius": [
+    0.035,
+    0.035
+   ],
+   "parent": "tail1"
+  },
+  "tail3": {
+   "pos": [
+    0,
+    0.41,
+    0.61
+   ],
+   "radius": [
+    0.025,
+    0.025
+   ],
+   "parent": "tail2"
+  },
+  "fshoulder_L": {
+   "pos": [
+    0.08,
+    -0.13,
+    0.31
+   ],
+   "radius": [
+    0.08,
+    0.08
+   ],
+   "parent": "chest"
+  },
+  "felbow_L": {
+   "pos": [
+    0.085,
+    -0.115,
+    0.18
+   ],
+   "radius": [
+    0.06,
+    0.06
+   ],
+   "parent": "fshoulder_L"
+  },
+  "fpaw_L": {
+   "pos": [
+    0.08,
+    -0.13,
+    0.045
+   ],
+   "radius": [
+    0.048,
+    0.048
+   ],
+   "parent": "felbow_L"
+  },
+  "ftoe_L": {
+   "pos": [
+    0.08,
+    -0.19,
+    0.03
+   ],
+   "radius": [
+    0.046,
+    0.04
+   ],
+   "parent": "fpaw_L"
+  },
+  "bhip_L": {
+   "pos": [
+    0.08,
+    0.17,
+    0.31
+   ],
+   "radius": [
+    0.095,
+    0.095
+   ],
+   "parent": "hips"
+  },
+  "bknee_L": {
+   "pos": [
+    0.085,
+    0.13,
+    0.18
+   ],
+   "radius": [
+    0.065,
+    0.065
+   ],
+   "parent": "bhip_L"
+  },
+  "bpaw_L": {
+   "pos": [
+    0.08,
+    0.17,
+    0.045
+   ],
+   "radius": [
+    0.048,
+    0.048
+   ],
+   "parent": "bknee_L"
+  },
+  "btoe_L": {
+   "pos": [
+    0.08,
+    0.11,
+    0.03
+   ],
+   "radius": [
+    0.046,
+    0.04
+   ],
+   "parent": "bpaw_L"
+  }
+ },
+ "mirror": [
+  "fshoulder_L",
+  "felbow_L",
+  "fpaw_L",
+  "ftoe_L",
+  "bhip_L",
+  "bknee_L",
+  "bpaw_L",
+  "btoe_L"
+ ],
+ "head_ball": {
+  "joint": "head",
+  "center": [
+   0.0,
+   -0.29,
+   0.575
+  ],
+  "radius": 0.115,
+  "scale": [
+   1.0,
+   1.05,
+   0.95
+  ],
+  "note": "round toon head, as Harika's"
+ },
+ "pet_face": {
+  "eye": {
+   "dir": [
+    0.42,
+    -0.8,
+    0.3
+   ],
+   "radius_R": 0.2,
+   "highlight_R": 0.06
+  },
+  "muzzle": {
+   "joint": "snout",
+   "radius": 0.075,
+   "scale": [
+    1.0,
+    1.25,
+    0.82
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    -0.005
+   ]
+  },
+  "nose": {
+   "radius": 0.022,
+   "scale": [
+    1.3,
+    0.9,
+    0.9
+   ]
+  },
+  "ear": {
+   "dir": [
+    0.86,
+    0.05,
+    0.4
+   ],
+   "length": 0.13,
+   "width": 0.07,
+   "droop_deg": 70
+  },
+  "chest_patch": {
+   "joint": "chest",
+   "radius": 0.09,
+   "scale": [
+    0.85,
+    0.6,
+    1.0
+   ],
+   "offset": [
+    0.0,
+    -0.075,
+    -0.035
+   ]
+  },
+  "collar": {
+   "joint": "neck",
+   "major": 0.088,
+   "minor": 0.016,
+   "tilt_deg": 35
+  }
+ },
+ "trot": {
+  "duty": 0.25,
+  "lift_m": 0.05,
+  "bob_m": 0.012,
+  "front_pole": [
+   0.0,
+   1.0,
+   -0.2
+  ],
+  "back_pole": [
+   0.0,
+   -1.0,
+   -0.2
+  ],
+  "tail_wag_deg": 30,
+  "tail_wag_hz": 3.0,
+  "note": "flying trot: diagonal pairs (FL+BR, FR+BL) half a cycle apart, stance = duty x cycle, so Coco can keep up with the bike (2.5 m/s) with short legs; feet planted in stance (armature-space IK)",
+  "crouch_m": 0.035
+ }
+}

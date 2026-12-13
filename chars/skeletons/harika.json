@@ -770,7 +770,12 @@
       "z_max": 0.56
      },
      "note_loop12": "Loop 12: two reverts on the sock-top sliver -> opaque white tights (pelvis + leg bones, top cut 0.60, under the 0.66 skirt top) so no gap can open between hem and sock on the bike; body masked under them (z<0.56) so the bent knee cannot show through; Corrective Smooth after the Armature relaxes the knee crumple that drew fold contours.",
-     "note_loop12b": "Loop 12: knee contours still drew inside the near leg with tights + mask + smoothing (s06 1068-1164), so the tights are OCCLUSION_ONLY (like the visor): they hide lines behind them and draw none; the leg reads by the white against skirt, shoes and road."
+     "note_loop12b": "Loop 12: knee contours still drew inside the near leg with tights + mask + smoothing (s06 1068-1164), so the tights are OCCLUSION_ONLY (like the visor): they hide lines behind them and draw none; the leg reads by the white against skirt, shoes and road.",
+     "outline_shell": {
+      "thickness_m": 0.014,
+      "color": "#3B2F2A"
+     },
+     "note_loop13": "Loop 13: contour-only outline from an inverted hull (outfits.outline_shell); Line Art stays OCCLUSION_ONLY so knee folds draw nothing."
     },
     {
      "id": "shoes",

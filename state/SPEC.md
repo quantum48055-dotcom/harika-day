@@ -270,3 +270,14 @@ plus any loop where REPO is unreachable or a decision only the user can make com
     "look_approved"). Refine within it; do not push brighter/more saturated or flat picture-book.
   - 2026-12-13, loop 3 check-in: NARRATION. User asked to rewrite n070, n260, n290 as feeling
     lines (what Harika feels). Done in loop 4, line IDs and timing kept.
+
+---------------------------------------------------------------------------------------------
+## PART E — phase shift (Teacher, loop 13; total stays 50)
+
+  P1 ran two loops long on Harika (loops 4–12). Remaining P1 is compressed and P2/P3 shift:
+  13 Coco (factory dog + trot in s06) · 14 Luna (factory cat) · 15 teacher + crossing guard +
+  3–5 seeded classmates in one factory pass · P2 sets 16–21 (16 bedroom · 17 street crossing +
+  school exterior · 18 classroom · 19 dance hall + mirror · 20 music room + garden · 21 props +
+  lighting pass) · P3 layout + animatic 22–24 (22 morning + bike + school · 23 dance + music +
+  garden + bedtime · 24 full-film timing pass) · loop 25 re-plan check-in unchanged · P4–P7 as in
+  Part B.

@@ -69,3 +69,18 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   bones). School socks are now white tights (pelvis + legs, top 0.60 under the 0.66 skirt top,
   body masked below 0.56, occlusion-only ink), so on the bike no skin gap opens under the hem and
   no knee contour draws inside the leg.
+- Loop 13: shells can take `outline_shell` (`{thickness_m, color}`): an inverted hull (Solidify
+  outward, flipped normals, back-face-culled flat ink material `ink_outline`) gives an
+  occlusion-only shell a contour-only outline; the school tights use it (0.014 m), so the legs read
+  as shaped legs without Line Art drawing knee folds inside. `style.toon_overrides.outfit_school_socks`
+  lifts the tights' shadow so the back view stays brighter than the sky.
+- Loop 13: `pets.py` + `skeletons/coco.json`: Coco from the same factory (quadruped joints, round
+  head ball, bones named after tail joints: upper leg `felbow_X`/`bknee_X`, lower leg
+  `fpaw_X`/`bpaw_X`, foot `ftoe_X`/`btoe_X`, tail `tail1..3`). `build_pet` adds the `pet_face`
+  block (eyes + highlights, cream muzzle, nose, floppy ears, chest patch, collar + tag, all
+  bone-parented). `key_trot` keys a flying trot in armature space (diagonal pairs half a cycle
+  apart, stance = `trot.duty`, paws move back at body speed in stance so they stay planted, swing
+  arc, body bob on the rig's local z with paw compensation, `crouch_m` keeps the legs bent within
+  reach, wagging tail) with the rider's analytic two-bone IK; `foot_slide_cm` measures stance drift
+  in world space. `xvfb-run -a python3 chars/pets.py coco --turnaround` →
+  `out/coco_turnaround.png` + `out/coco_report.json`. s06 uses it when layout has `"coco": "factory"`.

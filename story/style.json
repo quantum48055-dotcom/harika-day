@@ -80,7 +80,7 @@
   "hair_harika": "#2A1E1B",
   "eyes_iris": "#4A2E1F",
   "blush": "#E79A8C",
-  "coco_fur": "#E3B886",
+  "coco_fur": "#A36A3C",
   "coco_patch": "#F7EBD5",
   "coco_nose": "#2B2422",
   "luna_fur": "#8E8A99",
@@ -115,7 +115,10 @@
   "helmet_strap": "#E9E6DF",
   "helmet_visor": "#B24E36",
   "lid_harika": "#C68B62",
-  "lid_edge": "#3A2419"
+  "lid_edge": "#3A2419",
+  "coco_ear": "#6E4527",
+  "coco_collar": "#C8463D",
+  "coco_eye": "#231B18"
  },
  "outfits": {
   "home": {
@@ -305,7 +308,7 @@
   "garden": "the family garden: mango tree, marigold beds, a low garden wall, grass",
   "end_card": "Grease Pencil paper card: sketch of the three of them + hand-written title"
  },
- "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden",
+ "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden; loop 13: Coco fur darkened to a warm caramel (#A36A3C) so it reads on the cream street wall (contrast ~4 vs ~1.5) and stays distinct from Harika's skin; cream patch on muzzle/chest, darker ears, red collar",
  "look_approved": {
   "by": "user",
   "date": "2026-12-13",
@@ -329,6 +332,10 @@
   },
   "eye_white": {
    "shadow_lift": 0.8
+  },
+  "outfit_school_socks": {
+   "shadow_lift": 0.55,
+   "highlight_lift": 0.0
   }
  }
 }
