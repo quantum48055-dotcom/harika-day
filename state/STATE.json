@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 3,
+  "loop": 4,
   "loop_budget": 50,
-  "phase": "P0",
-  "lock": {
-    "loop": 3,
-    "started_utc": "2026-12-13T01:50:56+00:00"
-  },
+  "phase": "P1",
+  "lock": null,
   "last_kept": {
-    "loop": 2,
-    "score": 22,
-    "commit": "8346a355f000181078130170309c080067336707"
+    "loop": 3,
+    "score": 27,
+    "commit": "ea65a0a99df98184917fa8640b48e773cf517190"
   },
   "best": {
-    "loop": 2,
-    "score": 22,
-    "commit": "8346a355f000181078130170309c080067336707"
+    "loop": 3,
+    "score": 27,
+    "commit": "ea65a0a99df98184917fa8640b48e773cf517190"
   },
   "kept_commits": [
     {
@@ -27,6 +24,11 @@
       "loop": 2,
       "score": 22,
       "commit": "8346a355f000181078130170309c080067336707"
+    },
+    {
+      "loop": 3,
+      "score": 27,
+      "commit": "ea65a0a99df98184917fa8640b48e773cf517190"
     }
   ],
   "needs_you_loops": [
@@ -35,5 +37,5 @@
     40,
     50
   ],
-  "next_hint": "Loop 3 (NEEDS-YOU): walking skeleton, one shot end to end (blockout set + gray proxies + camera from shots.json -> xvfb-run Eevee 480x270 preview + contact sheet -> animatic stub with temp narration/timed silence), scored. Suggest s06 or s20. story_io.py has loaders + {SCHOOL_SIGN} resolver; style.json has color script + render budget."
+  "next_hint": "Loop 4 (P1): character factory start (skeleton JSON -> Skin modifier -> armature -> auto weights) with Harika first. Cheap fixes first: Line Art radius from px-per-metre + stroke-count check (strokes invisible in s06), toon shadow as darken/multiply (tyres brighten in shadow). Re-render s06 only if touched. Apply the user's loop-3 check-in answers if they arrive (look direction, story bible)."
 }
