@@ -3,7 +3,7 @@ The body, armature and weights come from chars/factory.build_character (same ske
 pipeline as Harika); this module adds the pet face (eyes, nose, muzzle, ears, chest patch,
 collar) from the skeleton's `pet_face` block, a planted-foot flying trot keyed in armature
 space, and a 4-view pet turnaround.
-Usage: xvfb-run -a python3 chars/pets.py coco --turnaround
+Usage: xvfb-run -a python3 chars/pets.py coco --turnaround   (luna --poses: pose-clip sheet)
 Dog rest space: forward = -Y, up = +Z, left = +X (the factory's convention)."""
 import json
 import math
@@ -15,7 +15,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 import bpy  # noqa: E402
-from mathutils import Quaternion, Vector  # noqa: E402
+from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 
 from chars import factory  # noqa: E402
 from chars.faces import no_ink, parent_to_bone  # noqa: E402
@@ -65,21 +65,29 @@ def build_pet_face(ch, sk, mat_fn, coll):
         bpy.context.view_layer.update()
         parent_to_bone(ob, arm, bone, ob.matrix_world.copy())
         return ob
-    eye_mat, white = mat_fn(f"{name}_eye", None), mat_fn("eye_white", "#FFFFFF")
     e = pf["eye"]
+    eye_mat, white = mat_fn(e.get("material", f"{name}_eye"), None), mat_fn("eye_white", "#FFFFFF")
     for sg, side in ((1, "L"), (-1, "R")):
         d = Vector((sg * e["dir"][0], e["dir"][1], e["dir"][2]))
         p = on_head(c, R, s, d, -0.35 * e["radius_R"] * R)
-        eye = geo.sphere(f"{name}_eye_{side}", e["radius_R"] * R, p, eye_mat, coll, seg=16, rings=10)
-        hl = geo.sphere(f"{name}_eye_hl_{side}", e["highlight_R"] * R,
-                        p + d.normalized() * e["radius_R"] * R * 0.75 + Vector((sg * 0.004, 0, 0.012)),
-                        white, coll, seg=8, rings=6)
-        for ob in (eye, hl):
+        er_ = e["radius_R"] * R
+        eye = geo.sphere(f"{name}_eye_{side}", er_, p, eye_mat, coll, scale=tuple(e.get("scale", (1, 1, 1))),
+                         seg=16, rings=10)
+        obs = [eye]
+        if e.get("pupil_slit"):
+            # loop 14 (cat): vertical slit pupil just proud of the iris
+            ps = e["pupil_slit"]
+            obs.append(geo.sphere(f"{name}_pupil_{side}", er_ * ps["radius"], p + d.normalized() * er_ * 0.78,
+                                  mat_fn("pupil", None), coll, scale=tuple(ps["scale"]), seg=12, rings=8))
+        obs.append(geo.sphere(f"{name}_eye_hl_{side}", e["highlight_R"] * R,
+                              p + d.normalized() * er_ * 0.9 + Vector((sg * 0.004, 0, 0.012)),
+                              white, coll, seg=8, rings=6))
+        for ob in obs:
             no_ink(ob)
             attach(ob, head)
         parts[f"eye_{side}"] = eye.name
-    patch = mat_fn(f"{name}_patch", None)
     m = pf["muzzle"]
+    patch = mat_fn(m.get("material", f"{name}_patch"), None)
     snout = joint_final(arm, m["joint"])
     muz = geo.sphere(f"{name}_muzzle", m["radius"] * k, snout + Vector(m["offset"]) * k, patch, coll,
                      scale=m["scale"], seg=20, rings=12)
@@ -88,13 +96,34 @@ def build_pet_face(ch, sk, mat_fn, coll):
     attach(muz, m["joint"])
     n = pf["nose"]
     tip_y = snout.y - m["radius"] * k * m["scale"][1] * 0.92
-    nose = geo.sphere(f"{name}_nose", n["radius"] * k, (0.0, tip_y, snout.z + 0.012), mat_fn(f"{name}_nose", None),
+    nose = geo.sphere(f"{name}_nose", n["radius"] * k, (0.0, tip_y, snout.z + 0.012),
+                      mat_fn(n.get("material", f"{name}_nose"), None),
                       coll, scale=n["scale"], seg=12, rings=8)
     no_ink(nose)
     attach(nose, m["joint"])
-    ear_mat = mat_fn(f"{name}_ear", None)
     er = pf["ear"]
+    ear_mat = mat_fn(er.get("material", f"{name}_ear"), None)
     for sg, side in ((1, "L"), (-1, "R")):
+        if er.get("style") == "cone":
+            # loop 14 (cat): upright pointed ear = cone on the head ball, tilted out, inner pink cone
+            root = on_head(c, R, s, (sg * er["dir"][0], er["dir"][1], er["dir"][2]), -0.15 * er["radius"] * k)
+            L, tilt = er["length"] * k, math.radians(er["tilt_deg"])
+            up = Vector((sg * math.sin(tilt), 0.0, math.cos(tilt)))
+            rot = (0.0, sg * tilt, 0.0)
+            ear = geo.cylinder(f"{name}_ear_{side}", er["radius"] * k, L, root + up * L * 0.5, ear_mat, coll,
+                               rot=rot, segments=12, radius2=0.0)
+            ear.scale = (1.0, er.get("flat", 0.55), 1.0)
+            inner = geo.cylinder(f"{name}_ear_in_{side}", er["radius"] * k * 0.6, L * 0.7,
+                                 root + up * L * 0.42 + Vector((0, -er["radius"] * k * 0.3, 0)),
+                                 mat_fn(er["inner_material"], None), coll, rot=rot, segments=10, radius2=0.0)
+            inner.scale = (1.0, er.get("flat", 0.55) * 0.6, 1.0)
+            no_ink(inner)
+            ear.lineart.use_crease_override = True
+            ear.lineart.crease_threshold = 0.0
+            attach(ear, head)
+            attach(inner, head)
+            parts[f"ear_{side}"] = ear.name
+            continue
         root = on_head(c, R, s, (sg * er["dir"][0], er["dir"][1], er["dir"][2]))
         L, W = er["length"] * k, er["width"] * k
         tilt = math.radians(90 - er["droop_deg"])
@@ -111,15 +140,17 @@ def build_pet_face(ch, sk, mat_fn, coll):
                      scale=cp["scale"], seg=16, rings=10)
     no_ink(pat, "OCCLUSION_ONLY")
     attach(pat, cp["joint"])
-    cl = pf["collar"]
+    cl = pf.get("collar")
+    if not cl:
+        return parts
     nk, hd = joint_final(arm, cl["joint"]), joint_final(arm, head)
-    ctr = nk.lerp(hd, 0.3)
+    ctr = nk.lerp(hd, cl.get("lerp", 0.3))
     axis = (hd - nk).normalized()
     rot = Vector((0, 0, 1)).rotation_difference(axis).to_euler()
     col = geo.torus(f"{name}_collar", cl["major"] * k, cl["minor"] * k, ctr, mat_fn(f"{name}_collar", None), coll,
                     rot=tuple(rot), segments=24, ring=8)
     tag = geo.sphere(f"{name}_tag", 0.014 * k, ctr + Vector((0, -cl["major"] * k, -0.012)),
-                     mat_fn("coco_tag", "#E8B840"), coll, seg=8, rings=6)
+                     mat_fn(f"{name}_tag", "#E8B840"), coll, seg=8, rings=6)
     no_ink(tag)
     attach(col, head)
     attach(tag, head)
@@ -159,7 +190,7 @@ def key_trot(ch, f0, f1, fps, speed, hz, step=2):
     duty, lift, bob_a = tr["duty"], tr["lift_m"], tr["bob_m"]
     stride = speed * duty / hz            # paw travel during stance (armature space)
     rests = {lg: leg_bones(pose, fb, sd)[1].bone.tail_local.copy() for lg, fb, sd, _o in LEGS}
-    tails = [pose[n] for n in ("tail1", "tail2", "tail3")]
+    tails = [pose[n] for n in tail_names(pose)]
     tail_rest = [(pb.bone.tail_local - pb.bone.head_local) for pb in tails]
     crouch = tr.get("crouch_m", 0.0)      # body lower than rest: legs bent, room to reach
     base_z = arm.location.z - crouch
@@ -200,43 +231,183 @@ def key_trot(ch, f0, f1, fps, speed, hz, step=2):
             "world_stride_m": round(speed / hz, 3), "unreachable_keys": unreach, "keys": len(frames)}
 
 
-def foot_slide_cm(ch, f0, f1, scene, samples=48):
-    """Max horizontal world drift of a stance paw within one stance (the gait's own phase)."""
+def tail_names(pose):
+    """tail1..tailN pose-bone names present on the rig, in chain order."""
+    out, i = [], 1
+    while f"tail{i}" in pose:
+        out.append(f"tail{i}")
+        i += 1
+    return out
+
+
+def foot_slide_cm(ch, f0, f1, scene, samples=48, sub=4):
+    """Max horizontal world drift (cm) of a stance paw within one stance (the gait's own phase),
+    measured on the rendered (integer) frames from touch-down to lift-off inclusive.
+    Loop 14: the old 10-90 % window saw one frame of a 2-frame stance and read 0 by construction.
+    Also measured on 1/sub subframes (between per-frame keys, never rendered) and logged with
+    samples per stance and the paw's vertical drift in ch["report"]["foot_slide_detail"]."""
     arm, tr = ch["rig"], ch["sk"]["trot"]
     pose = arm.pose.bones
     hz = ch["report"].get("trot", {}).get("hz")
-    fps = scene.render.fps
-    worst = 0.0
-    starts = {}
-    for f in range(f0, min(f1, f0 + samples) + 1):
-        scene.frame_set(f)
-        cyc = (hz * (f - f0) / fps) % 1.0
-        for lg, fb, sd, off in LEGS:
-            ph = (cyc + off) % 1.0
-            # skip the first and last 10% of stance (touch-down / lift-off frames between keys)
-            if 0.1 * tr["duty"] < ph < 0.9 * tr["duty"]:
-                p = arm.matrix_world @ leg_bones(pose, fb, sd)[1].tail
-                key = (lg, int(hz * (f - f0) / fps + off))
-                if key not in starts:
-                    starts[key] = p.copy()
-                d = Vector((p.x - starts[key].x, p.y - starts[key].y)).length
-                worst = max(worst, d)
+    fps, duty = scene.render.fps, tr["duty"]
+    res = {}
+    for mode, step in (("frames", 1), ("subframes", sub)):
+        worst, worst_z, starts, counts = 0.0, 0.0, {}, {}
+        for i in range((min(f1, f0 + samples) - f0) * step + 1):
+            f, s_ = f0 + i // step, (i % step) / step
+            scene.frame_set(f, subframe=s_)
+            x = hz * (f + s_ - f0) / fps
+            for lg, fb, sd, off in LEGS:
+                ph = (x + off) % 1.0
+                if ph <= duty + 1e-6 or ph >= 1.0 - 1e-6:
+                    p = arm.matrix_world @ leg_bones(pose, fb, sd)[1].tail
+                    key = (lg, math.floor(x + off + 1e-6))
+                    if key not in starts:
+                        starts[key], counts[key] = p.copy(), 0
+                    counts[key] += 1
+                    worst = max(worst, Vector((p.x - starts[key].x, p.y - starts[key].y)).length)
+                    worst_z = max(worst_z, abs(p.z - starts[key].z))
+        inner = sorted(counts.values())[2:-2] or sorted(counts.values())
+        res[mode] = {"slide_cm": round(worst * 100.0, 2), "stance_z_drift_cm": round(worst_z * 100.0, 2),
+                     "stances": len(counts), "samples_per_stance_min": min(inner) if inner else 0}
     scene.frame_set(f0)
-    return round(worst * 100.0, 2)
+    ch["report"]["foot_slide_detail"] = dict(res, window="touch-down..lift-off inclusive",
+                                             note="slide_cm on rendered frames is the gated metric; subframes "
+                                                  "show interpolation between per-frame keys (not rendered)")
+    return res["frames"]["slide_cm"]
 
 
-def turnaround(name, out_png):
-    """Front / three-quarter / side / back toon renders of the pet (landscape panels)."""
+def load_clip(name):
+    with open(os.path.join(ROOT, "motion", "clips", f"{name}.json")) as fh:
+        return json.load(fh)
+
+
+def sample_clip(clip, t):
+    """Pose dict of a pet-pose clip at time t (s): linear blend of numeric fields between keys."""
+    keys = clip["keys"]
+    if t <= keys[0]["t"] or len(keys) == 1:
+        return dict(keys[0])
+    for a, b in zip(keys, keys[1:]):
+        if t <= b["t"]:
+            u = _smooth((t - a["t"]) / (b["t"] - a["t"]))
+            out = {}
+            for k_, va in a.items():
+                vb = b[k_]
+                if isinstance(va, list):
+                    out[k_] = [x + (y - x) * u for x, y in zip(va, vb)]
+                elif isinstance(va, (int, float)):
+                    out[k_] = va + (vb - va) * u
+            return out
+    return dict(keys[-1])
+
+
+def _rot_x(deg):
+    return Matrix.Rotation(math.radians(deg), 4, "X")
+
+
+def _set_rot(pb, head, rot3):
+    """Pose bone with absolute armature-space orientation rot3 @ rest, head at `head`."""
+    pb.matrix = Matrix.Translation(head) @ (rot3 @ pb.bone.matrix_local.to_3x3()).to_4x4()
+    bpy.context.view_layer.update()
+
+
+def pose_pet(ch, pose, t=0.0, sway=None, base=None):
+    """Apply one pet-pose (see motion/clips/*.json 'format') to the rig. The body pitches about the
+    hips joint on the armature object (relative to `base`, its parent-space rest basis); paws go to
+    ground targets with the analytic two-bone IK in armature space; feet stay level; neck + head
+    counter-pitch; tail chain aimed by elevation/side angles plus an optional time sway.
+    Returns (keyed pose bones, metrics)."""
+    arm, sk = ch["rig"], ch["sk"]
+    pose_b = arm.pose.bones
+    if base is None:
+        base = ch.setdefault("_base", arm.matrix_basis.copy())
+    # the Skin root bone "hips" runs from a dummy head to the hips joint: pivot on its tail
+    piv = arm.data.bones["hips"].tail_local.copy() if "hips" in arm.data.bones else Vector((0, 0, 0))
+    pitch = pose["pitch_deg"]
+    off = Matrix.Translation(Vector((0.0, pose["root_dy"], pose["root_dz"])))
+    body = off @ Matrix.Translation(piv) @ _rot_x(pitch) @ Matrix.Translation(-piv)
+    arm.matrix_basis = base @ body
+    bpy.context.view_layer.update()
+    inv = body.inverted()
+    unlevel = _rot_x(-pitch).to_3x3()
+    for pb in pose_b:
+        pb.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    keyed, unreach, miss = [], 0, 0.0
+    tr = sk["trot"]
+    for lg, fb, sd, _o in LEGS:
+        up, lo, ft = leg_bones(pose_b, fb, sd)
+        dy, dz = pose["front_paw"] if fb == "f" else pose["back_paw"]
+        rest = lo.bone.tail_local
+        tgt = inv @ Vector((rest.x, rest.y + dy, rest.z + dz))     # parent-space ground -> armature
+        pole = inv.to_3x3() @ Vector(tr["front_pole"] if fb == "f" else tr["back_pole"])
+        root = up.head.copy()
+        mid, ok = _two_bone(root, tgt, up.bone.length, lo.bone.length, pole)
+        unreach += 0 if ok else 1
+        _aim(up, root, mid - root)
+        _aim(lo, lo.head.copy(), tgt - lo.head)
+        miss = max(miss, (lo.tail - tgt).length)
+        _set_rot(ft, lo.tail.copy(), unlevel)
+        keyed += [up, lo, ft]
+    lvl = pose.get("head_level", 1.0)
+    if "neck" in pose_b and "head" in pose_b:
+        nk, hd = pose_b["neck"], pose_b["head"]
+        _set_rot(nk, nk.head.copy(), _rot_x(-pitch * lvl * 0.5).to_3x3())
+        _set_rot(hd, nk.tail.copy(), _rot_x(-pitch * lvl).to_3x3())
+        keyed += [nk, hd]
+    tails = [pose_b[n] for n in tail_names(pose_b)]
+    head = tails[0].head.copy() if tails else None
+    for i, pb in enumerate(tails):
+        el = math.radians(pose["tail_elev_deg"][min(i, len(pose["tail_elev_deg"]) - 1)])
+        sd_ = pose["tail_side_deg"][min(i, len(pose["tail_side_deg"]) - 1)]
+        if sway:
+            sd_ += sway["deg"] * (1.0 + sway.get("grow", 0.0) * i) * \
+                math.sin(2 * math.pi * sway["hz"] * t - sway["lag_rad"] * i)
+        sr = math.radians(sd_)
+        d = Vector((math.sin(sr) * math.cos(el), math.cos(sr) * math.cos(el), math.sin(el)))
+        _aim(pb, head, inv.to_3x3() @ d)
+        head = pb.tail.copy()
+        keyed.append(pb)
+    paws = [(arm.matrix_basis @ leg_bones(pose_b, fb, sd)[1].tail) for _l, fb, sd, _o in LEGS]
+    ground = (base @ Vector(tuple(pose_b[leg_bones(pose_b, "f", "L")[1].name].bone.tail_local))).z
+    tip = arm.matrix_basis @ tails[-1].tail if tails else None
+    hips_z = (arm.matrix_basis @ piv).z
+    chest_z = (arm.matrix_basis @ arm.data.bones["chest"].tail_local).z if "chest" in arm.data.bones else None
+    return keyed, {"unreachable": unreach, "paw_miss_cm": round(miss * 100, 2),
+                   "paw_ground_err_cm": round(max(abs(p.z - ground) for p in paws) * 100, 2),
+                   "hips_z": round(hips_z, 3), "chest_z": round(chest_z, 3) if chest_z is not None else None,
+                   "tail_tip": [round(v, 3) for v in tip] if tip is not None else None}
+
+
+def key_clip(ch, clip, f0, fps, step=2, dur=None):
+    """Key a pet-pose clip on the rig from frame f0 (pose bones + armature object basis)."""
+    arm = ch["rig"]
+    dur = dur or clip.get("loop_s") or clip["keys"][-1]["t"]
+    frames = list(range(f0, f0 + int(round(dur * fps)) + 1, step))
+    worst = {"unreachable": 0, "paw_miss_cm": 0.0}
+    for f in frames:
+        t = (f - f0) / fps
+        keyed, m = pose_pet(ch, sample_clip(clip, t), t, clip.get("sway"))
+        worst["unreachable"] += m["unreachable"]
+        worst["paw_miss_cm"] = max(worst["paw_miss_cm"], m["paw_miss_cm"])
+        _key(keyed, f)
+        arm.keyframe_insert("location", frame=f)
+        arm.rotation_mode = "XYZ"
+        arm.keyframe_insert("rotation_euler", frame=f)
+    return dict(worst, clip=clip["name"], keys=len(frames))
+
+
+def _studio(name, res_x=360):
+    """Empty studio scene (bright-morning sky + studio key) with the pet built; returns a dict."""
     from render import toon
     from story import story_io
-    from PIL import Image
     style = story_io.load("style.json")
     seg = style["color_script"]["segments"]["bright_morning"]
     scene = bpy.context.scene
     scene.render.engine = toon.eevee_engine_id() or "CYCLES"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = style["render"]["samples_preview"]
-    scene.render.resolution_x, scene.render.resolution_y = 360, 300
+    scene.render.resolution_x, scene.render.resolution_y = res_x, 300
     scene.view_settings.view_transform = style["render"]["view_transform"]
     coll = bpy.data.collections.new("CAST")
     scene.collection.children.link(coll)
@@ -254,17 +425,16 @@ def turnaround(name, out_png):
     cam.data.lens = 50
     scene.collection.objects.link(cam)
     scene.camera = cam
-    h, dist = ch["report"]["height_m"], 1.9
+    h = ch["report"]["height_m"]
+    dist = 1.9 * h / 0.6 if h < 0.5 else 1.9
     la = toon.line_art(scene, coll, cam, style, 1.0, dist)
     if la is not None:
-        la.modifiers["line_art"].radius, _ = toon.line_radius(style, cam, 360, 1.0, dist)
-    frames = []
-    for i, ang in enumerate((0, 45, 90, 180)):
-        a = math.radians(ang)
-        factory.aim(cam, (dist * math.sin(a), -dist * math.cos(a), h * 0.62), (0.0, 0.03, h * 0.45))
-        scene.render.filepath = os.path.join(OUT, f"_pet_{name}_{i}.png")
-        bpy.ops.render.render(write_still=True)
-        frames.append(scene.render.filepath)
+        la.modifiers["line_art"].radius, _ = toon.line_radius(style, cam, res_x, 1.0, dist)
+    return {"scene": scene, "ch": ch, "cam": cam, "la": la, "h": h, "dist": dist, "toon": toon}
+
+
+def _strip(frames, out_png):
+    from PIL import Image
     ims = [Image.open(p).convert("RGB") for p in frames]
     strip = Image.new("RGB", (sum(im.width for im in ims), ims[0].height))
     x = 0
@@ -274,9 +444,48 @@ def turnaround(name, out_png):
     strip.save(out_png)
     for p in frames:
         os.remove(p)
+
+
+def turnaround(name, out_png):
+    """Front / three-quarter / side / back toon renders of the pet (landscape panels)."""
+    st = _studio(name)
+    scene, ch, cam, h, dist = st["scene"], st["ch"], st["cam"], st["h"], st["dist"]
+    frames = []
+    for i, ang in enumerate((0, 45, 90, 180)):
+        a = math.radians(ang)
+        factory.aim(cam, (dist * math.sin(a), -dist * math.cos(a), h * 0.62), (0.0, 0.03 * h / 0.6, h * 0.45))
+        scene.render.filepath = os.path.join(OUT, f"_pet_{name}_{i}.png")
+        bpy.ops.render.render(write_still=True)
+        frames.append(scene.render.filepath)
+    _strip(frames, out_png)
     ch["report"]["turnaround"] = os.path.relpath(out_png, ROOT)
-    if la is not None:
-        ch["report"]["turnaround_line_art_strokes"] = toon.stroke_count(la, scene.frame_current)
+    if st["la"] is not None:
+        ch["report"]["turnaround_line_art_strokes"] = st["toon"].stroke_count(st["la"], scene.frame_current)
+    return ch
+
+
+POSE_PANELS = (("stand", "cat_sit", 0.0), ("sit", "cat_sit", 1.0), ("stretch", "cat_stretch", 1.2),
+               ("tail_wave_a", "cat_tail_wave", 0.5), ("tail_wave_b", "cat_tail_wave", 1.5))
+
+
+def pose_sheet(name, out_png):
+    """Loop 14: side-view (3/4 from the left) panels of the pet's pose clips: stand, sit, stretch,
+    tail wave at two opposite sway phases. Pose metrics go in report['poses']."""
+    st = _studio(name)
+    scene, ch, cam, h, dist = st["scene"], st["ch"], st["cam"], st["h"], st["dist"]
+    a = math.radians(70)
+    factory.aim(cam, (dist * 1.15 * math.sin(a), -dist * 1.15 * math.cos(a), h * 0.7), (0.0, 0.0, h * 0.4))
+    frames, poses = [], {}
+    for i, (label, cname, t) in enumerate(POSE_PANELS):
+        clip = load_clip(cname)
+        _k, m = pose_pet(ch, sample_clip(clip, t), t, clip.get("sway"))
+        poses[label] = dict(m, clip=cname, t=t)
+        scene.render.filepath = os.path.join(OUT, f"_pose_{name}_{i}.png")
+        bpy.ops.render.render(write_still=True)
+        frames.append(scene.render.filepath)
+    _strip(frames, out_png)
+    ch["report"]["poses"] = poses
+    ch["report"]["pose_sheet"] = os.path.relpath(out_png, ROOT)
     return ch
 
 
@@ -284,15 +493,20 @@ def main(argv):
     name = argv[0]
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if "--turnaround" in argv:
+    if "--poses" in argv:
+        ch = pose_sheet(name, os.path.join(OUT, f"{name}_poses.png"))
+        tag = "_poses"
+    elif "--turnaround" in argv:
         ch = turnaround(name, os.path.join(OUT, f"{name}_turnaround.png"))
+        tag = ""
     else:
         coll = bpy.data.collections.new("CAST")
         bpy.context.scene.collection.children.link(coll)
         ch = build_pet(name, coll, None)
+        tag = ""
     rep = {key: v for key, v in ch["report"].items()}
     print("PET", json.dumps(rep))
-    with open(os.path.join(OUT, f"{name}_report.json"), "w") as fh:
+    with open(os.path.join(OUT, f"{name}_report{tag}.json"), "w") as fh:
         json.dump(rep, fh, indent=2)
         fh.write("\n")
     return rep

@@ -1,0 +1,66 @@
+{
+ "skill": "cat sit",
+ "note": "stand -> sit over 1 s: hips drop and the body pitches nose-up about the hips; back paws fold under the haunch, front paws stay planted under the chest, tail wraps round to her left on the ground",
+ "keys": [
+  {
+   "pitch_deg": 0,
+   "root_dy": 0,
+   "root_dz": 0,
+   "front_paw": [
+    0,
+    0
+   ],
+   "back_paw": [
+    0,
+    0
+   ],
+   "head_level": 1.0,
+   "tail_elev_deg": [
+    30,
+    50,
+    70,
+    85,
+    100
+   ],
+   "tail_side_deg": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": 0.0
+  },
+  {
+   "pitch_deg": -34,
+   "root_dy": 0.0,
+   "root_dz": -0.115,
+   "front_paw": [
+    0.035,
+    0
+   ],
+   "back_paw": [
+    -0.09,
+    0
+   ],
+   "head_level": 0.9,
+   "tail_elev_deg": [
+    -70,
+    -25,
+    -5,
+    5,
+    10
+   ],
+   "tail_side_deg": [
+    0,
+    35,
+    75,
+    105,
+    125
+   ],
+   "t": 1.0
+  }
+ ],
+ "name": "cat_sit",
+ "format": "pet-pose v1: body pitch about the hips (deg, + = nose down), root offset (m), paw ground targets as [dy, dz] offsets from the rest paw (m, parent space), head counter-pitch fraction, tail chain elevation/side angles per bone (deg, parent space; elevation 0 = straight back, side + = her left)"
+}

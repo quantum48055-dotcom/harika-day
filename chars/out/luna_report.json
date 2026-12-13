@@ -1,0 +1,72 @@
+{
+  "character": "luna",
+  "height_m": 0.42,
+  "height_target_m": 0.42,
+  "heads_tall": 2.68,
+  "heads_tall_target": null,
+  "bones": 26,
+  "bone_names": [
+    "bhip_L",
+    "bhip_R",
+    "bknee_L",
+    "bknee_R",
+    "bpaw_L",
+    "bpaw_R",
+    "btoe_L",
+    "btoe_R",
+    "chest",
+    "felbow_L",
+    "felbow_R",
+    "fpaw_L",
+    "fpaw_R",
+    "fshoulder_L",
+    "fshoulder_R",
+    "ftoe_L",
+    "ftoe_R",
+    "head",
+    "hips",
+    "neck",
+    "snout",
+    "tail1",
+    "tail2",
+    "tail3",
+    "tail4",
+    "tail5"
+  ],
+  "verts": 2883,
+  "tris": 5760,
+  "zero_weight_verts_auto": 0,
+  "zero_weight_verts": 0,
+  "scale_applied": 0.7081,
+  "deform_check_m": null,
+  "pet_face": {
+    "eye_L": "luna_eye_L",
+    "eye_R": "luna_eye_R",
+    "ear_L": "luna_ear_L",
+    "ear_R": "luna_ear_R"
+  },
+  "legs": {
+    "FL": [
+      "felbow_L",
+      "fpaw_L",
+      "ftoe_L"
+    ],
+    "FR": [
+      "felbow_R",
+      "fpaw_R",
+      "ftoe_R"
+    ],
+    "BL": [
+      "bknee_L",
+      "bpaw_L",
+      "btoe_L"
+    ],
+    "BR": [
+      "bknee_R",
+      "bpaw_R",
+      "btoe_R"
+    ]
+  },
+  "turnaround": "chars/out/luna_turnaround.png",
+  "turnaround_line_art_strokes": 28
+}

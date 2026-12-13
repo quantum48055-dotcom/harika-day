@@ -84,3 +84,12 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   reach, wagging tail) with the rider's analytic two-bone IK; `foot_slide_cm` measures stance drift
   in world space. `xvfb-run -a python3 chars/pets.py coco --turnaround` →
   `out/coco_turnaround.png` + `out/coco_report.json`. s06 uses it when layout has `"coco": "factory"`.
+- Loop 13–14 `pets.py`: pets from the same factory. `build_pet(name)` adds the pet face from the
+  skeleton's `pet_face` block (eyes with optional `pupil_slit`, muzzle, nose, ears as `flap` (dog) or
+  `cone` (cat, with a pink inner cone), chest patch, optional collar with `lerp` toward the head).
+  `key_trot` (dog flying trot), `foot_slide_cm` (loop 14: every stance sampled touch-down to lift-off
+  on subframes; detail in report `foot_slide_detail`), `pose_pet` / `key_clip` (pet-pose clips from
+  `motion/clips/`: body pitch about the hips joint, paw ground targets by two-bone IK, level feet,
+  head counter-pitch, tail chain angles + sway). Note: the Skin root bone `hips` runs from a dummy
+  head to the hips joint; pivot on its tail. `pets.py luna --turnaround` / `--poses` render
+  `out/luna_turnaround.png` and `out/luna_poses.png` (stand, sit, stretch, tail wave x2).

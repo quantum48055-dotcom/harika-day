@@ -1,0 +1,354 @@
+{
+ "name": "luna",
+ "note": "Loop 14: Luna the cat for the same character factory. Metres, Blender axes, cat faces -Y, +Z up, +X = Luna's left. Same leg naming as coco.json (bones named after their tail joint: upper leg felbow_X / bknee_X, lower leg fpaw_X / bpaw_X). Slimmer than Coco, longer legs for her size, small round head ball, 5-bone tail held up. Skin + Subsurf shrink radii to ~0.6x.",
+ "height_m": 0.42,
+ "heads_tall_target": null,
+ "material": "luna_fur",
+ "subsurf_levels": 2,
+ "head_joint": "head",
+ "joints": {
+  "hips": {
+   "pos": [
+    0,
+    0.14,
+    0.3
+   ],
+   "radius": [
+    0.13,
+    0.125
+   ],
+   "parent": null
+  },
+  "chest": {
+   "pos": [
+    0,
+    -0.08,
+    0.31
+   ],
+   "radius": [
+    0.14,
+    0.14
+   ],
+   "parent": "hips"
+  },
+  "neck": {
+   "pos": [
+    0,
+    -0.16,
+    0.38
+   ],
+   "radius": [
+    0.075,
+    0.075
+   ],
+   "parent": "chest"
+  },
+  "head": {
+   "pos": [
+    0,
+    -0.2,
+    0.44
+   ],
+   "radius": [
+    0.06,
+    0.06
+   ],
+   "parent": "neck"
+  },
+  "snout": {
+   "pos": [
+    0,
+    -0.285,
+    0.425
+   ],
+   "radius": [
+    0.042,
+    0.036
+   ],
+   "parent": "head"
+  },
+  "tail1": {
+   "pos": [
+    0,
+    0.25,
+    0.33
+   ],
+   "radius": [
+    0.032,
+    0.032
+   ],
+   "parent": "hips"
+  },
+  "tail2": {
+   "pos": [
+    0,
+    0.33,
+    0.38
+   ],
+   "radius": [
+    0.028,
+    0.028
+   ],
+   "parent": "tail1"
+  },
+  "tail3": {
+   "pos": [
+    0,
+    0.38,
+    0.45
+   ],
+   "radius": [
+    0.025,
+    0.025
+   ],
+   "parent": "tail2"
+  },
+  "tail4": {
+   "pos": [
+    0,
+    0.395,
+    0.53
+   ],
+   "radius": [
+    0.022,
+    0.022
+   ],
+   "parent": "tail3"
+  },
+  "tail5": {
+   "pos": [
+    0,
+    0.37,
+    0.6
+   ],
+   "radius": [
+    0.019,
+    0.019
+   ],
+   "parent": "tail4"
+  },
+  "fshoulder_L": {
+   "pos": [
+    0.055,
+    -0.09,
+    0.24
+   ],
+   "radius": [
+    0.055,
+    0.055
+   ],
+   "parent": "chest"
+  },
+  "felbow_L": {
+   "pos": [
+    0.06,
+    -0.075,
+    0.14
+   ],
+   "radius": [
+    0.04,
+    0.04
+   ],
+   "parent": "fshoulder_L"
+  },
+  "fpaw_L": {
+   "pos": [
+    0.055,
+    -0.09,
+    0.035
+   ],
+   "radius": [
+    0.033,
+    0.033
+   ],
+   "parent": "felbow_L"
+  },
+  "ftoe_L": {
+   "pos": [
+    0.055,
+    -0.13,
+    0.022
+   ],
+   "radius": [
+    0.032,
+    0.027
+   ],
+   "parent": "fpaw_L"
+  },
+  "bhip_L": {
+   "pos": [
+    0.06,
+    0.15,
+    0.24
+   ],
+   "radius": [
+    0.065,
+    0.065
+   ],
+   "parent": "hips"
+  },
+  "bknee_L": {
+   "pos": [
+    0.062,
+    0.105,
+    0.145
+   ],
+   "radius": [
+    0.045,
+    0.045
+   ],
+   "parent": "bhip_L"
+  },
+  "bpaw_L": {
+   "pos": [
+    0.055,
+    0.17,
+    0.035
+   ],
+   "radius": [
+    0.033,
+    0.033
+   ],
+   "parent": "bknee_L"
+  },
+  "btoe_L": {
+   "pos": [
+    0.055,
+    0.125,
+    0.022
+   ],
+   "radius": [
+    0.032,
+    0.027
+   ],
+   "parent": "bpaw_L"
+  }
+ },
+ "mirror": [
+  "fshoulder_L",
+  "felbow_L",
+  "fpaw_L",
+  "ftoe_L",
+  "bhip_L",
+  "bknee_L",
+  "bpaw_L",
+  "btoe_L"
+ ],
+ "head_ball": {
+  "joint": "head",
+  "center": [
+   0.0,
+   -0.215,
+   0.46
+  ],
+  "radius": 0.092,
+  "scale": [
+   1.08,
+   0.95,
+   0.9
+  ],
+  "note": "round toon cat head, wider than tall"
+ },
+ "pet_face": {
+  "eye": {
+   "dir": [
+    0.42,
+    -0.84,
+    0.26
+   ],
+   "radius_R": 0.21,
+   "scale": [
+    1.0,
+    0.8,
+    0.82
+   ],
+   "highlight_R": 0.055,
+   "material": "luna_eyes",
+   "pupil_slit": {
+    "radius": 0.62,
+    "scale": [
+     0.32,
+     0.4,
+     1.0
+    ]
+   }
+  },
+  "muzzle": {
+   "joint": "snout",
+   "radius": 0.05,
+   "scale": [
+    1.25,
+    1.0,
+    0.75
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    -0.008
+   ],
+   "material": "luna_belly"
+  },
+  "nose": {
+   "radius": 0.013,
+   "scale": [
+    1.4,
+    0.8,
+    0.8
+   ],
+   "material": "luna_nose"
+  },
+  "ear": {
+   "style": "cone",
+   "dir": [
+    0.55,
+    0.05,
+    0.83
+   ],
+   "radius": 0.04,
+   "length": 0.075,
+   "tilt_deg": 22,
+   "flat": 0.5,
+   "material": "luna_fur",
+   "inner_material": "luna_ear_inner"
+  },
+  "chest_patch": {
+   "joint": "chest",
+   "radius": 0.075,
+   "scale": [
+    0.8,
+    0.6,
+    1.0
+   ],
+   "offset": [
+    0.0,
+    -0.07,
+    -0.02
+   ],
+   "material": "luna_belly"
+  }
+ },
+ "trot": {
+  "duty": 0.35,
+  "lift_m": 0.04,
+  "bob_m": 0.008,
+  "front_pole": [
+   0.0,
+   1.0,
+   -0.2
+  ],
+  "back_pole": [
+   0.0,
+   -1.0,
+   -0.2
+  ],
+  "tail_wag_deg": 10,
+  "tail_wag_hz": 1.0,
+  "crouch_m": 0.02,
+  "note": "placeholder walk/trot params so pets.key_trot runs on Luna; P4 replaces with a cat walk clip"
+ },
+ "clips": [
+  "cat_sit",
+  "cat_stretch",
+  "cat_tail_wave"
+ ]
+}

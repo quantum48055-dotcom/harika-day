@@ -1,0 +1,143 @@
+{
+  "character": "luna",
+  "height_m": 0.42,
+  "height_target_m": 0.42,
+  "heads_tall": 2.68,
+  "heads_tall_target": null,
+  "bones": 26,
+  "bone_names": [
+    "bhip_L",
+    "bhip_R",
+    "bknee_L",
+    "bknee_R",
+    "bpaw_L",
+    "bpaw_R",
+    "btoe_L",
+    "btoe_R",
+    "chest",
+    "felbow_L",
+    "felbow_R",
+    "fpaw_L",
+    "fpaw_R",
+    "fshoulder_L",
+    "fshoulder_R",
+    "ftoe_L",
+    "ftoe_R",
+    "head",
+    "hips",
+    "neck",
+    "snout",
+    "tail1",
+    "tail2",
+    "tail3",
+    "tail4",
+    "tail5"
+  ],
+  "verts": 2883,
+  "tris": 5760,
+  "zero_weight_verts_auto": 0,
+  "zero_weight_verts": 0,
+  "scale_applied": 0.7081,
+  "deform_check_m": null,
+  "pet_face": {
+    "eye_L": "luna_eye_L",
+    "eye_R": "luna_eye_R",
+    "ear_L": "luna_ear_L",
+    "ear_R": "luna_ear_R"
+  },
+  "legs": {
+    "FL": [
+      "felbow_L",
+      "fpaw_L",
+      "ftoe_L"
+    ],
+    "FR": [
+      "felbow_R",
+      "fpaw_R",
+      "ftoe_R"
+    ],
+    "BL": [
+      "bknee_L",
+      "bpaw_L",
+      "btoe_L"
+    ],
+    "BR": [
+      "bknee_R",
+      "bpaw_R",
+      "btoe_R"
+    ]
+  },
+  "poses": {
+    "stand": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "paw_ground_err_cm": 0.0,
+      "hips_z": 0.209,
+      "chest_z": 0.216,
+      "tail_tip": [
+        -0.0,
+        0.229,
+        0.467
+      ],
+      "clip": "cat_sit",
+      "t": 0.0
+    },
+    "sit": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "paw_ground_err_cm": 0.0,
+      "hips_z": 0.094,
+      "chest_z": 0.187,
+      "tail_tip": [
+        0.191,
+        0.147,
+        -0.002
+      ],
+      "clip": "cat_sit",
+      "t": 1.0
+    },
+    "stretch": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "paw_ground_err_cm": 0.0,
+      "hips_z": 0.169,
+      "chest_z": 0.13,
+      "tail_tip": [
+        -0.0,
+        0.192,
+        0.456
+      ],
+      "clip": "cat_stretch",
+      "t": 1.2
+    },
+    "tail_wave_a": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "paw_ground_err_cm": 0.0,
+      "hips_z": 0.094,
+      "chest_z": 0.187,
+      "tail_tip": [
+        0.236,
+        0.132,
+        -0.002
+      ],
+      "clip": "cat_tail_wave",
+      "t": 0.5
+    },
+    "tail_wave_b": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "paw_ground_err_cm": 0.0,
+      "hips_z": 0.094,
+      "chest_z": 0.187,
+      "tail_tip": [
+        0.117,
+        0.151,
+        -0.002
+      ],
+      "clip": "cat_tail_wave",
+      "t": 1.5
+    }
+  },
+  "pose_sheet": "chars/out/luna_poses.png"
+}

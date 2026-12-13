@@ -139,7 +139,8 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
         ch["report"]["foot_slide_cm"] = pets.foot_slide_cm(ch, f0, f1, bpy.context.scene)
         info["cast"].append("coco")
         info["coco"] = {"source": "factory", "trot": ch["report"]["trot"],
-                        "foot_slide_cm": ch["report"]["foot_slide_cm"], "tris": ch["report"]["tris"]}
+                        "foot_slide_cm": ch["report"]["foot_slide_cm"], "tris": ch["report"]["tris"],
+                        "foot_slide_detail": ch["report"].get("foot_slide_detail")}
         info["foot_slide_cm"] = ch["report"]["foot_slide_cm"]
         info["coco_y_range"] = [path(f0)[1] + oy - 0.35, path(f0)[1] + oy + 0.35]
     elif "coco" in shot["cast"]:

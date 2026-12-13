@@ -1,0 +1,95 @@
+{
+ "skill": "cat stretch",
+ "note": "stand -> play-bow stretch over 1.2 s and back by 2.4 s: front paws reach forward, chest drops below the hips, tail up",
+ "keys": [
+  {
+   "pitch_deg": 0,
+   "root_dy": 0,
+   "root_dz": 0,
+   "front_paw": [
+    0,
+    0
+   ],
+   "back_paw": [
+    0,
+    0
+   ],
+   "head_level": 1.0,
+   "tail_elev_deg": [
+    30,
+    50,
+    70,
+    85,
+    100
+   ],
+   "tail_side_deg": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": 0.0
+  },
+  {
+   "pitch_deg": 17,
+   "root_dy": 0.0,
+   "root_dz": -0.04,
+   "front_paw": [
+    -0.075,
+    0
+   ],
+   "back_paw": [
+    0.0,
+    0
+   ],
+   "head_level": 0.6,
+   "tail_elev_deg": [
+    45,
+    65,
+    80,
+    88,
+    95
+   ],
+   "tail_side_deg": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": 1.2
+  },
+  {
+   "pitch_deg": 0,
+   "root_dy": 0,
+   "root_dz": 0,
+   "front_paw": [
+    0,
+    0
+   ],
+   "back_paw": [
+    0,
+    0
+   ],
+   "head_level": 1.0,
+   "tail_elev_deg": [
+    30,
+    50,
+    70,
+    85,
+    100
+   ],
+   "tail_side_deg": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "t": 2.4
+  }
+ ],
+ "name": "cat_stretch",
+ "format": "pet-pose v1: body pitch about the hips (deg, + = nose down), root offset (m), paw ground targets as [dy, dz] offsets from the rest paw (m, parent space), head counter-pitch fraction, tail chain elevation/side angles per bone (deg, parent space; elevation 0 = straight back, side + = her left)"
+}

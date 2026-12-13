@@ -10,7 +10,7 @@
   "tris": 48594,
   "line_art": true,
   "line_art_source": "CAST",
-  "line_art_strokes": 146,
+  "line_art_strokes": 147,
   "line_art_radius_m": 0.0249,
   "cast_objects": 78,
   "set_objects": 343,
@@ -62,7 +62,23 @@
       "keys": 240
     },
     "foot_slide_cm": 0.0,
-    "tris": 5296
+    "tris": 5296,
+    "foot_slide_detail": {
+      "frames": {
+        "slide_cm": 0.0,
+        "stance_z_drift_cm": 0.0,
+        "stances": 26,
+        "samples_per_stance_min": 3
+      },
+      "subframes": {
+        "slide_cm": 1.42,
+        "stance_z_drift_cm": 1.02,
+        "stances": 26,
+        "samples_per_stance_min": 9
+      },
+      "window": "touch-down..lift-off inclusive",
+      "note": "slide_cm on rendered frames is the gated metric; subframes show interpolation between per-frame keys (not rendered)"
+    }
   },
   "foot_slide_cm": 0.0,
   "coco_y_range": [

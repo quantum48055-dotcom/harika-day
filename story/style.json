@@ -118,7 +118,9 @@
   "lid_edge": "#3A2419",
   "coco_ear": "#6E4527",
   "coco_collar": "#C8463D",
-  "coco_eye": "#231B18"
+  "coco_eye": "#231B18",
+  "luna_nose": "#D98A8E",
+  "luna_ear_inner": "#E9B7B8"
  },
  "outfits": {
   "home": {
@@ -308,7 +310,7 @@
   "garden": "the family garden: mango tree, marigold beds, a low garden wall, grass",
   "end_card": "Grease Pencil paper card: sketch of the three of them + hand-written title"
  },
- "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden; loop 13: Coco fur darkened to a warm caramel (#A36A3C) so it reads on the cream street wall (contrast ~4 vs ~1.5) and stays distinct from Harika's skin; cream patch on muzzle/chest, darker ears, red collar",
+ "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden; loop 13: Coco fur darkened to a warm caramel (#A36A3C) so it reads on the cream street wall (contrast ~4 vs ~1.5) and stays distinct from Harika's skin; cream patch on muzzle/chest, darker ears, red collar Loop 14: Luna = soft grey-lilac fur (luna_fur), pale belly/muzzle (luna_belly), green eyes with slit pupils, pink nose and inner ears.",
  "look_approved": {
   "by": "user",
   "date": "2026-12-13",

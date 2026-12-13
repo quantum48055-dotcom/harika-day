@@ -228,11 +228,11 @@
  "pet_face": {
   "eye": {
    "dir": [
-    0.42,
-    -0.8,
-    0.3
+    0.52,
+    -0.74,
+    0.32
    ],
-   "radius_R": 0.2,
+   "radius_R": 0.21,
    "highlight_R": 0.06
   },
   "muzzle": {
@@ -283,9 +283,11 @@
   },
   "collar": {
    "joint": "neck",
-   "major": 0.088,
+   "major": 0.1,
    "minor": 0.016,
-   "tilt_deg": 35
+   "tilt_deg": 35,
+   "lerp": 0.45,
+   "note": "loop 14: lerp 0.45 toward the head + major 0.10 so the torus clears the neck skin at rest"
   }
  },
  "trot": {
