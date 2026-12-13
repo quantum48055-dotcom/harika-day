@@ -33,9 +33,9 @@ fi
 note "blender mode: $BLENDER_MODE"
 
 # 2. Python audio deps.
-python3 -c "import numpy, scipy" >/dev/null 2>&1 || \
-  pip install --quiet --break-system-packages numpy scipy >>"$LOG" 2>&1 || \
-  pip install --quiet numpy scipy >>"$LOG" 2>&1
+python3 -c "import numpy, scipy, PIL" >/dev/null 2>&1 || \
+  pip install --quiet --break-system-packages numpy scipy pillow >>"$LOG" 2>&1 || \
+  pip install --quiet numpy scipy pillow >>"$LOG" 2>&1
 
 # 3. ffmpeg.
 command -v ffmpeg >/dev/null 2>&1 || { (apt-get install -y -qq ffmpeg >>"$LOG" 2>&1) || note "ffmpeg missing"; }

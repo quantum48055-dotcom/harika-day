@@ -1,0 +1,587 @@
+{
+  "file": "state/previews/latest/animatic.mp4",
+  "duration_s": 300.0,
+  "planned_s": 300.0,
+  "fps": 6,
+  "res": [
+    480,
+    270
+  ],
+  "rendered_shots": [
+    "s06"
+  ],
+  "temp_narration": "timed silence at fallback_wps (no TTS available)",
+  "narration": [
+    {
+      "line_id": "n010",
+      "shot": "s01",
+      "speaker": "narrator",
+      "text": "On a sunny little street, the morning crept in softly.",
+      "start": 1.5,
+      "dur": 5.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n020",
+      "shot": "s02",
+      "speaker": "narrator",
+      "text": "Luna kept the bed warm. Coco had other plans.",
+      "start": 8.5,
+      "dur": 4.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h030",
+      "shot": "s02",
+      "speaker": "harika",
+      "text": "Coco! Good morning.",
+      "start": 15.0,
+      "dur": 1.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n040",
+      "shot": "s03",
+      "speaker": "narrator",
+      "text": "Every good day starts with a big stretch.",
+      "start": 19.0,
+      "dur": 4.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n050",
+      "shot": "s04",
+      "speaker": "narrator",
+      "text": "A quick breakfast, and the most important thing of all: her sketchbook.",
+      "start": 27.0,
+      "dur": 6.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h060",
+      "shot": "s05",
+      "speaker": "harika",
+      "text": "Helmet on!",
+      "start": 36.5,
+      "dur": 1.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n070",
+      "shot": "s05",
+      "speaker": "narrator",
+      "text": "Safe and ready, off she went.",
+      "start": 39.0,
+      "dur": 3.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n080",
+      "shot": "s06",
+      "speaker": "narrator",
+      "text": "Down the leafy street they went, wheels and paws together.",
+      "start": 45.0,
+      "dur": 5.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h090",
+      "shot": "s07",
+      "speaker": "harika",
+      "text": "See you after school!",
+      "start": 55.0,
+      "dur": 2.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n100",
+      "shot": "s08",
+      "speaker": "narrator",
+      "text": "At the crossing, she stopped and looked.",
+      "start": 60.5,
+      "dur": 3.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "g110",
+      "shot": "s08",
+      "speaker": "crossing_guard",
+      "text": "All clear, Harika. Go ahead.",
+      "start": 65.5,
+      "dur": 2.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n120",
+      "shot": "s09",
+      "speaker": "narrator",
+      "text": "Ring, ring! Right on time at Monte Video.",
+      "start": 73.0,
+      "dur": 3.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n130",
+      "shot": "s10",
+      "speaker": "narrator",
+      "text": "Morning lessons first: shapes, numbers and a hand held high.",
+      "start": 81.0,
+      "dur": 5.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n140",
+      "shot": "s11",
+      "speaker": "narrator",
+      "text": "Then came her favorite part of the day: art.",
+      "start": 89.0,
+      "dur": 4.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n150",
+      "shot": "s12",
+      "speaker": "narrator",
+      "text": "And then, the drawing came alive!",
+      "start": 102.0,
+      "dur": 3.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h160",
+      "shot": "s14",
+      "speaker": "harika",
+      "text": "Best drawing ever!",
+      "start": 120.0,
+      "dur": 1.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "t170",
+      "shot": "s15",
+      "speaker": "teacher",
+      "text": "Tha ka dhi mi, tha ka jha nu!",
+      "start": 127.0,
+      "dur": 4.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n180",
+      "shot": "s16",
+      "speaker": "narrator",
+      "text": "Her feet listened for the beat.",
+      "start": 134.0,
+      "dur": 3.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h190",
+      "shot": "s17",
+      "speaker": "harika",
+      "text": "Oops! Again.",
+      "start": 145.0,
+      "dur": 1.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n200",
+      "shot": "s18",
+      "speaker": "narrator",
+      "text": "Wobbles are part of learning.",
+      "start": 150.0,
+      "dur": 2.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n210",
+      "shot": "s19",
+      "speaker": "narrator",
+      "text": "And this time, she nailed it.",
+      "start": 164.0,
+      "dur": 3.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n220",
+      "shot": "s20",
+      "speaker": "narrator",
+      "text": "At home, the tanpura began its gentle hum.",
+      "start": 172.0,
+      "dur": 4.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n230",
+      "shot": "s23",
+      "speaker": "narrator",
+      "text": "Coco wanted to sing too.",
+      "start": 202.0,
+      "dur": 2.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h240",
+      "shot": "s24",
+      "speaker": "harika",
+      "text": "Coco, that's not a swara!",
+      "start": 208.0,
+      "dur": 2.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n250",
+      "shot": "s25",
+      "speaker": "narrator",
+      "text": "When the light turned golden, Harika went out to the garden.",
+      "start": 216.5,
+      "dur": 5.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n260",
+      "shot": "s28",
+      "speaker": "narrator",
+      "text": "Even Luna couldn't sit still.",
+      "start": 247.0,
+      "dur": 2.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n270",
+      "shot": "s29",
+      "speaker": "narrator",
+      "text": "Every drawing she had made that day danced right along with her.",
+      "start": 258.0,
+      "dur": 6.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h280",
+      "shot": "s30",
+      "speaker": "harika",
+      "text": "We did it!",
+      "start": 275.0,
+      "dur": 1.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n290",
+      "shot": "s31",
+      "speaker": "narrator",
+      "text": "One last drawing, of her very best friends.",
+      "start": 281.0,
+      "dur": 4.0,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "h300",
+      "shot": "s32",
+      "speaker": "harika",
+      "text": "Goodnight, you two.",
+      "start": 288.0,
+      "dur": 1.5,
+      "source": "timed_silence"
+    },
+    {
+      "line_id": "n310",
+      "shot": "s33",
+      "speaker": "narrator",
+      "text": "Goodnight, Harika. Goodnight, Coco and Luna.",
+      "start": 295.0,
+      "dur": 3.0,
+      "source": "timed_silence"
+    }
+  ],
+  "edl": [
+    {
+      "shot": "s01",
+      "start": 0.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "n010"
+      ]
+    },
+    {
+      "shot": "s02",
+      "start": 8.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": [
+        "n020",
+        "h030"
+      ]
+    },
+    {
+      "shot": "s03",
+      "start": 18.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "n040"
+      ]
+    },
+    {
+      "shot": "s04",
+      "start": 26.0,
+      "dur": 9.0,
+      "source": "card",
+      "narration": [
+        "n050"
+      ]
+    },
+    {
+      "shot": "s05",
+      "start": 35.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "h060",
+        "n070"
+      ]
+    },
+    {
+      "shot": "s06",
+      "start": 43.0,
+      "dur": 10.0,
+      "source": "render",
+      "narration": [
+        "n080"
+      ]
+    },
+    {
+      "shot": "s07",
+      "start": 53.0,
+      "dur": 7.0,
+      "source": "card",
+      "narration": [
+        "h090"
+      ]
+    },
+    {
+      "shot": "s08",
+      "start": 60.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": [
+        "n100",
+        "g110"
+      ]
+    },
+    {
+      "shot": "s09",
+      "start": 70.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": [
+        "n120"
+      ]
+    },
+    {
+      "shot": "s10",
+      "start": 80.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "n130"
+      ]
+    },
+    {
+      "shot": "s11",
+      "start": 88.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": [
+        "n140"
+      ]
+    },
+    {
+      "shot": "s12",
+      "start": 98.0,
+      "dur": 12.0,
+      "source": "card",
+      "narration": [
+        "n150"
+      ]
+    },
+    {
+      "shot": "s13",
+      "start": 110.0,
+      "dur": 7.0,
+      "source": "card",
+      "narration": []
+    },
+    {
+      "shot": "s14",
+      "start": 117.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "h160"
+      ]
+    },
+    {
+      "shot": "s15",
+      "start": 125.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "t170"
+      ]
+    },
+    {
+      "shot": "s16",
+      "start": 133.0,
+      "dur": 9.0,
+      "source": "card",
+      "narration": [
+        "n180"
+      ]
+    },
+    {
+      "shot": "s17",
+      "start": 142.0,
+      "dur": 7.0,
+      "source": "card",
+      "narration": [
+        "h190"
+      ]
+    },
+    {
+      "shot": "s18",
+      "start": 149.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": [
+        "n200"
+      ]
+    },
+    {
+      "shot": "s19",
+      "start": 159.0,
+      "dur": 11.0,
+      "source": "card",
+      "narration": [
+        "n210"
+      ]
+    },
+    {
+      "shot": "s20",
+      "start": 170.0,
+      "dur": 9.0,
+      "source": "card",
+      "narration": [
+        "n220"
+      ]
+    },
+    {
+      "shot": "s21",
+      "start": 179.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": []
+    },
+    {
+      "shot": "s22",
+      "start": 189.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": []
+    },
+    {
+      "shot": "s23",
+      "start": 197.0,
+      "dur": 9.0,
+      "source": "card",
+      "narration": [
+        "n230"
+      ]
+    },
+    {
+      "shot": "s24",
+      "start": 206.0,
+      "dur": 9.0,
+      "source": "card",
+      "narration": [
+        "h240"
+      ]
+    },
+    {
+      "shot": "s25",
+      "start": 215.0,
+      "dur": 9.0,
+      "source": "card",
+      "narration": [
+        "n250"
+      ]
+    },
+    {
+      "shot": "s26",
+      "start": 224.0,
+      "dur": 12.0,
+      "source": "card",
+      "narration": []
+    },
+    {
+      "shot": "s27",
+      "start": 236.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": []
+    },
+    {
+      "shot": "s28",
+      "start": 246.0,
+      "dur": 10.0,
+      "source": "card",
+      "narration": [
+        "n260"
+      ]
+    },
+    {
+      "shot": "s29",
+      "start": 256.0,
+      "dur": 12.0,
+      "source": "card",
+      "narration": [
+        "n270"
+      ]
+    },
+    {
+      "shot": "s30",
+      "start": 268.0,
+      "dur": 12.0,
+      "source": "card",
+      "narration": [
+        "h280"
+      ]
+    },
+    {
+      "shot": "s31",
+      "start": 280.0,
+      "dur": 6.0,
+      "source": "card",
+      "narration": [
+        "n290"
+      ]
+    },
+    {
+      "shot": "s32",
+      "start": 286.0,
+      "dur": 8.0,
+      "source": "card",
+      "narration": [
+        "h300"
+      ]
+    },
+    {
+      "shot": "s33",
+      "start": 294.0,
+      "dur": 6.0,
+      "source": "card",
+      "narration": [
+        "n310"
+      ]
+    }
+  ]
+}

@@ -1,29 +1,31 @@
 {
-  "loop": 2,
+  "loop": 3,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
-        "preview engine eevee"
+        "preview engine eevee",
+        "s06: 8 keyframes"
       ]
     },
     "G2": {
       "pass": true,
       "notes": [
-        "film 300.0s, 33 shots"
+        "film 300.0s, 33 shots",
+        "animatic 300.0s, rendered ['s06']"
       ]
     },
     "G3": {
       "pass": true,
-      "pending": true,
       "notes": [
-        "no shots rendered yet"
+        "samples 8, max tris 23460, preview 299.1s"
       ]
     },
     "G4": {
       "pass": true,
       "notes": [
-        "visual check pending (no frames)"
+        "s06: Coco stays on the footpath",
+        "visual check: see contact sheets"
       ]
     }
   },
@@ -51,7 +53,7 @@
     "look": {
       "points": 3,
       "notes": [
-        "frames (12) pending"
+        "frames: 1 contact sheet(s); visual points (12) come from the Evaluator"
       ]
     },
     "sound": {
@@ -72,6 +74,6 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": null,
     "lufs": null,
-    "preview_render_s": 0
+    "preview_render_s": 299.1
   }
 }

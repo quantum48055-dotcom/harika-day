@@ -1,0 +1,11 @@
+{
+  "note": "Per-shot layout for build_shot.py: subject paths, cast placement, camera offsets. Metres, set coordinates (street: road along +X, y=0 road centre, +y footpath side for Harika).",
+  "s06": {
+    "speed_mps": 2.5,
+    "harika_start": [0.0, 1.55, 0.0],
+    "coco_offset": [0.9, 1.95, 0.12],
+    "coco_trot_hz": 2.6,
+    "camera_offset": [3.7, -2.9, 1.15],
+    "camera_look": [0.6, 1.0, 0.68]
+  }
+}

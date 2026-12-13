@@ -1,0 +1,169 @@
+"""Assemble one shot from story/shots.json + story/style.json + shots/layout.json.
+Usage (headless): xvfb-run -a python3 shots/build_shot.py s06 [--save /tmp/s06.blend]
+Functions only. Loop 3 supports the street set with riding Harika + trotting Coco (gray proxies);
+other sets/cast are added shot by shot in P2/P3."""
+import json
+import math
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+import bpy  # noqa: E402
+
+from chars import proxies  # noqa: E402
+from render import toon  # noqa: E402
+from sets import geo, street  # noqa: E402
+from shots import cameras  # noqa: E402
+from story import story_io  # noqa: E402
+
+SET_BUILDERS = {"street": street.build_street}
+
+
+def load_layout(shot_id):
+    with open(os.path.join(ROOT, "shots", "layout.json")) as fh:
+        return json.load(fh)[shot_id]
+
+
+def reset_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    return bpy.context.scene
+
+
+def material_factory(style, seg):
+    cache = {}
+
+    def mat_fn(name, hex_color):
+        key = (name, hex_color)
+        if key not in cache:
+            cache[key] = toon.toon_material(name, hex_color, style, seg)
+        return cache[key]
+    return mat_fn
+
+
+def set_render(scene, style, shot):
+    r = style["render"]
+    scene.render.engine = toon.eevee_engine_id() or "CYCLES"
+    if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+        scene.eevee.taa_render_samples = r["samples_preview"]
+    scene.render.resolution_x, scene.render.resolution_y = r["preview_res"]
+    scene.render.resolution_percentage = 100
+    scene.render.fps = r["fps"]
+    scene.view_settings.view_transform = r["view_transform"]
+    scene.render.film_transparent = False
+    scene.frame_start = shot["start_f"]
+    scene.frame_end = shot["start_f"] + shot["dur_f"] - 1
+
+
+def linear_keys(ob):
+    ad = ob.animation_data
+    if not ad or not ad.action:
+        return
+    # Blender 5.x layered actions: fcurves live in channelbags; older builds expose action.fcurves.
+    curves = []
+    if hasattr(ad.action, "fcurves") and bpy.app.version < (5, 0, 0):
+        curves = list(ad.action.fcurves)
+    else:
+        for layer in ad.action.layers:
+            for strip in layer.strips:
+                for bag in strip.channelbags:
+                    curves += list(bag.fcurves)
+    for fc in curves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+
+
+def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
+    """Harika rides along +X at constant speed; wheels spin at distance / r; Coco trots on the
+    footpath side. Returns (subject_path(frame) -> xyz, info)."""
+    f0, f1 = shot["start_f"], shot["start_f"] + shot["dur_f"] - 1
+    v = lay["speed_mps"]
+    hx, hy, hz = lay["harika_start"]
+
+    def path(f):
+        return (hx + v * (f - f0) / fps, hy, hz)
+
+    b = proxies.bike(cast_coll, mat_fn, palette)
+    h = proxies.harika_riding(cast_coll, mat_fn, palette)
+    h["root"].parent = b["root"]
+    for f in (f0, f1):
+        b["root"].location = path(f)
+        b["root"].keyframe_insert("location", frame=f)
+        dist = v * (f - f0) / fps
+        for w in b["wheels"]:
+            w.rotation_euler = (math.pi / 2, dist / proxies.WHEEL_R, 0)
+            w.keyframe_insert("rotation_euler", frame=f)
+    linear_keys(b["root"])
+    for w in b["wheels"]:
+        linear_keys(w)
+    info = {"cast": ["harika", "bike", "helmet", "backpack"], "wheel_r": proxies.WHEEL_R}
+    if "coco" in shot["cast"]:
+        c = proxies.coco(cast_coll, mat_fn)
+        ox, oy, oz = lay["coco_offset"]
+        hz_trot = lay["coco_trot_hz"]
+        for f in range(f0, f1 + 1, 2):
+            t = (f - f0) / fps
+            px, py, pz = path(f)
+            phase = 2 * math.pi * hz_trot * t
+            c["root"].location = (px + ox, py + oy, pz + oz + 0.025 * abs(math.sin(phase)))
+            c["root"].keyframe_insert("location", frame=f)
+            for i, leg in enumerate(c["legs"]):
+                sign = 1 if i in (0, 3) else -1          # diagonal pairs move together (trot)
+                leg.rotation_euler = (0, sign * 0.45 * math.sin(phase), 0)
+                leg.keyframe_insert("rotation_euler", frame=f)
+            c["tail"].rotation_euler = (0, 0, 0.5 * math.sin(phase * 1.5))
+            c["tail"].keyframe_insert("rotation_euler", frame=f)
+        info["cast"].append("coco")
+        info["coco_y_range"] = [py + oy - 0.35, py + oy + 0.35]
+    return path, info
+
+
+def build(shot_id, save=None):
+    shot = story_io.shot_by_id(shot_id)
+    style = story_io.load("style.json")
+    cfg = story_io.config()
+    lay = load_layout(shot_id)
+    seg = style["color_script"]["segments"][shot["tod"]]
+    scene = reset_scene()
+    set_render(scene, style, shot)
+    set_coll = bpy.data.collections.new("SET")
+    cast_coll = bpy.data.collections.new("CAST")  # characters + key props: Line Art source
+    scene.collection.children.link(set_coll)
+    scene.collection.children.link(cast_coll)
+    mat_fn = material_factory(style, seg)
+    if shot["set"] not in SET_BUILDERS:
+        raise RuntimeError(f"set '{shot['set']}' has no builder yet")
+    set_info = SET_BUILDERS[shot["set"]](set_coll, mat_fn, cfg["seed"])
+    path, info = stage_riding(shot, lay, cast_coll, mat_fn, style["palette"], style["render"]["fps"])
+    cam = cameras.make_camera(scene.collection, shot["camera"])
+    if shot["camera"]["move"].startswith("tracking"):
+        cameras.key_track(cam, path, lay["camera_offset"], lay["camera_look"],
+                          (scene.frame_start, scene.frame_end))
+        linear_keys(cam)
+    scene.camera = cam
+    toon.sky_world(scene, seg)
+    toon.key_light(scene, scene.collection, seg)
+    la = toon.line_art(scene, cast_coll, cam, style, style["render"]["preview_res"][1] / 1080)
+    dg = bpy.context.evaluated_depsgraph_get()
+    tris = geo.tri_count(list(scene.objects), dg)
+    report = {"shot": shot_id, "set": shot["set"], "tod": shot["tod"], "frames": [scene.frame_start, scene.frame_end],
+              "lens_mm": cam.data.lens, "tris": tris, "line_art": la is not None,
+              "line_art_source": cast_coll.name if la else None,
+              "cast_objects": len(cast_coll.all_objects), "set_objects": len(set_info["objects"]), **info}
+    print("BUILD", json.dumps(report))
+    out_dir = os.path.join(ROOT, "state", "previews", "latest")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, f"{shot_id}_build.json"), "w") as fh:
+        json.dump(report, fh, indent=2)
+        fh.write("\n")
+    if save:
+        bpy.ops.wm.save_as_mainfile(filepath=save)
+    return report
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    out = args[args.index("--save") + 1] if "--save" in args else None
+    build(args[0], out)

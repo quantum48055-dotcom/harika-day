@@ -1,0 +1,19 @@
+{
+  "shots": {
+    "s06": {
+      "eevee_samples": 8,
+      "tris": 23460,
+      "preview_render_s": 299.1,
+      "frames_rendered": 40,
+      "res": [
+        480,
+        270
+      ],
+      "line_art": true,
+      "line_art_source": "CAST"
+    }
+  },
+  "eevee_samples": 8,
+  "max_tris": 23460,
+  "preview_render_s": 299.1
+}

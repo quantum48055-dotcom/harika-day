@@ -4,7 +4,7 @@
  "render": {
   "engine": "eevee",
   "engine_note": "resolve the id at runtime (5.x BLENDER_EEVEE, 4.2-4.4 BLENDER_EEVEE_NEXT), see render/probe_eevee.py",
-  "samples_preview": 16,
+  "samples_preview": 8,
   "samples_final": 32,
   "preview_res": [
    480,
@@ -16,7 +16,9 @@
   ],
   "fps": 24,
   "view_transform": "Standard",
-  "film_grain": 0.0
+  "film_grain": 0.0,
+  "preview_fps": 4,
+  "preview_note": "loop 3: software Eevee (xvfb + Mesa) costs ~7 s/frame at 8 samples, ~12 s at 16; previews use 8 samples at 4 fps to stay under the 10-min preview budget. Finals stay at 32 on the L4."
  },
  "toon_ramp": {
   "interpolation": "CONSTANT",

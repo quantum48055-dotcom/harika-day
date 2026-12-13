@@ -71,6 +71,15 @@ def gate_g1(env, touched):
         if not os.path.exists(log) or "Traceback" in open(log).read():
             ok = False
             notes.append(f"{shot_id}: missing log or traceback")
+        for art in (f"{shot_id}_preview.mp4", f"{shot_id}_build.json", f"contact_sheets/{shot_id}.png"):
+            if not os.path.exists(rel(f"state/previews/latest/{art}")):
+                ok = False
+                notes.append(f"{shot_id}: missing {art}")
+        keys = rel(f"state/previews/latest/{shot_id}_keys")
+        n_keys = len(os.listdir(keys)) if os.path.isdir(keys) else 0
+        if n_keys != 8:
+            ok = False
+        notes.append(f"{shot_id}: {n_keys} keyframes")
     return {"pass": ok, "notes": notes}
 
 
@@ -143,6 +152,21 @@ def gate_g2():
                 if cue.startswith("vo:") and cue[3:] not in ids:
                     ok = False
                     notes.append(f"{s['id']} cue {cue} has no narration line")
+    anim = "state/previews/latest/animatic_edl.json"
+    if os.path.exists(rel(anim)):
+        meta = load_json(anim)
+        if abs(meta.get("duration_s", 0) - FILM_S) > FILM_TOL_S:
+            ok = False
+        notes.append(f"animatic {meta.get('duration_s')}s, rendered {meta.get('rendered_shots')}")
+        by_id = {s["id"]: s for s in shots}
+        for n in meta.get("narration", []):
+            sh = by_id.get(n["shot"])
+            if not sh or n["start"] < sh["start"] - 1e-6 or n["start"] + n["dur"] > sh["start"] + sh["dur"] + 1e-6:
+                ok = False
+                notes.append(f"animatic narration {n['line_id']} outside its shot")
+        if [e["shot"] for e in meta.get("edl", [])] != [s["id"] for s in shots]:
+            ok = False
+            notes.append("animatic shot order differs from shots.json")
     return {"pass": ok, "notes": notes}
 
 
@@ -154,7 +178,12 @@ def gate_g3():
     b = load_json(path)
     ok = (b.get("eevee_samples", 0) <= MAX_SAMPLES and b.get("max_tris", 0) <= MAX_TRIS
           and b.get("preview_render_s", 0) <= 600)
-    return {"pass": ok, "notes": [json.dumps(b)]}
+    notes = [f"samples {b.get('eevee_samples')}, max tris {b.get('max_tris')}, preview {b.get('preview_render_s')}s"]
+    for sid, sb in b.get("shots", {}).items():
+        if sb.get("line_art") and sb.get("line_art_source") != "CAST":
+            ok = False
+            notes.append(f"{sid}: Line Art source {sb.get('line_art_source')} is not the CAST collection")
+    return {"pass": ok, "notes": notes}
 
 
 def story_text():
@@ -198,6 +227,24 @@ def gate_g4(cfg):
             if "bike" in s.get("action", "").lower() and "helmet" not in blob:
                 ok = False
                 notes.append(f"{s['id']}: bike shot without helmet")
+        street_spec = load_json("sets/street.json") if os.path.exists(rel("sets/street.json")) else None
+        for s in shots:
+            bpath = f"state/previews/latest/{s['id']}_build.json"
+            if not os.path.exists(rel(bpath)):
+                continue
+            br = load_json(bpath)
+            if "bike" in s.get("props", []) and "helmet" not in br.get("cast", []):
+                ok = False
+                notes.append(f"{s['id']}: built bike shot without a helmet")
+            if "coco_y_range" in br and street_spec and s.get("set") == "street":
+                lo = street_spec["road_width_m"] / 2
+                hi = lo + street_spec["footpath_width_m"]
+                y0, y1 = br["coco_y_range"]
+                if not (lo <= y0 and y1 <= hi):
+                    ok = False
+                    notes.append(f"{s['id']}: Coco off the footpath (y {y0:.2f}..{y1:.2f}, footpath {lo}..{hi})")
+                else:
+                    notes.append(f"{s['id']}: Coco stays on the footpath")
         if cfg.get("public_cut") and cfg.get("school_sign", "").lower() in text:
             ok = False
             notes.append("PUBLIC_CUT on but real school sign present")
@@ -317,7 +364,11 @@ def score_look_plan():
         pts += 1
     else:
         notes.append("line weights / toon ramp / samples incomplete")
-    notes.append("frames (12) pending")
+    sheets = rel("state/previews/latest/contact_sheets")
+    if os.path.isdir(sheets) and os.listdir(sheets):
+        notes.append(f"frames: {len(os.listdir(sheets))} contact sheet(s); visual points (12) come from the Evaluator")
+    else:
+        notes.append("frames (12) pending")
     return pts, notes
 
 
@@ -378,6 +429,11 @@ def film_seconds():
     return sum(float(s.get("dur", 0)) for s in shots_list())
 
 
+def preview_seconds():
+    path = "state/previews/latest/budget.json"
+    return load_json(path).get("preview_render_s", 0) if os.path.exists(rel(path)) else 0
+
+
 def pending_category(name, maxpts):
     return 0, [f"{name} ({maxpts}) pending artifacts"]
 
@@ -418,7 +474,7 @@ def evaluate(args):
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
         "metrics": {"film_s": film_seconds(), "foot_slide_cm": None, "beat_offset_f": None,
-                    "bike_sync_err_deg": None, "lufs": None, "preview_render_s": 0},
+                    "bike_sync_err_deg": None, "lufs": None, "preview_render_s": preview_seconds()},
     }
 
 

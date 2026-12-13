@@ -1,0 +1,27 @@
+{
+  "shot": "s06",
+  "set": "street",
+  "tod": "bright_morning",
+  "frames": [
+    1032,
+    1271
+  ],
+  "lens_mm": 28.0,
+  "tris": 23460,
+  "line_art": true,
+  "line_art_source": "CAST",
+  "cast_objects": 49,
+  "set_objects": 343,
+  "cast": [
+    "harika",
+    "bike",
+    "helmet",
+    "backpack",
+    "coco"
+  ],
+  "wheel_r": 0.254,
+  "coco_y_range": [
+    3.15,
+    3.85
+  ]
+}
