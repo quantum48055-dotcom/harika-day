@@ -1,3 +1,7 @@
+> Loop 10 was REVERTED (Evaluator 56, acceptance 3 missed by 5 px). The list below is still loop 9's and matches main.
+> Loop 10's fixes for #1 (side visor), #2 (knee crescent) and the lash line in #3 are in state/patches/loop10_rejected.diff;
+> its Evaluator's list is in state/patches/loop10_evaluator_penalties.md. New top item: run render/contact_sheet.py every loop.
+
 # Penalties (ranked by points lost ÷ fix effort): after loop 9 (Evaluator score 56)
 
 G4 visual check passed this loop. The helmet is on in all 8 s06 bike frames. The home kurta and school shirt keep the

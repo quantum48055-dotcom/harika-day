@@ -1,13 +1,9 @@
 {
   "film": "Harika's Day",
-  "loop": 10,
+  "loop": 11,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 10,
-    "set_utc": "2026-12-13T03:54:30+00:00",
-    "by": "thread session loop 10"
-  },
+  "lock": null,
   "last_kept": {
     "loop": 9,
     "score": 56,
@@ -71,6 +67,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 10 (P1): finish the polish loop 9 left: side-view visor still dark (give the brim underside/side faces the visor material, keep the fringe behind the brim, tuck the nape strap stub); a tan knee crescent still shows on the skirt front in s06 1068/1098/1134 (more thigh weight on the front hem ring or 2-3 cm hem drop); curve the lash strip and offset it 0.5 mm. Then the next P1 items: dance + evening outfits (scoop depth <= 0.045 m), factory Coco and Luna. Keep the approved look.",
+  "next_hint": "Loop 11 (P1): loop 10 REVERTED at 56 (acceptance 3 missed by 5 px). Re-apply state/patches/loop10_rejected.diff (helmet rim lip, curved lifted lash strip, skirt hem drop, socks to 0.40) and close the 2-3 px sock-top sliver in s06 1068/1098 (socks a little higher or a small push on the front hem); remove the stray Line Art dash inside the sock (1098, 1134). Run render/contact_sheet.py after render/preview.py so previews/latest is fresh; delete chars/out/_turn_*.png temps. Then start factory Coco. Keep the approved look.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
