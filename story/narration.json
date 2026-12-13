@@ -1,0 +1,448 @@
+{
+ "film": "Harika's Day",
+ "lang": "en",
+ "voices": {
+  "narrator": "warm storyteller",
+  "harika": "8-year-old girl, bright",
+  "teacher": "kind adult",
+  "crossing_guard": "cheerful adult"
+ },
+ "fallback_wps": 2.0,
+ "note": "line_id is stable: a Telugu (or other) track replaces text and audio per line_id; final voices live at DRIVE_DIR/voices/<line_id>.wav",
+ "lines": [
+  {
+   "line_id": "n010",
+   "shot": "s01",
+   "speaker": "narrator",
+   "text": "On a sunny little street, the morning crept in softly.",
+   "start": 1.5,
+   "max_dur": 5.5,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n020",
+   "shot": "s02",
+   "speaker": "narrator",
+   "text": "Luna kept the bed warm. Coco had other plans.",
+   "start": 8.5,
+   "max_dur": 5.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h030",
+   "shot": "s02",
+   "speaker": "harika",
+   "text": "Coco! Good morning.",
+   "start": 15.0,
+   "max_dur": 2.5,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n040",
+   "shot": "s03",
+   "speaker": "narrator",
+   "text": "Every good day starts with a big stretch.",
+   "start": 19.0,
+   "max_dur": 5.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n050",
+   "shot": "s04",
+   "speaker": "narrator",
+   "text": "A quick breakfast, and the most important thing of all: her sketchbook.",
+   "start": 27.0,
+   "max_dur": 6.5,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h060",
+   "shot": "s05",
+   "speaker": "harika",
+   "text": "Helmet on!",
+   "start": 36.5,
+   "max_dur": 2.0,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n070",
+   "shot": "s05",
+   "speaker": "narrator",
+   "text": "Safe and ready, off she went.",
+   "start": 39.0,
+   "max_dur": 3.5,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n080",
+   "shot": "s06",
+   "speaker": "narrator",
+   "text": "Down the leafy street they went, wheels and paws together.",
+   "start": 45.0,
+   "max_dur": 6.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h090",
+   "shot": "s07",
+   "speaker": "harika",
+   "text": "See you after school!",
+   "start": 55.0,
+   "max_dur": 3.0,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n100",
+   "shot": "s08",
+   "speaker": "narrator",
+   "text": "At the crossing, she stopped and looked.",
+   "start": 60.5,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "g110",
+   "shot": "s08",
+   "speaker": "crossing_guard",
+   "text": "All clear, Harika. Go ahead.",
+   "start": 65.5,
+   "max_dur": 3.0,
+   "lang": "en",
+   "prosody": {
+    "style": "friendly adult",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n120",
+   "shot": "s09",
+   "speaker": "narrator",
+   "text": "Ring, ring! Right on time at {SCHOOL_SIGN}.",
+   "start": 73.0,
+   "max_dur": 5.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n130",
+   "shot": "s10",
+   "speaker": "narrator",
+   "text": "Morning lessons first: shapes, numbers and a hand held high.",
+   "start": 81.0,
+   "max_dur": 5.5,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n140",
+   "shot": "s11",
+   "speaker": "narrator",
+   "text": "Then came her favorite part of the day: art.",
+   "start": 89.0,
+   "max_dur": 5.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n150",
+   "shot": "s12",
+   "speaker": "narrator",
+   "text": "And then, the drawing came alive!",
+   "start": 102.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h160",
+   "shot": "s14",
+   "speaker": "harika",
+   "text": "Best drawing ever!",
+   "start": 120.0,
+   "max_dur": 3.0,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "t170",
+   "shot": "s15",
+   "speaker": "teacher",
+   "text": "Tha ka dhi mi, tha ka jha nu!",
+   "start": 127.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "friendly adult",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n180",
+   "shot": "s16",
+   "speaker": "narrator",
+   "text": "Her feet listened for the beat.",
+   "start": 134.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h190",
+   "shot": "s17",
+   "speaker": "harika",
+   "text": "Oops! Again.",
+   "start": 145.0,
+   "max_dur": 2.5,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n200",
+   "shot": "s18",
+   "speaker": "narrator",
+   "text": "Wobbles are part of learning.",
+   "start": 150.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n210",
+   "shot": "s19",
+   "speaker": "narrator",
+   "text": "And this time, she nailed it.",
+   "start": 164.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n220",
+   "shot": "s20",
+   "speaker": "narrator",
+   "text": "At home, the tanpura began its gentle hum.",
+   "start": 172.0,
+   "max_dur": 5.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n230",
+   "shot": "s23",
+   "speaker": "narrator",
+   "text": "Coco wanted to sing too.",
+   "start": 202.0,
+   "max_dur": 3.5,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h240",
+   "shot": "s24",
+   "speaker": "harika",
+   "text": "Coco, that's not a swara!",
+   "start": 208.0,
+   "max_dur": 3.0,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n250",
+   "shot": "s25",
+   "speaker": "narrator",
+   "text": "When the light turned golden, Harika went out to the garden.",
+   "start": 216.5,
+   "max_dur": 6.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n260",
+   "shot": "s28",
+   "speaker": "narrator",
+   "text": "Even Luna couldn't sit still.",
+   "start": 247.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n270",
+   "shot": "s29",
+   "speaker": "narrator",
+   "text": "Every drawing she had made that day danced right along with her.",
+   "start": 258.0,
+   "max_dur": 6.5,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h280",
+   "shot": "s30",
+   "speaker": "harika",
+   "text": "We did it!",
+   "start": 275.0,
+   "max_dur": 2.5,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n290",
+   "shot": "s31",
+   "speaker": "narrator",
+   "text": "One last drawing, of her very best friends.",
+   "start": 281.0,
+   "max_dur": 5.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "h300",
+   "shot": "s32",
+   "speaker": "harika",
+   "text": "Goodnight, you two.",
+   "start": 288.0,
+   "max_dur": 2.5,
+   "lang": "en",
+   "prosody": {
+    "style": "bright child",
+    "rate_wps": 2.4,
+    "pitch_shift_st": 0
+   }
+  },
+  {
+   "line_id": "n310",
+   "shot": "s33",
+   "speaker": "narrator",
+   "text": "Goodnight, Harika. Goodnight, Coco and Luna.",
+   "start": 295.0,
+   "max_dur": 4.0,
+   "lang": "en",
+   "prosody": {
+    "style": "warm storyteller",
+    "rate_wps": 2.2,
+    "pitch_shift_st": 0
+   }
+  }
+ ]
+}

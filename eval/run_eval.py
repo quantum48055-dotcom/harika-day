@@ -74,30 +74,75 @@ def gate_g1(env, touched):
     return {"pass": ok, "notes": notes}
 
 
+KNOWN_SETS = ["bedroom", "street", "school_exterior", "classroom", "dance_hall", "music_room",
+              "garden", "end_card"]
+SHOT_DUR_RANGE = (6.0, 12.0)
+
+
+def shots_list():
+    shots = load_json("story/shots.json")
+    return shots.get("shots", shots) if isinstance(shots, dict) else shots
+
+
+def narration_doc():
+    doc = load_json("story/narration.json")
+    return doc if isinstance(doc, dict) else {"lines": doc}
+
+
+def word_count(text):
+    return len(re.findall(r"[A-Za-z0-9{}'_]+", text))
+
+
 def gate_g2():
     """Continuity over shots.json + narration.json."""
     if not os.path.exists(rel("story/shots.json")):
         return {"pass": True, "pending": True, "notes": ["story/shots.json not written yet (loop 2)"]}
     notes = []
-    shots = load_json("story/shots.json")
-    shots = shots.get("shots", shots) if isinstance(shots, dict) else shots
+    shots = shots_list()
     total = sum(float(s.get("dur", 0)) for s in shots)
     ok = abs(total - FILM_S) <= FILM_TOL_S
-    notes.append(f"film {total:.1f}s")
+    notes.append(f"film {total:.1f}s, {len(shots)} shots")
+    t = 0.0
     for s in shots:
         missing = [k for k in REQUIRED_SHOT_KEYS if s.get(k) in (None, "", [], {})]
         if missing:
             ok = False
             notes.append(f"{s.get('id', '?')} missing {missing}")
+        if abs(float(s.get("start", -1)) - t) > 1e-6:
+            ok = False
+            notes.append(f"{s.get('id', '?')} starts at {s.get('start')} not {t:g} (gap/overlap)")
+        t += float(s.get("dur", 0))
+        if s.get("set") not in KNOWN_SETS:
+            ok = False
+            notes.append(f"{s.get('id', '?')} unknown set {s.get('set')}")
     if os.path.exists(rel("story/narration.json")):
-        lines = load_json("story/narration.json")
-        lines = lines.get("lines", lines) if isinstance(lines, dict) else lines
+        doc = narration_doc()
+        lines = doc["lines"]
+        wps = float(doc.get("fallback_wps", 2.0))
+        ids = [ln.get("line_id") for ln in lines]
+        if len(ids) != len(set(ids)):
+            ok = False
+            notes.append("duplicate line_id")
+        by_id = {s["id"]: s for s in shots}
         spans = [(float(s["start"]), float(s["start"]) + float(s["dur"])) for s in shots]
         for ln in lines:
             a, b = float(ln["start"]), float(ln["start"]) + float(ln["max_dur"])
             if not any(lo - 1e-6 <= a and b <= hi + 1e-6 for lo, hi in spans):
                 ok = False
                 notes.append(f"line {ln.get('line_id')} crosses a shot cut")
+            sh = by_id.get(ln.get("shot"))
+            if ln.get("shot") and (not sh or not (sh["start"] - 1e-6 <= a and b <= sh["start"] + sh["dur"] + 1e-6)):
+                ok = False
+                notes.append(f"line {ln.get('line_id')} not inside its shot {ln.get('shot')}")
+            need = word_count(ln["text"]) / wps
+            if need > float(ln["max_dur"]) + 1e-6:
+                ok = False
+                notes.append(f"line {ln.get('line_id')} needs {need:.1f}s at {wps:g} w/s > max_dur {ln['max_dur']}")
+        for s in shots:
+            for cue in s.get("audio", []):
+                if cue.startswith("vo:") and cue[3:] not in ids:
+                    ok = False
+                    notes.append(f"{s['id']} cue {cue} has no narration line")
     return {"pass": ok, "notes": notes}
 
 
@@ -146,6 +191,10 @@ def gate_g4(cfg):
         shots = shots.get("shots", shots) if isinstance(shots, dict) else shots
         for s in shots:
             blob = json.dumps(s).lower()
+            if "crossing" in s.get("action", "").lower() and not all(
+                    w in blob for w in ("stop", "look", "crossing_guard")):
+                ok = False
+                notes.append(f"{s['id']}: crossing shot without stop + look + crossing guard")
             if "bike" in s.get("action", "").lower() and "helmet" not in blob:
                 ok = False
                 notes.append(f"{s['id']}: bike shot without helmet")
@@ -159,20 +208,117 @@ def gate_g4(cfg):
 
 # ---------------------------------------------------------------- scored categories
 
+HOBBY_WORDS = {"drawing": ["draw", "sketch"], "dance": ["dance", "adavu"], "music": ["swara", "tanpura", "sing"]}
+
+
+def beat_windows():
+    rows = [ln for ln in read_text("story/beats.md").splitlines() if re.match(r"^\s*-?\s*\d:\d\d", ln)]
+    out = []
+    for row in rows:
+        m = re.search(r"(\d):(\d\d)\D+(\d):(\d\d)", row)
+        if m:
+            a, b, c, d = (int(x) for x in m.groups())
+            out.append((a * 60 + b, c * 60 + d))
+    return out
+
+
 def score_story():
     pts, notes = 0, []
     if os.path.exists(rel("story/beats.md")):
-        beats = [ln for ln in read_text("story/beats.md").splitlines() if re.match(r"^\s*-?\s*\d:\d\d", ln)]
+        beats = beat_windows()
         if len(beats) >= 7:
             pts += 2
         notes.append(f"beat sheet {len(beats)} beats")
-    for path, p in (("story/script.md", 3), ("story/narration.json", 3), ("story/shots.json", 4)):
-        if os.path.exists(rel(path)):
-            pts += p
+    have_shots = os.path.exists(rel("story/shots.json"))
+    have_lines = os.path.exists(rel("story/narration.json"))
+    if have_shots:
+        shots = shots_list()
+        sub = 0
+        lo, hi = SHOT_DUR_RANGE
+        if 25 <= len(shots) <= 35 and all(lo <= float(s["dur"]) <= hi for s in shots):
+            sub += 1
         else:
-            notes.append(f"{path} pending")
+            notes.append(f"{len(shots)} shots or a shot outside {lo:g}-{hi:g}s")
+        uncovered = []
+        for i, (a, b) in enumerate(beat_windows()):
+            beat = f"b{i + 1}"
+            mine = [s for s in shots if s.get("beat") == beat]
+            if not mine or abs(mine[0]["start"] - a) > 2 or abs(mine[-1]["start"] + mine[-1]["dur"] - b) > 2:
+                uncovered.append(beat)
+        if not uncovered:
+            sub += 1
+        else:
+            notes.append(f"beats off their windows: {uncovered}")
+        casts = {c for s in shots for c in s.get("cast", [])}
+        blob = " ".join(s.get("action", "") for s in shots).lower()
+        hobbies = [h for h, words in HOBBY_WORDS.items() if any(w in blob for w in words)]
+        if {"harika", "coco", "luna"} <= casts and len(hobbies) == 3:
+            sub += 1
+        else:
+            notes.append(f"pets/hobbies: cast {sorted(casts)}, hobbies {hobbies}")
+        cfg = load_json("story/config.json")
+        raw_sign = cfg.get("school_sign", "").lower()
+        if raw_sign and raw_sign in (read_text("story/shots.json") + read_text("story/narration.json")).lower():
+            notes.append("school sign hard-coded; use {SCHOOL_SIGN} so PUBLIC_CUT swaps it")
+        else:
+            sub += 1
+        pts += sub
+    else:
+        notes.append("story/shots.json pending")
+    if have_lines:
+        lines = narration_doc()["lines"]
+        speakers = {ln.get("speaker") for ln in lines}
+        if lines and all(re.match(r"^[a-z]\d{3}$", ln.get("line_id", "")) for ln in lines) and "harika" in speakers:
+            pts += 3
+        else:
+            notes.append("narration ids not stable pattern or no Harika lines")
+    else:
+        notes.append("story/narration.json pending")
+    if os.path.exists(rel("story/script.md")) and have_shots and have_lines:
+        script = read_text("story/script.md")
+        absent = [s["id"] for s in shots_list() if s["id"].upper() not in script]
+        absent += [ln["line_id"] for ln in narration_doc()["lines"] if ln["line_id"] not in script]
+        if not absent:
+            pts += 3
+        else:
+            notes.append(f"script.md stale, missing {absent[:5]} (re-run story/make_script.py)")
+    else:
+        notes.append("story/script.md pending")
     notes.append("visual readability (8) pending frames")
     return min(pts, 20), notes
+
+
+def score_look_plan():
+    """Look (15): up to 3 points for style.json before frames exist; frames score the rest."""
+    if not os.path.exists(rel("story/style.json")):
+        return 0, ["story/style.json pending", "frames (12) pending"]
+    st = load_json("story/style.json")
+    pts, notes = 0, []
+    shots = shots_list() if os.path.exists(rel("story/shots.json")) else []
+    segs = st.get("color_script", {}).get("segments", {})
+    tods = {s.get("tod") for s in shots}
+    if shots and tods <= set(segs) and all("key_color" in v and "shadow_tint" in v for v in segs.values()):
+        pts += 1
+    else:
+        notes.append(f"color script missing {sorted(tods - set(segs))}")
+    owners = {}
+    for name, o in st.get("outfits", {}).items():
+        for sid in o.get("shots", []):
+            owners.setdefault(sid, []).append(name)
+    unowned = [s["id"] for s in shots if s["id"] not in owners or len(owners[s["id"]]) != 1]
+    if shots and not unowned:
+        pts += 1
+    else:
+        notes.append(f"outfit not exactly one for {unowned[:5]}")
+    la = st.get("line_art", {})
+    if (la.get("weights_px_1080") and "characters" in la.get("targets", "")
+            and st.get("toon_ramp", {}).get("stops")
+            and st.get("render", {}).get("samples_final", 99) <= MAX_SAMPLES):
+        pts += 1
+    else:
+        notes.append("line weights / toon ramp / samples incomplete")
+    notes.append("frames (12) pending")
+    return pts, notes
 
 
 def score_code_health():
@@ -226,6 +372,12 @@ def score_code_health():
     return pts, notes
 
 
+def film_seconds():
+    if not os.path.exists(rel("story/shots.json")):
+        return None
+    return sum(float(s.get("dur", 0)) for s in shots_list())
+
+
 def pending_category(name, maxpts):
     return 0, [f"{name} ({maxpts}) pending artifacts"]
 
@@ -254,7 +406,7 @@ def evaluate(args):
         "story": score_story(),
         "character": pending_category("character appeal", 20),
         "animation": pending_category("animation", 25),
-        "look": pending_category("look", 15),
+        "look": score_look_plan(),
         "sound": pending_category("sound + edit", 10),
         "code_health": score_code_health(),
     }
@@ -265,7 +417,7 @@ def evaluate(args):
         "gates_pass": gates_pass,
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
-        "metrics": {"film_s": None, "foot_slide_cm": None, "beat_offset_f": None,
+        "metrics": {"film_s": film_seconds(), "foot_slide_cm": None, "beat_offset_f": None,
                     "bike_sync_err_deg": None, "lufs": None, "preview_render_s": 0},
     }
 

@@ -1,0 +1,290 @@
+{
+ "film": "Harika's Day",
+ "look": "pencil-line toon: 3D toon-shaded characters (Shader to RGB + Color Ramp) with Grease Pencil Line Art outlines, Eevee",
+ "render": {
+  "engine": "eevee",
+  "engine_note": "resolve the id at runtime (5.x BLENDER_EEVEE, 4.2-4.4 BLENDER_EEVEE_NEXT), see render/probe_eevee.py",
+  "samples_preview": 16,
+  "samples_final": 32,
+  "preview_res": [
+   480,
+   270
+  ],
+  "final_res": [
+   1920,
+   1080
+  ],
+  "fps": 24,
+  "view_transform": "Standard",
+  "film_grain": 0.0
+ },
+ "toon_ramp": {
+  "interpolation": "CONSTANT",
+  "stops": [
+   [
+    0.0,
+    "shadow"
+   ],
+   [
+    0.42,
+    "base"
+   ],
+   [
+    0.88,
+    "highlight"
+   ]
+  ],
+  "shadow_mix": 0.55,
+  "highlight_mix": 0.25,
+  "note": "shadow/highlight colors are the base color mixed toward the segment's shadow_tint / key color"
+ },
+ "line_art": {
+  "targets": "characters + key props only (no set geometry)",
+  "color": "#3B2F2A",
+  "opacity": 0.9,
+  "weights_px_1080": {
+   "characters": 2.2,
+   "faces_inner": 1.4,
+   "key_props": 1.6,
+   "gp_drawings": 2.0
+  },
+  "scale_with_resolution": true,
+  "crease_deg": 140,
+  "key_props": [
+   "bike",
+   "helmet",
+   "sketchbook",
+   "tanpura",
+   "backpack",
+   "bedside_lamp"
+  ]
+ },
+ "proportions": {
+  "harika_heads_tall": 4.5,
+  "harika_height_m": 1.28,
+  "head_scale_note": "big round head, large eyes, small nose, rounded hands"
+ },
+ "palette": {
+  "skin_harika": "#C68B62",
+  "hair_harika": "#2A1E1B",
+  "eyes_iris": "#4A2E1F",
+  "blush": "#E79A8C",
+  "coco_fur": "#E3B886",
+  "coco_patch": "#F7EBD5",
+  "coco_nose": "#2B2422",
+  "luna_fur": "#8E8A99",
+  "luna_belly": "#ECE7EF",
+  "luna_eyes": "#9BC46B",
+  "teacher_sari": "#4E8C84",
+  "teacher_border": "#D9A441",
+  "crossing_guard_vest": "#F2B33D",
+  "crossing_guard_shirt": "#4F6D8F",
+  "classmates": [
+   "#E07A5F",
+   "#81B29A",
+   "#F2CC8F",
+   "#7F95D1",
+   "#B784A7"
+  ],
+  "helmet": "#E86A4A",
+  "bike_frame": "#3FA7A0",
+  "backpack": "#F2C14E",
+  "sketchbook": "#F7F1E3",
+  "tanpura_wood": "#9C5B33",
+  "marigold": "#F4A93B",
+  "mango_leaf": "#5E9B4E",
+  "walls_home": "#F4E6D0",
+  "classroom_walls": "#E8EFE4",
+  "dance_floor": "#7E5E45",
+  "end_card_paper": "#F7F1E3"
+ },
+ "outfits": {
+  "home": {
+   "shots": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s31",
+    "s32",
+    "s33"
+   ],
+   "colors": {
+    "top": "#C7B8E0",
+    "bottom": "#C7B8E0",
+    "trim": "#F2E3C9"
+   },
+   "desc": "soft lilac pajamas at bedtime/morning, a lilac kurta + leggings for home practice"
+  },
+  "school": {
+   "shots": [
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14"
+   ],
+   "colors": {
+    "shirt": "#FFFFFF",
+    "pinafore": "#2F6F8F",
+    "socks": "#FFFFFF",
+    "shoes": "#3B2F2A"
+   },
+   "desc": "white shirt, teal pinafore, knee socks, closed shoes; helmet in every bike shot"
+  },
+  "dance": {
+   "shots": [
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19"
+   ],
+   "colors": {
+    "top": "#8E3B5B",
+    "pants": "#E2A93B",
+    "sash": "#E2A93B"
+   },
+   "desc": "plum practice top, mustard practice pants with a sash at the waist"
+  },
+  "evening": {
+   "shots": [
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30"
+   ],
+   "colors": {
+    "skirt": "#3FA7A0",
+    "blouse": "#D9534F",
+    "border": "#F4C430"
+   },
+   "desc": "teal long skirt with a yellow border and a red blouse (teal keeps her apart from the marigolds and the golden sky)"
+  }
+ },
+ "color_script": {
+  "order": [
+   "dawn",
+   "bright_morning",
+   "classroom",
+   "warm_afternoon",
+   "golden_hour",
+   "blue_night"
+  ],
+  "segments": {
+   "dawn": {
+    "key_color": "#FFC9A3",
+    "key_energy": 2.0,
+    "key_angle_deg": [
+     12,
+     -60
+    ],
+    "fill_color": "#9FB4E0",
+    "fill_energy": 0.6,
+    "sky_top": "#8FA6D8",
+    "sky_bottom": "#FFD3B0",
+    "shadow_tint": "#6E6A9E",
+    "exposure": -0.2,
+    "mood": "hushed, soft pink-peach"
+   },
+   "bright_morning": {
+    "key_color": "#FFF4DC",
+    "key_energy": 4.0,
+    "key_angle_deg": [
+     40,
+     -35
+    ],
+    "fill_color": "#BFD8F2",
+    "fill_energy": 0.9,
+    "sky_top": "#79B8EB",
+    "sky_bottom": "#D8EEFA",
+    "shadow_tint": "#6C8BB0",
+    "exposure": 0.0,
+    "mood": "fresh, clear, saturated"
+   },
+   "classroom": {
+    "key_color": "#FFF8E8",
+    "key_energy": 3.0,
+    "key_angle_deg": [
+     55,
+     20
+    ],
+    "fill_color": "#E6F0E0",
+    "fill_energy": 1.1,
+    "sky_top": "#A9D2EE",
+    "sky_bottom": "#E9F4F8",
+    "shadow_tint": "#7F9C8A",
+    "exposure": 0.1,
+    "mood": "even, airy, minty"
+   },
+   "warm_afternoon": {
+    "key_color": "#FFE2B0",
+    "key_energy": 3.5,
+    "key_angle_deg": [
+     30,
+     50
+    ],
+    "fill_color": "#F2D2C0",
+    "fill_energy": 0.8,
+    "sky_top": "#8CBFE6",
+    "sky_bottom": "#F6E1C2",
+    "shadow_tint": "#9A6F6A",
+    "exposure": 0.0,
+    "mood": "cozy, honey"
+   },
+   "golden_hour": {
+    "key_color": "#FFB866",
+    "key_energy": 3.2,
+    "key_angle_deg": [
+     8,
+     70
+    ],
+    "fill_color": "#C98FB8",
+    "fill_energy": 0.7,
+    "sky_top": "#F2A65A",
+    "sky_bottom": "#FFE0A3",
+    "shadow_tint": "#8A5A8C",
+    "exposure": 0.1,
+    "mood": "glowing, orange rim light, long shadows"
+   },
+   "blue_night": {
+    "key_color": "#9DB7FF",
+    "key_energy": 0.9,
+    "key_angle_deg": [
+     35,
+     -20
+    ],
+    "fill_color": "#FFCF8A",
+    "fill_energy": 0.7,
+    "sky_top": "#1F2B57",
+    "sky_bottom": "#3C4F86",
+    "shadow_tint": "#2C3566",
+    "exposure": -0.3,
+    "mood": "moonlit blue with one warm lamp pool"
+   }
+  }
+ },
+ "sets": {
+  "bedroom": "Harika's room: bed with patterned quilt, window to the rooftops, bedside lamp, drawings pinned on the wall",
+  "music_room": "living room with the breakfast table by the window and a music corner (mat, tanpura, window sill)",
+  "street": "invented leafy lane: low walls, painted gates, flower pots, the family's front gate and garden fence, a zebra crossing near the school",
+  "school_exterior": "single-storey school with a bike rack and a gate under the school sign ({SCHOOL_SIGN})",
+  "classroom": "bright classroom: small desks, a shape chart, art supplies",
+  "dance_hall": "wooden floor, long wall mirror, a small drum stool for the teacher",
+  "garden": "the family garden: mango tree, marigold beds, a low garden wall, grass",
+  "end_card": "Grease Pencil paper card: sketch of the three of them + hand-written title"
+ },
+ "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden"
+}

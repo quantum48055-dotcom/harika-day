@@ -1,5 +1,5 @@
 {
-  "loop": 1,
+  "loop": 2,
   "gates": {
     "G1": {
       "pass": true,
@@ -9,9 +9,8 @@
     },
     "G2": {
       "pass": true,
-      "pending": true,
       "notes": [
-        "story/shots.json not written yet (loop 2)"
+        "film 300.0s, 33 shots"
       ]
     },
     "G3": {
@@ -31,12 +30,9 @@
   "gates_pass": true,
   "categories": {
     "story": {
-      "points": 2,
+      "points": 12,
       "notes": [
         "beat sheet 7 beats",
-        "story/script.md pending",
-        "story/narration.json pending",
-        "story/shots.json pending",
         "visual readability (8) pending frames"
       ]
     },
@@ -53,9 +49,9 @@
       ]
     },
     "look": {
-      "points": 0,
+      "points": 3,
       "notes": [
-        "look (15) pending artifacts"
+        "frames (12) pending"
       ]
     },
     "sound": {
@@ -69,9 +65,9 @@
       "notes": []
     }
   },
-  "score": 12,
+  "score": 25,
   "metrics": {
-    "film_s": null,
+    "film_s": 300.0,
     "foot_slide_cm": null,
     "beat_offset_f": null,
     "bike_sync_err_deg": null,
