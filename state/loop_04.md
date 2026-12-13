@@ -53,7 +53,7 @@ Top penalties: spokes/hub vanished (wheels read as solid discs), s06 still gray 
 turnaround arms merge in side view + stub feet, no face/hair/outfit, animation unmeasured.
 
 ## Decide
-KEEP: gates pass, 34 > last_kept 27, acceptance 1–5 pass.
+KEEP: gates pass, 34 > last_kept 27, acceptance 1–5 pass. Kept commit 7688251b699b2c5666e93f09a1ecbe8730bcc316. Best refreshed.
 
 ## Next
 Loop 5 (P1): spokes readable again (cheap), then faces.py on the factory Harika (eyes with

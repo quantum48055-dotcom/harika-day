@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 4,
+  "loop": 5,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 4,
-    "started_utc": "2026-12-13T02:12:47+00:00"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 3,
-    "score": 27,
-    "commit": "ea65a0a99df98184917fa8640b48e773cf517190"
+    "loop": 4,
+    "score": 34,
+    "commit": "7688251b699b2c5666e93f09a1ecbe8730bcc316"
   },
   "best": {
-    "loop": 3,
-    "score": 27,
-    "commit": "ea65a0a99df98184917fa8640b48e773cf517190"
+    "loop": 4,
+    "score": 34,
+    "commit": "7688251b699b2c5666e93f09a1ecbe8730bcc316"
   },
   "kept_commits": [
     {
@@ -32,6 +29,11 @@
       "loop": 3,
       "score": 27,
       "commit": "ea65a0a99df98184917fa8640b48e773cf517190"
+    },
+    {
+      "loop": 4,
+      "score": 34,
+      "commit": "7688251b699b2c5666e93f09a1ecbe8730bcc316"
     }
   ],
   "needs_you_loops": [
@@ -40,5 +42,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 4 (P1): character factory start (skeleton JSON -> Skin modifier -> armature -> auto weights) with Harika first. Cheap fixes first: Line Art radius from px-per-metre + stroke-count check (strokes invisible in s06), toon shadow as darken/multiply (tyres brighten in shadow). Re-render s06 only if touched. Apply the user's loop-3 check-in answers if they arrive (look direction, story bible)."
+  "next_hint": "Loop 5 (P1): wheel spokes/hub readable again (light material outside the shadow clamp or out of Line Art), then chars/faces.py on the factory Harika (eyes iris/pupil, blink shape keys, brows, mouth visemes, look-at) + A-pose arms and longer toes in harika.json. Keep the approved look.",
+  "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
