@@ -1,22 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 9,
+  "loop": 10,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 9,
-    "set_utc": "2026-12-13T03:36:12+00:00",
-    "by": "thread session loop 9"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 8,
-    "score": 52,
-    "commit": "58b5e01ee900a82a88d0b52d6e5bea1204747c62"
+    "loop": 9,
+    "score": 56,
+    "commit": "192ca704704e87dce630cf3ba4ca5fa7f21b13f3"
   },
   "best": {
-    "loop": 8,
-    "score": 52,
-    "commit": "58b5e01ee900a82a88d0b52d6e5bea1204747c62"
+    "loop": 9,
+    "score": 56,
+    "commit": "192ca704704e87dce630cf3ba4ca5fa7f21b13f3"
   },
   "kept_commits": [
     {
@@ -58,6 +54,11 @@
       "loop": 8,
       "score": 52,
       "commit": "58b5e01ee900a82a88d0b52d6e5bea1204747c62"
+    },
+    {
+      "loop": 9,
+      "score": 56,
+      "commit": "192ca704704e87dce630cf3ba4ca5fa7f21b13f3"
     }
   ],
   "needs_you_loops": [
@@ -66,6 +67,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 9 (P1): cheap polish first: shadow-free blink lids with a dark lid-edge strip; s06 skirt hem weighted to the thighs (no knee clip) + legs in Line Art; hem-ring no-crease to kill the waist dash; visor at shell orange x0.7 (still near-black in side view); then hands onto the grips (2.4 cm off) + ponytail/backpack secondary in s06. Next P1 items after that: dance + evening outfits (scoop depth <= 0.045 m), Coco and Luna from the factory. Keep the approved look.",
+  "next_hint": "Loop 10 (P1): finish the polish loop 9 left: side-view visor still dark (give the brim underside/side faces the visor material, keep the fringe behind the brim, tuck the nape strap stub); a tan knee crescent still shows on the skirt front in s06 1068/1098/1134 (more thigh weight on the front hem ring or 2-3 cm hem drop); curve the lash strip and offset it 0.5 mm. Then the next P1 items: dance + evening outfits (scoop depth <= 0.045 m), factory Coco and Luna. Keep the approved look.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
