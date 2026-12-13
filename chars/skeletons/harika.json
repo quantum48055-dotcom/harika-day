@@ -1,0 +1,204 @@
+{
+ "name": "harika",
+ "note": "Plain-JSON skeleton for the character factory. Metres, Blender axes (+Z up, -Y front, +X = character's left). Each joint: pos, radius [x, y] for the Skin modifier, parent (null = root). Mirrored joints use _L/_R; 'mirror' lists the _L joints copied to _R with x negated. Skin + Subsurf shrink radii to ~0.6x, so radii here are larger than the final half-widths (loop 4 calibration).",
+ "height_m": 1.28,
+ "heads_tall_target": 4.5,
+ "material": "skin_harika",
+ "subsurf_levels": 2,
+ "head_joint": "head",
+ "joints": {
+  "pelvis": {
+   "pos": [
+    0,
+    0,
+    0.58
+   ],
+   "radius": [
+    0.165,
+    0.125
+   ],
+   "parent": null
+  },
+  "spine": {
+   "pos": [
+    0,
+    0,
+    0.69
+   ],
+   "radius": [
+    0.15,
+    0.11
+   ],
+   "parent": "pelvis"
+  },
+  "chest": {
+   "pos": [
+    0,
+    0,
+    0.8
+   ],
+   "radius": [
+    0.165,
+    0.115
+   ],
+   "parent": "spine"
+  },
+  "neck": {
+   "pos": [
+    0,
+    0,
+    0.93
+   ],
+   "radius": [
+    0.06,
+    0.06
+   ],
+   "parent": "chest"
+  },
+  "head": {
+   "pos": [
+    0,
+    -0.005,
+    1.04
+   ],
+   "radius": [
+    0.06,
+    0.06
+   ],
+   "parent": "neck"
+  },
+  "head_top": {
+   "pos": [
+    0,
+    0,
+    1.22
+   ],
+   "radius": [
+    0.04,
+    0.04
+   ],
+   "parent": "head"
+  },
+  "shoulder_L": {
+   "pos": [
+    0.13,
+    0,
+    0.86
+   ],
+   "radius": [
+    0.065,
+    0.065
+   ],
+   "parent": "chest"
+  },
+  "elbow_L": {
+   "pos": [
+    0.2,
+    0,
+    0.7
+   ],
+   "radius": [
+    0.052,
+    0.052
+   ],
+   "parent": "shoulder_L"
+  },
+  "wrist_L": {
+   "pos": [
+    0.24,
+    -0.01,
+    0.57
+   ],
+   "radius": [
+    0.045,
+    0.045
+   ],
+   "parent": "elbow_L"
+  },
+  "hand_L": {
+   "pos": [
+    0.25,
+    -0.015,
+    0.51
+   ],
+   "radius": [
+    0.062,
+    0.05
+   ],
+   "parent": "wrist_L"
+  },
+  "hip_L": {
+   "pos": [
+    0.07,
+    0,
+    0.53
+   ],
+   "radius": [
+    0.09,
+    0.09
+   ],
+   "parent": "pelvis"
+  },
+  "knee_L": {
+   "pos": [
+    0.075,
+    0,
+    0.3
+   ],
+   "radius": [
+    0.07,
+    0.07
+   ],
+   "parent": "hip_L"
+  },
+  "ankle_L": {
+   "pos": [
+    0.075,
+    0,
+    0.07
+   ],
+   "radius": [
+    0.06,
+    0.06
+   ],
+   "parent": "knee_L"
+  },
+  "toe_L": {
+   "pos": [
+    0.077,
+    -0.085,
+    0.04
+   ],
+   "radius": [
+    0.066,
+    0.06
+   ],
+   "parent": "ankle_L"
+  }
+ },
+ "mirror": [
+  "shoulder_L",
+  "elbow_L",
+  "wrist_L",
+  "hand_L",
+  "hip_L",
+  "knee_L",
+  "ankle_L",
+  "toe_L"
+ ],
+ "head_ball": {
+  "joint": "head",
+  "center": [
+   0.0,
+   -0.01,
+   1.138
+  ],
+  "radius": 0.142,
+  "scale": [
+   1.0,
+   0.94,
+   0.98
+  ],
+  "note": "big round toon head: a smooth ball joined to the skin body and weighted to the head bone (a skin hull can't make a round head from one chain)"
+ }
+}

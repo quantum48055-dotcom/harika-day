@@ -28,6 +28,15 @@ Outputs land in `state/previews/latest/`: `<shot>_preview.mp4` (4 fps), `<shot>_
 `animatic.mp4` + `animatic.srt` + `animatic_edl.json`. Temp narration is timed silence
 (no TTS here yet) with the lines as subtitles.
 
+## Characters (P1, from loop 4)
+
+    xvfb-run -a python3 chars/factory.py harika --turnaround
+
+Skeleton JSON (`chars/skeletons/harika.json`) → Skin modifier → Subsurf → Skin "Create
+Armature" → auto weights; report + 4-view turnaround in `chars/out/`. The look is
+user-approved (loop 3): warm toon with soft shadows; shadows darken by multiply and Line Art
+radius comes from metres-per-pixel at the subject distance (`render/toon.py`).
+
 ## Story bible
 
 `story/shots.json` (33 shots, 300 s) and `story/narration.json` (stable line IDs) are the

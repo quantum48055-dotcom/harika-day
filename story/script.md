@@ -61,7 +61,7 @@ At the front gate Harika buckles her helmet, checks the strap with two fingers, 
 
 > **HARIKA** (h060, @0:36.5): Helmet on!
 
-> **NARRATOR** (n070, @0:39.0): Safe and ready, off she went.
+> **NARRATOR** (n070, @0:39.0): Her heart gave a happy little skip.
 
 Sound: helmet buckle click (sfx)
 
@@ -299,7 +299,7 @@ Sound: finale song (music), paws on grass (sfx)
 
 Luna walks the garden wall like a stage, then hops down beside Harika, tail curling in a spiral to the music.
 
-> **NARRATOR** (n260, @4:07.0): Even Luna couldn't sit still.
+> **NARRATOR** (n260, @4:07.0): Harika felt like she could fly.
 
 Sound: finale song (music)
 
@@ -333,7 +333,7 @@ _4:40–5:00  Bedtime: one last sketch of the three of them; lamp off; pets curl
 
 In bed by lamplight, Harika makes one last sketch: herself, Coco and Luna, side by side.
 
-> **NARRATOR** (n290, @4:41.0): One last drawing, of her very best friends.
+> **NARRATOR** (n290, @4:41.0): Sleepy and happy, she wished this day could last.
 
 Sound: lullaby tanpura (music), pencil scratch (sfx)
 

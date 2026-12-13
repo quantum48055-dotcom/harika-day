@@ -364,12 +364,81 @@ def score_look_plan():
         pts += 1
     else:
         notes.append("line weights / toon ramp / samples incomplete")
+    lum_bad = shadow_luminance_violations(st)
+    if lum_bad is not None and not lum_bad:
+        notes.append("toon shadows darken every palette colour in every segment (<= ratio x base)")
+    elif lum_bad:
+        pts = max(0, pts - 1)
+        notes.append(f"toon shadow brighter than allowed: {lum_bad[:4]}")
+    for bj in sorted(os.listdir(rel("state/previews/latest"))) if os.path.isdir(rel("state/previews/latest")) else []:
+        if bj.endswith("_build.json"):
+            b = load_json(f"state/previews/latest/{bj}")
+            if b.get("line_art") and not b.get("line_art_strokes"):
+                pts = max(0, pts - 1)
+                notes.append(f"{bj}: Line Art built but stroke count missing/zero")
     sheets = rel("state/previews/latest/contact_sheets")
     if os.path.isdir(sheets) and os.listdir(sheets):
         notes.append(f"frames: {len(os.listdir(sheets))} contact sheet(s); visual points (12) come from the Evaluator")
     else:
         notes.append("frames (12) pending")
     return pts, notes
+
+
+def shadow_luminance_violations(st):
+    """Acceptance (loop 4): every toon shadow colour has luminance <= shadow_max_lum_ratio x base,
+    for every palette colour in every colour-script segment. Uses render/toon.py's own maths
+    (pure functions, imported without bpy) so eval and build cannot drift."""
+    try:
+        import importlib.util
+        import types
+        if "bpy" not in sys.modules:
+            sys.modules["bpy"] = types.ModuleType("bpy")  # toon's colour maths needs no bpy
+        spec = importlib.util.spec_from_file_location("toon_eval", rel("render/toon.py"))
+        toon = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(toon)
+    except Exception as err:  # noqa: BLE001
+        return [f"toon import failed: {err}"]
+    if not hasattr(toon, "shadow_color"):
+        return None
+    ramp = st.get("toon_ramp", {})
+    ratio = ramp.get("shadow_max_lum_ratio", 0.8)
+    bad = []
+    cols = {k: v for k, v in st.get("palette", {}).items() if isinstance(v, str) and v.startswith("#")}
+    for sname, seg in st.get("color_script", {}).get("segments", {}).items():
+        tint = toon.hex_rgb(seg["shadow_tint"])
+        for cname, hx in cols.items():
+            base = toon.hex_rgb(hx)
+            sh = toon.shadow_color(base, tint, ramp.get("shadow_mix", 0.55), ratio)
+            if toon.luminance(sh) > ratio * toon.luminance(base) + 1e-6:
+                bad.append(f"{sname}/{cname}")
+    return bad
+
+
+def score_character():
+    """Character appeal (20): automated factory checks give at most 4 points (the rig exists and
+    is on-model in size); appeal itself (faces, hair, outfits, silhouettes) comes from the
+    Evaluator's look at the turnaround and shots."""
+    out = rel("chars/out")
+    reps = sorted(f for f in os.listdir(out) if f.endswith("_report.json")) if os.path.isdir(out) else []
+    if not reps or not os.path.exists(rel("chars/factory.py")):
+        return 0, ["character factory pending (proxies only)"]
+    pts, notes = 0, []
+    for f in reps:
+        r = load_json(f"chars/out/{f}")
+        name = r.get("character")
+        ok_h = abs(r.get("height_m", 0) - r.get("height_target_m", 1)) <= 0.03 * r.get("height_target_m", 1)
+        ok_heads = (r.get("heads_tall_target") is None
+                    or abs(r.get("heads_tall", 0) - r["heads_tall_target"]) <= 0.3)
+        ok_rig = r.get("bones", 0) >= 15 and r.get("zero_weight_verts", 1) == 0
+        ok_def = (r.get("deform_check_m") or 0) > 0.05
+        ok_turn = bool(r.get("turnaround")) and os.path.exists(rel(r["turnaround"]))
+        got = sum((ok_h, ok_heads, ok_rig, ok_def))
+        notes.append(f"{name}: height {r.get('height_m')} m, {r.get('heads_tall')} heads, "
+                     f"{r.get('bones')} bones, zero-weight {r.get('zero_weight_verts')}, "
+                     f"deform {r.get('deform_check_m')} m, turnaround {'yes' if ok_turn else 'no'}")
+        pts = max(pts, got if ok_turn else min(got, 2))
+    notes.append("appeal (face, hair, outfits, helmet) pending: Evaluator scores the rest")
+    return min(pts, 4), notes
 
 
 def score_code_health():
@@ -460,7 +529,7 @@ def evaluate(args):
     gates_pass = all(g["pass"] for g in gates.values())
     cats = {
         "story": score_story(),
-        "character": pending_category("character appeal", 20),
+        "character": score_character(),
         "animation": pending_category("animation", 25),
         "look": score_look_plan(),
         "sound": pending_category("sound + edit", 10),

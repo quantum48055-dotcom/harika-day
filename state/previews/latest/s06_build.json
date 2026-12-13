@@ -10,6 +10,8 @@
   "tris": 23460,
   "line_art": true,
   "line_art_source": "CAST",
+  "line_art_strokes": 260,
+  "line_art_radius_m": 0.0249,
   "cast_objects": 49,
   "set_objects": 343,
   "cast": [

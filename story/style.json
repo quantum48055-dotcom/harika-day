@@ -38,7 +38,8 @@
   ],
   "shadow_mix": 0.55,
   "highlight_mix": 0.25,
-  "note": "shadow/highlight colors are the base color mixed toward the segment's shadow_tint / key color"
+  "note": "loop 4: shadow = base x mix(1, tint/max(tint), shadow_mix) (multiply, never brighter), luminance clamped <= shadow_max_lum_ratio x base; highlight = base mixed toward the segment key color",
+  "shadow_max_lum_ratio": 0.8
  },
  "line_art": {
   "targets": "characters + key props only (no set geometry)",
@@ -59,7 +60,8 @@
    "tanpura",
    "backpack",
    "bedside_lamp"
-  ]
+  ],
+  "min_px_preview": 1.6
  },
  "proportions": {
   "harika_heads_tall": 4.5,
@@ -288,5 +290,12 @@
   "garden": "the family garden: mango tree, marigold beds, a low garden wall, grass",
   "end_card": "Grease Pencil paper card: sketch of the three of them + hand-written title"
  },
- "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden"
+ "palette_notes": "loop 2 evaluator: Coco fur lightened, dance floor darkened and evening skirt moved to teal so each reads against Harika's skin and the golden-hour garden",
+ "look_approved": {
+  "by": "user",
+  "date": "2026-12-13",
+  "loop": 3,
+  "shot": "s06",
+  "decision": "keep this look: warm toon street with soft shadows (loop 3 s06 preview). Later loops refine within it (outlines, shadow darkening), they do not change direction (no brighter/saturated push, no flat picture-book)."
+ }
 }

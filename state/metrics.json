@@ -1,5 +1,5 @@
 {
-  "loop": 3,
+  "loop": 4,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 23460, preview 299.1s"
+        "samples 8, max tris 23460, preview 331.7s"
       ]
     },
     "G4": {
@@ -39,9 +39,10 @@
       ]
     },
     "character": {
-      "points": 0,
+      "points": 4,
       "notes": [
-        "character appeal (20) pending artifacts"
+        "harika: height 1.28 m, 4.55 heads, 22 bones, zero-weight 0, deform 0.37 m, turnaround yes",
+        "appeal (face, hair, outfits, helmet) pending: Evaluator scores the rest"
       ]
     },
     "animation": {
@@ -53,6 +54,7 @@
     "look": {
       "points": 3,
       "notes": [
+        "toon shadows darken every palette colour in every segment (<= ratio x base)",
         "frames: 1 contact sheet(s); visual points (12) come from the Evaluator"
       ]
     },
@@ -67,13 +69,13 @@
       "notes": []
     }
   },
-  "score": 25,
+  "score": 29,
   "metrics": {
     "film_s": 300.0,
     "foot_slide_cm": null,
     "beat_offset_f": null,
     "bike_sync_err_deg": null,
     "lufs": null,
-    "preview_render_s": 299.1
+    "preview_render_s": 331.7
   }
 }

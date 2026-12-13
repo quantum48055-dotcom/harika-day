@@ -261,3 +261,12 @@ plus any loop where REPO is unreachable or a decision only the user can make com
   - Playwright's browser download is blocked: any web/viewer check is static.
   - STATE.json "loop" is the NEXT loop to run.
   - Eevee headless probe result and tool versions are written to state/env.json each loop.
+
+---------------------------------------------------------------------------------------------
+## PART D — user decisions (these win over Parts A–C)
+
+  - 2026-12-13, loop 3 check-in: LOOK APPROVED. "Keep this look": the warm toon street with soft
+    shadows from loop 3's s06 preview is the look direction (recorded in story/style.json
+    "look_approved"). Refine within it; do not push brighter/more saturated or flat picture-book.
+  - 2026-12-13, loop 3 check-in: NARRATION. User asked to rewrite n070, n260, n290 as feeling
+    lines (what Harika feels). Done in loop 4, line IDs and timing kept.

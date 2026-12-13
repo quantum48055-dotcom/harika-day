@@ -98,7 +98,7 @@
    "line_id": "n070",
    "shot": "s05",
    "speaker": "narrator",
-   "text": "Safe and ready, off she went.",
+   "text": "Her heart gave a happy little skip.",
    "start": 39.0,
    "max_dur": 3.5,
    "lang": "en",
@@ -106,7 +106,8 @@
     "style": "warm storyteller",
     "rate_wps": 2.2,
     "pitch_shift_st": 0
-   }
+   },
+   "note": "loop 4: rewritten as a feeling line at the user's request (2026-12-13)"
   },
   {
    "line_id": "n080",
@@ -364,7 +365,7 @@
    "line_id": "n260",
    "shot": "s28",
    "speaker": "narrator",
-   "text": "Even Luna couldn't sit still.",
+   "text": "Harika felt like she could fly.",
    "start": 247.0,
    "max_dur": 4.0,
    "lang": "en",
@@ -372,7 +373,8 @@
     "style": "warm storyteller",
     "rate_wps": 2.2,
     "pitch_shift_st": 0
-   }
+   },
+   "note": "loop 4: rewritten as a feeling line at the user's request (2026-12-13)"
   },
   {
    "line_id": "n270",
@@ -406,7 +408,7 @@
    "line_id": "n290",
    "shot": "s31",
    "speaker": "narrator",
-   "text": "One last drawing, of her very best friends.",
+   "text": "Sleepy and happy, she wished this day could last.",
    "start": 281.0,
    "max_dur": 5.0,
    "lang": "en",
@@ -414,7 +416,8 @@
     "style": "warm storyteller",
     "rate_wps": 2.2,
     "pitch_shift_st": 0
-   }
+   },
+   "note": "loop 4: rewritten as a feeling line at the user's request (2026-12-13)"
   },
   {
    "line_id": "h300",

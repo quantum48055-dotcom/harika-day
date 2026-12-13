@@ -15,6 +15,23 @@ def mix(a, b, t):
     return tuple(x + (y - x) * t for x, y in zip(a, b))
 
 
+def luminance(c):
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def shadow_color(base, tint, shadow_mix, max_ratio=0.8):
+    """Darken toward the tint by multiply (never brightens dark bases, keeps leaves saturated):
+    base x mix(1, tint/max(tint), shadow_mix), then clamp luminance to <= max_ratio x base."""
+    peak = max(max(tint), 1e-6)
+    filt = mix((1.0, 1.0, 1.0), tuple(t / peak for t in tint), shadow_mix)
+    sh = tuple(b * f for b, f in zip(base, filt))
+    lb, ls = luminance(base), luminance(sh)
+    if lb > 1e-6 and ls > max_ratio * lb:
+        k = max_ratio * lb / ls
+        sh = tuple(c * k for c in sh)
+    return sh
+
+
 def eevee_engine_id():
     ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
     for cand in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
@@ -27,7 +44,8 @@ def toon_material(name, base_hex, style, seg):
     """Diffuse -> Shader to RGB -> constant ramp (shadow/base/highlight) -> Emission."""
     ramp_spec = style["toon_ramp"]
     base = hex_rgb(base_hex)
-    shadow = mix(base, hex_rgb(seg["shadow_tint"]), ramp_spec["shadow_mix"])
+    shadow = shadow_color(base, hex_rgb(seg["shadow_tint"]), ramp_spec["shadow_mix"],
+                          ramp_spec.get("shadow_max_lum_ratio", 0.8))
     high = mix(base, hex_rgb(seg["key_color"]), ramp_spec["highlight_mix"])
     cols = {"shadow": shadow, "base": base, "highlight": high}
     mat = bpy.data.materials.new(name)
@@ -106,7 +124,36 @@ def key_light(scene, coll, seg, energy_scale=0.4):
     return ob
 
 
-def line_art(scene, source_coll, camera, style, preview_scale):
+# Loop 4 calibration: GP v3 Line Art radius 0.03 drew ~2 px lines at 480x270 with a 28 mm lens
+# at ~4.7 m, i.e. radius ~= 1.2 x px x metres-per-pixel (measured on s06, frame 1100).
+LINE_ART_CAL = 1.2
+
+
+def line_radius(style, camera, res_x, preview_scale, subject_dist_m):
+    """World radius so character lines land at weights_px_1080 x preview_scale pixels at the
+    subject distance, floored at min_px_preview so they stay visible in 480x270 previews."""
+    la = style["line_art"]
+    px = la["weights_px_1080"]["characters"] * (preview_scale if la.get("scale_with_resolution") else 1)
+    px = max(px, la.get("min_px_preview", 1.6))
+    sensor = getattr(camera.data, "sensor_width", 36.0)
+    m_per_px = subject_dist_m * sensor / (camera.data.lens * res_x)
+    return LINE_ART_CAL * px * m_per_px, px
+
+
+def stroke_count(ob, frame):
+    """Evaluated Line Art stroke count at a frame (asserted > 0 by the build)."""
+    scene = bpy.context.scene
+    scene.frame_set(frame)
+    dg = bpy.context.evaluated_depsgraph_get()
+    gp = ob.evaluated_get(dg).data
+    n = 0
+    for layer in gp.layers:
+        for fr in layer.frames:
+            n += len(fr.drawing.strokes)
+    return n
+
+
+def line_art(scene, source_coll, camera, style, preview_scale, subject_dist_m=5.0):
     """Grease Pencil Line Art on the cast + key-prop collection only (G3). Returns the GP object,
     or None when this Blender has no GP v3 Line Art (logged by the caller)."""
     la = style["line_art"]
@@ -127,8 +174,9 @@ def line_art(scene, source_coll, camera, style, preview_scale):
     mod.target_material = mat
     mod.use_custom_camera = True
     mod.source_camera = camera
-    # radius is in world units; tuned so ~2.2 px at 1080 lines read at the shot's distance.
-    mod.radius = 0.007 * la["weights_px_1080"]["characters"] / 2.2
+    # radius is in world units: computed from metres-per-pixel at the subject distance.
+    mod.radius, _ = line_radius(style, camera, scene.render.resolution_x, preview_scale,
+                                subject_dist_m)
     mod.opacity = la["opacity"]
     mod.use_crease = True
     mod.crease_threshold = math.radians(la["crease_deg"])

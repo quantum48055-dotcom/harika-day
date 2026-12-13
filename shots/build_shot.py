@@ -145,12 +145,23 @@ def build(shot_id, save=None):
     scene.camera = cam
     toon.sky_world(scene, seg)
     toon.key_light(scene, scene.collection, seg)
-    la = toon.line_art(scene, cast_coll, cam, style, style["render"]["preview_res"][1] / 1080)
+    subject_dist = math.sqrt(sum(c * c for c in lay.get("camera_offset", (0.0, -5.0, 0.0))))
+    la = toon.line_art(scene, cast_coll, cam, style, style["render"]["preview_res"][1] / 1080,
+                       subject_dist)
+    la_strokes = 0
+    if la is not None:
+        mid = (scene.frame_start + scene.frame_end) // 2
+        la_strokes = toon.stroke_count(la, mid)
+        scene.frame_set(scene.frame_start)
+        if la_strokes <= 0:
+            raise RuntimeError("Line Art produced no strokes")
     dg = bpy.context.evaluated_depsgraph_get()
     tris = geo.tri_count(list(scene.objects), dg)
     report = {"shot": shot_id, "set": shot["set"], "tod": shot["tod"], "frames": [scene.frame_start, scene.frame_end],
               "lens_mm": cam.data.lens, "tris": tris, "line_art": la is not None,
               "line_art_source": cast_coll.name if la else None,
+              "line_art_strokes": la_strokes,
+              "line_art_radius_m": round(la.modifiers["line_art"].radius, 4) if la else None,
               "cast_objects": len(cast_coll.all_objects), "set_objects": len(set_info["objects"]), **info}
     print("BUILD", json.dumps(report))
     out_dir = os.path.join(ROOT, "state", "previews", "latest")
