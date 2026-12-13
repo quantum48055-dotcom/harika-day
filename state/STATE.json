@@ -1,22 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 8,
+  "loop": 9,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 8,
-    "set_at": "2026-12-13T03:12:50Z",
-    "by": "thread loop 8"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 7,
-    "score": 46,
-    "commit": "d9e58519fc77f02a66d3718db39ee00ca97c7af3"
+    "loop": 8,
+    "score": 52,
+    "commit": "58b5e01ee900a82a88d0b52d6e5bea1204747c62"
   },
   "best": {
-    "loop": 7,
-    "score": 46,
-    "commit": "d9e58519fc77f02a66d3718db39ee00ca97c7af3"
+    "loop": 8,
+    "score": 52,
+    "commit": "58b5e01ee900a82a88d0b52d6e5bea1204747c62"
   },
   "kept_commits": [
     {
@@ -53,6 +49,11 @@
       "loop": 7,
       "score": 46,
       "commit": "d9e58519fc77f02a66d3718db39ee00ca97c7af3"
+    },
+    {
+      "loop": 8,
+      "score": 52,
+      "commit": "58b5e01ee900a82a88d0b52d6e5bea1204747c62"
     }
   ],
   "needs_you_loops": [
@@ -61,6 +62,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 8 (P1): first make the home kurta neckline a shallow smooth scoop (G4 watch: V too deep for an 8-year-old; bisect the whole neck band, 48+ sides, cosine drop), helmet visor in darker orange + front edge over the fringe top + contrasting thicker strap; then factory Harika (school + helmet) in s06 riding pose, crank at wheel / 2 with bike_sync_err_deg logged. Keep the approved look.",
+  "next_hint": "Loop 9 (P1): cheap polish first: shadow-free blink lids with a dark lid-edge strip; s06 skirt hem weighted to the thighs (no knee clip) + legs in Line Art; hem-ring no-crease to kill the waist dash; visor at shell orange x0.7 (still near-black in side view); then hands onto the grips (2.4 cm off) + ponytail/backpack secondary in s06. Next P1 items after that: dance + evening outfits (scoop depth <= 0.045 m), Coco and Luna from the factory. Keep the approved look.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
