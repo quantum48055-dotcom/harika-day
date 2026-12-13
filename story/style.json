@@ -112,7 +112,8 @@
   "pupil": "#1E1512",
   "mouth": "#8A3F38",
   "helmet_vent": "#FBF7F0",
-  "helmet_strap": "#3B2F2A"
+  "helmet_strap": "#E9E6DF",
+  "helmet_visor": "#CF5636"
  },
  "outfits": {
   "home": {

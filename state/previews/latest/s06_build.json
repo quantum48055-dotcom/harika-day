@@ -7,12 +7,12 @@
     1271
   ],
   "lens_mm": 28.0,
-  "tris": 24444,
+  "tris": 42592,
   "line_art": true,
   "line_art_source": "CAST",
-  "line_art_strokes": 270,
+  "line_art_strokes": 149,
   "line_art_radius_m": 0.0249,
-  "cast_objects": 53,
+  "cast_objects": 77,
   "set_objects": 343,
   "cast": [
     "harika",
@@ -29,6 +29,25 @@
     "spokes_line_art_usage": [
       "EXCLUDE"
     ]
+  },
+  "rider": {
+    "rider": "factory",
+    "outfit": "school",
+    "helmet_on": true,
+    "backpack": "harika_backpack",
+    "hand_to_grip_cm": 2.39,
+    "foot_to_pedal_cm": 0.0,
+    "unreachable_frames": 0,
+    "pedal_keys": 121,
+    "gear_ratio": 2.0,
+    "necklines": {
+      "shirt": {
+        "edge_z_min": 0.9051,
+        "edge_z_max": 0.9325,
+        "depth_m": 0.0274
+      }
+    },
+    "bike_sync_err_deg": 0.0
   },
   "coco_y_range": [
     3.15,

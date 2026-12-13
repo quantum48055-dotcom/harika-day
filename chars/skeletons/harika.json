@@ -448,15 +448,18 @@
       }
      ],
      "neckline": {
+      "type": "ellipsoid",
       "center": [
        0,
-       -0.005
+       0.0,
+       0.955
       ],
-      "rx": 0.085,
-      "ry": 0.075,
-      "z0": 0.8,
-      "front_drop_m": 0.0,
-      "sides": 32
+      "radii": [
+       0.09,
+       0.085,
+       0.075
+      ],
+      "note": "Loop 8 (G4): shallow scoop for an 8-year-old; edge split exactly on the ellipsoid (outfits.apply_scoop_neckline)."
      }
     },
     {
@@ -543,15 +546,18 @@
       "elbow_R"
      ],
      "neckline": {
+      "type": "ellipsoid",
       "center": [
        0,
-       -0.005
+       0.0,
+       0.955
       ],
-      "rx": 0.078,
-      "ry": 0.07,
-      "z0": 0.8,
-      "front_drop_m": 0.0,
-      "sides": 32
+      "radii": [
+       0.09,
+       0.085,
+       0.075
+      ],
+      "note": "Loop 8 (G4): shallow scoop for an 8-year-old; edge split exactly on the ellipsoid (outfits.apply_scoop_neckline)."
      },
      "cuts": [
       {
@@ -767,7 +773,7 @@
   "vent_material": "helmet_vent",
   "strap_material": "helmet_strap",
   "front_half_deg": 45,
-  "front_el": 33,
+  "front_el": 29,
   "side_el": -6,
   "back_el": -14,
   "offset_R": 0.2,
@@ -776,14 +782,14 @@
   "visor": {
    "el_above_deg": 1,
    "half_width_R": 0.5,
-   "depth_R": 0.24,
-   "tilt_deg": -12
+   "depth_R": 0.16,
+   "tilt_deg": 8
   },
   "vent_az_deg": 28,
   "vent_radius_R": 0.035,
   "strap": {
    "lift_R": 0.03,
-   "radius_R": 0.03,
+   "radius_R": 0.045,
    "path_az_el": [
     [
      84,
@@ -815,6 +821,8 @@
     ]
    ],
    "buckle_R": 0.06
-  }
+  },
+  "visor_material": "helmet_visor",
+  "note_loop8": "Loop 8: front edge 29 deg (covers the fringe top at 36, 2 deg above the brow top 27), half-ellipse visor in a darker orange, light strap 1.5x thicker."
  }
 }

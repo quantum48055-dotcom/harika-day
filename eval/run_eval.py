@@ -248,9 +248,67 @@ def gate_g4(cfg):
         if cfg.get("public_cut") and cfg.get("school_sign", "").lower() in text:
             ok = False
             notes.append("PUBLIC_CUT on but real school sign present")
+    nk_ok, nk_notes = neckline_coverage()
+    ok = ok and nk_ok
+    notes += nk_notes
     notes.append("visual check pending (no frames)" if not os.path.exists(
         rel("state/previews/latest/contact_sheets")) else "visual check: see contact sheets")
     return {"pass": ok, "notes": notes}
+
+
+NECKLINE_MAX_DEPTH_M = 0.045  # loop 8: age-appropriate scoop for an 8-year-old
+
+
+def neckline_coverage():
+    """Loop 8 (G4 kid-safety): every built outfit neckline is a shallow scoop (edge drop from
+    shoulder line to front <= NECKLINE_MAX_DEPTH_M) and no outfit uses the old deep prism cut.
+    The Evaluator still checks coverage visually on every outfit."""
+    notes, ok = [], True
+    sk_dir = rel("chars/skeletons")
+    for f in sorted(os.listdir(sk_dir)) if os.path.isdir(sk_dir) else []:
+        if not f.endswith(".json") or os.path.getsize(os.path.join(sk_dir, f)) == 0:
+            continue
+        sk = load_json(f"chars/skeletons/{f}")
+        for oname, o in (sk.get("outfits") or {}).items():
+            for pc in o.get("pieces", []):
+                nk = pc.get("neckline")
+                if nk and nk.get("type") != "ellipsoid":
+                    ok = False
+                    notes.append(f"{sk.get('name')} {oname}/{pc['id']}: neckline is not the scoop cut")
+    out = rel("chars/out")
+    for f in sorted(os.listdir(out)) if os.path.isdir(out) else []:
+        if not (f.endswith(".json") and "_report" in f):
+            continue
+        for pid, nk in ((load_json(f"chars/out/{f}").get("outfit") or {}).get("necklines") or {}).items():
+            d = nk.get("depth_m")
+            if d is None or d > NECKLINE_MAX_DEPTH_M:
+                ok = False
+                notes.append(f"{f} {pid}: neckline depth {d} m > {NECKLINE_MAX_DEPTH_M}")
+            else:
+                notes.append(f"{f} {pid}: neckline scoop depth {d} m (<= {NECKLINE_MAX_DEPTH_M})")
+    return ok, notes
+
+
+def score_animation_auto():
+    """Loop 8: measured riding mechanics from the shot build reports (at most 3 automated
+    points; timing, arcs, pets and secondary motion come from the Evaluator)."""
+    pts, notes, worst = 0, [], None
+    lat = rel("state/previews/latest")
+    for f in sorted(os.listdir(lat)) if os.path.isdir(lat) else []:
+        if not f.endswith("_build.json"):
+            continue
+        rd = load_json(f"state/previews/latest/{f}").get("rider")
+        if not rd:
+            continue
+        sync, foot = rd.get("bike_sync_err_deg"), rd.get("foot_to_pedal_cm")
+        worst = sync if worst is None else max(worst, sync or 0)
+        got = (2 if sync is not None and sync <= 1.0 else 0) + (1 if foot is not None and foot <= 2.0 else 0)
+        pts = max(pts, got)
+        notes.append(f"{f[:-11]}: bike_sync_err_deg {sync}, foot_to_pedal_cm {foot}, "
+                     f"hand_to_grip_cm {rd.get('hand_to_grip_cm')}, unreachable frames {rd.get('unreachable_frames')}")
+    if not notes:
+        notes.append("animation (25) pending artifacts")
+    return min(pts, 3), notes, worst
 
 
 # ---------------------------------------------------------------- scored categories
@@ -603,10 +661,11 @@ def evaluate(args):
     cfg = load_json("story/config.json") if os.path.exists(rel("story/config.json")) else {}
     gates = {"G1": gate_g1(env, args["touched"]), "G2": gate_g2(), "G3": gate_g3(), "G4": gate_g4(cfg)}
     gates_pass = all(g["pass"] for g in gates.values())
+    anim_pts, anim_notes, sync_worst = score_animation_auto()
     cats = {
         "story": score_story(),
         "character": score_character(),
-        "animation": pending_category("animation", 25),
+        "animation": (anim_pts, anim_notes),
         "look": score_look_plan(),
         "sound": pending_category("sound + edit", 10),
         "code_health": score_code_health(),
@@ -619,7 +678,7 @@ def evaluate(args):
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
         "metrics": {"film_s": film_seconds(), "foot_slide_cm": None, "beat_offset_f": None,
-                    "bike_sync_err_deg": None, "lufs": None, "preview_render_s": preview_seconds()},
+                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds()},
     }
 
 

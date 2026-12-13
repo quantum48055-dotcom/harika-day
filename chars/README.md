@@ -38,3 +38,11 @@ Character factory (P1, loops 4–11): skeleton JSON → Skin modifier → armatu
   the body and intersections drew jagged seams.
 - Planned: dance/evening outfits, factory Harika in shots (s06 riding pose), rigs.py (IK, tail chains),
   damped-spring ponytail in the P4 life layer.
+- Loop 8: necklines are a shallow scoop (`neckline.type = "ellipsoid"`, `apply_scoop_neckline`):
+  every edge crossing the ellipsoid is split exactly on it, so the edge is a smooth curve; the
+  report gives `outfit.necklines.<piece>.depth_m` (G4 check in eval: ≤ 0.045 m for every outfit).
+  Helmet: front edge 29° (over the fringe, above the brow), half-ellipse visor in `helmet_visor`,
+  light 1.5× strap. `rider.py`: factory Harika on the bike (seat on the saddle, chest lean, arms
+  and legs by analytic two-bone IK; pedals turn at crank = wheel ÷ gear_ratio, keyed every 2
+  frames; reports foot_to_pedal_cm, hand_to_grip_cm, bike_sync_err_deg). Used by
+  `shots/build_shot.py` when the shot's layout has `"rider": "factory"` (s06).

@@ -1,10 +1,11 @@
 {
-  "loop": 7,
+  "loop": 8,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
-        "preview engine eevee"
+        "preview engine eevee",
+        "s06: 8 keyframes"
       ]
     },
     "G2": {
@@ -17,13 +18,15 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 24444, preview 301.5s"
+        "samples 8, max tris 42592, preview 256.7s"
       ]
     },
     "G4": {
       "pass": true,
       "notes": [
         "s06: Coco stays on the footpath",
+        "harika_report.json kurta: neckline scoop depth 0.0274 m (<= 0.045)",
+        "harika_report_school_helmet.json shirt: neckline scoop depth 0.0274 m (<= 0.045)",
         "visual check: see contact sheets"
       ]
     }
@@ -48,9 +51,9 @@
       ]
     },
     "animation": {
-      "points": 0,
+      "points": 3,
       "notes": [
-        "animation (25) pending artifacts"
+        "s06: bike_sync_err_deg 0.0, foot_to_pedal_cm 0.0, hand_to_grip_cm 2.39, unreachable frames 0"
       ]
     },
     "look": {
@@ -72,13 +75,13 @@
       "notes": []
     }
   },
-  "score": 32,
+  "score": 35,
   "metrics": {
     "film_s": 300.0,
     "foot_slide_cm": null,
     "beat_offset_f": null,
-    "bike_sync_err_deg": null,
+    "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 301.5
+    "preview_render_s": 256.7
   }
 }

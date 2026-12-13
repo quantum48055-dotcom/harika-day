@@ -26,8 +26,11 @@ def _parent(parts, root):
         p.parent = root
 
 
-def bike(coll, mat_fn, palette):
-    """Child-size bike proxy facing +X. Wheels are separate objects that spin about local Y."""
+def bike(coll, mat_fn, palette, seat=(-0.18, 0.62), bar=(0.32, 0.84), crank_len=0.0):
+    """Child-size bike proxy facing +X. Wheels are separate objects that spin about local Y.
+    seat/bar: (x, z) of the saddle post top and handlebar (loop 8: fitted to the factory rider).
+    crank_len > 0 adds a crank (empty at the bottom bracket, spun about local Y) with two arms
+    and pedals; returns it as "crank" with "pedal_y"."""
     root = _root("bike_rig", coll)
     frame = mat_fn("bike_frame", palette["bike_frame"])
     tyre = mat_fn("bike_tyre", "#3A3A3A")
@@ -53,16 +56,33 @@ def bike(coll, mat_fn, palette):
         wheels.append(w)
         parts.append(w)
     pts = {"rear": (-0.42, 0, WHEEL_R), "front": (0.42, 0, WHEEL_R), "crank": (0.0, 0, 0.30),
-           "seat": (-0.18, 0, 0.62), "head": (0.30, 0, 0.74)}
+           "seat": (seat[0], 0, seat[1]), "head": (0.30, 0, 0.74)}
     for a, b in (("rear", "crank"), ("crank", "seat"), ("seat", "rear"), ("crank", "head"),
                  ("seat", "head"), ("head", "front")):
         parts.append(geo.limb(f"frame_{a}_{b}", pts[a], pts[b], 0.022, frame, coll))
-    parts.append(geo.box("seat", (0.22, 0.12, 0.05), (-0.18, 0, 0.65), tyre, coll))
-    parts.append(geo.limb("bar_stem", pts["head"], (0.32, 0, 0.84), 0.018, metal, coll))
-    parts.append(geo.limb("handlebar", (0.32, -0.25, 0.84), (0.32, 0.25, 0.84), 0.016, metal, coll))
-    parts.append(geo.cylinder("bell", 0.025, 0.02, (0.32, 0.18, 0.87), metal, coll))
+    parts.append(geo.box("seat", (0.22, 0.12, 0.05), (seat[0], 0, seat[1] + 0.03), tyre, coll))
+    bx, bz = bar
+    parts.append(geo.limb("bar_stem", pts["head"], (bx, 0, bz), 0.018, metal, coll))
+    parts.append(geo.limb("handlebar", (bx, -0.25, bz), (bx, 0.25, bz), 0.016, metal, coll))
+    parts.append(geo.cylinder("bell", 0.025, 0.02, (bx, 0.18, bz + 0.03), metal, coll))
     _parent(parts, root)
-    return {"root": root, "parts": parts, "wheels": wheels, "spokes": spokes}
+    out = {"root": root, "parts": parts, "wheels": wheels, "spokes": spokes,
+           "seat_top": (seat[0], seat[1] + 0.055), "grips_x_z": (bx, bz)}
+    if crank_len > 0:
+        crank = _root("bike_crank", coll)
+        crank.empty_display_size = 0.05
+        crank.parent = root
+        crank.location = pts["crank"]
+        py = 0.115
+        cparts = [geo.cylinder("chainring", 0.075, 0.012, (0, -0.045, 0), metal, coll, rot=(math.pi / 2, 0, 0),
+                               segments=16)]
+        for sgn, ph in ((1, 0.0), (-1, math.pi)):
+            ex, ez = crank_len * math.cos(ph), -crank_len * math.sin(ph)
+            cparts.append(geo.limb(f"crank_arm{sgn}", (0, sgn * 0.06, 0), (ex, sgn * 0.06, ez), 0.012, metal, coll))
+            cparts.append(geo.box(f"pedal{sgn}", (0.08, 0.07, 0.02), (ex, sgn * py, ez), tyre, coll))
+        _parent(cparts, crank)
+        out.update(crank=crank, crank_len=crank_len, pedal_y=py, crank_parts=cparts)
+    return out
 
 
 def harika_riding(coll, mat_fn, palette):

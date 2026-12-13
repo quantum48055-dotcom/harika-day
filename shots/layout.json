@@ -2,10 +2,44 @@
   "note": "Per-shot layout for build_shot.py: subject paths, cast placement, camera offsets. Metres, set coordinates (street: road along +X, y=0 road centre, +y footpath side for Harika).",
   "s06": {
     "speed_mps": 2.5,
-    "harika_start": [0.0, 1.55, 0.0],
-    "coco_offset": [0.9, 1.95, 0.12],
+    "harika_start": [
+      0.0,
+      1.55,
+      0.0
+    ],
+    "coco_offset": [
+      0.9,
+      1.95,
+      0.12
+    ],
     "coco_trot_hz": 2.6,
-    "camera_offset": [3.7, -2.9, 1.15],
-    "camera_look": [0.6, 1.0, 0.68]
+    "camera_offset": [
+      3.7,
+      -2.9,
+      1.15
+    ],
+    "camera_look": [
+      0.6,
+      1.0,
+      0.68
+    ],
+    "rider": "factory",
+    "rider_outfit": "school",
+    "rider_helmet": true,
+    "bike_seat": [
+      -0.13,
+      0.585
+    ],
+    "bike_bar": [
+      0.25,
+      0.82
+    ],
+    "crank_len": 0.12,
+    "gear_ratio": 2.0,
+    "grip_y": 0.2,
+    "rider_lean_deg": 14,
+    "rider_pelvis_dx": 0.0,
+    "rider_pelvis_dz": 0.065,
+    "rider_note": "Loop 8: factory Harika (school + helmet) rides; bike seat/bar fitted to her legs and arms; crank = wheel / gear_ratio, legs by analytic 2-bone IK (chars/rider.py)."
   }
 }

@@ -13,7 +13,7 @@ if ROOT not in sys.path:
 
 import bpy  # noqa: E402
 
-from chars import proxies  # noqa: E402
+from chars import proxies, rider  # noqa: E402
 from render import toon  # noqa: E402
 from sets import geo, street  # noqa: E402
 from shots import cameras  # noqa: E402
@@ -85,9 +85,19 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
     def path(f):
         return (hx + v * (f - f0) / fps, hy, hz)
 
-    b = proxies.bike(cast_coll, mat_fn, palette)
-    h = proxies.harika_riding(cast_coll, mat_fn, palette)
-    h["root"].parent = b["root"]
+    rider_info = {}
+    if lay.get("rider") == "factory":
+        # loop 8: the factory Harika rides; the bike is fitted to her (seat, bar, crank)
+        b = proxies.bike(cast_coll, mat_fn, palette, seat=tuple(lay["bike_seat"]), bar=tuple(lay["bike_bar"]),
+                         crank_len=lay.get("crank_len", 0.12))
+
+        def rmat(name, hex_color):
+            return mat_fn(name, hex_color or palette[name])
+        _ch, rider_info = rider.build_rider(cast_coll, rmat, b, lay, f0, f1, fps, v, proxies.WHEEL_R)
+    else:
+        b = proxies.bike(cast_coll, mat_fn, palette)
+        h = proxies.harika_riding(cast_coll, mat_fn, palette)
+        h["root"].parent = b["root"]
     for f in (f0, f1):
         b["root"].location = path(f)
         b["root"].keyframe_insert("location", frame=f)
@@ -98,10 +108,16 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
     linear_keys(b["root"])
     for w in b["wheels"]:
         linear_keys(w)
+    if rider_info:
+        linear_keys(b["crank"])
+        rider_info["bike_sync_err_deg"] = rider.bike_sync_error(b, b["wheels"], f0, f1, v, fps, proxies.WHEEL_R,
+                                                                lay.get("gear_ratio", 2.0))
     info = {"cast": ["harika", "bike", "helmet", "backpack"], "wheel_r": proxies.WHEEL_R,
             "wheel_parts": {"tyre": "torus ring", "hub": True, "spokes": len(b["spokes"]),
                             "spokes_line_art_usage": sorted({getattr(getattr(s, "lineart", None), "usage", "n/a")
                                                              for s in b["spokes"]})}}
+    if rider_info:
+        info["rider"] = rider_info
     if "coco" in shot["cast"]:
         c = proxies.coco(cast_coll, mat_fn)
         ox, oy, oz = lay["coco_offset"]

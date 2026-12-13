@@ -191,6 +191,51 @@ def apply_neckline(bm, dl, names, nk, k, lo_raw):
     bmesh.ops.delete(bm, geom=drop, context="VERTS")
 
 
+def apply_scoop_neckline(bm, nk, k, lo_raw):
+    """Scoop neckline (loop 8, G4): remove the part of the shell inside an ellipsoid around the
+    neck base. Every edge that crosses the ellipsoid is split exactly on its surface (bisection)
+    and the faces are split between the new points, so the edge follows a smooth curve with no
+    teeth. nk: {"type": "ellipsoid", "center": [x, y, z], "radii": [rx, ry, rz]} in skeleton
+    metres. Returns {"edge_z_min", "edge_z_max", "depth_m"} (skeleton metres) for the report."""
+    c = Vector((nk["center"][0] * k, nk["center"][1] * k, (nk["center"][2] - lo_raw) * k))
+    r = [x * k for x in nk["radii"]]
+
+    def f(co):
+        d = co - c
+        return (d.x / r[0]) ** 2 + (d.y / r[1]) ** 2 + (d.z / r[2]) ** 2 - 1.0
+    vals = {v: f(v.co) for v in bm.verts}
+    new = set()
+    for e in list(bm.edges):
+        a, b = e.verts
+        fa, fb = vals[a], vals[b]
+        if (fa < 0.0) == (fb < 0.0):
+            continue
+        lo_t, hi_t = 0.0, 1.0
+        for _ in range(16):
+            m = 0.5 * (lo_t + hi_t)
+            if (f(a.co.lerp(b.co, m)) < 0.0) == (fa < 0.0):
+                lo_t = m
+            else:
+                hi_t = m
+        _ne, nv = bmesh.utils.edge_split(e, a, 0.5 * (lo_t + hi_t))
+        vals[nv] = 0.0
+        new.add(nv)
+    for face in list(bm.faces):
+        on = [v for v in face.verts if v in new]
+        if len(on) != 2:
+            continue
+        a, b = on
+        if any(e for e in a.link_edges if b in e.verts):
+            continue
+        bmesh.utils.face_split(face, a, b)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if vals.get(v, 1.0) < 0.0], context="VERTS")
+    zs = [v.co.z / k + lo_raw for v in new if v.is_valid]
+    if not zs:
+        return {"edge_z_min": None, "edge_z_max": None, "depth_m": None}
+    return {"edge_z_min": round(min(zs), 4), "edge_z_max": round(max(zs), 4),
+            "depth_m": round(max(zs) - min(zs), 4)}
+
+
 def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cuts=None, k=1.0, lo_raw=0.0,
                     neckline=None):
     """Copy of the weighted body kept where the dominant bone is in `bones`, pushed out along the
@@ -214,7 +259,10 @@ def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cu
     bmesh.ops.delete(bm, geom=drop, context="VERTS")
     if cuts:
         apply_cuts(bm, dl, names, cuts, k, lo_raw)
-    if neckline:
+    nk_info = None
+    if neckline and neckline.get("type") == "ellipsoid":
+        nk_info = apply_scoop_neckline(bm, neckline, k, lo_raw)
+    elif neckline:
         apply_neckline(bm, dl, names, neckline, k, lo_raw)
     # drop loose bits left by the cuts (islands of < min_island faces)
     _drop_small_islands(bm, 8)
@@ -229,6 +277,8 @@ def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cu
     mod = ob.modifiers.new("Armature", "ARMATURE")
     mod.object = arm
     ob.parent = arm
+    if nk_info:
+        ob["neckline"] = nk_info
     return ob
 
 
@@ -293,6 +343,7 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
     oname = outfit["name"]
     mats = {key: (mat_fn(f"outfit_{oname}_{key}", hexv) if mat_fn else None) for key, hexv in colors.items()}
     parts, hems = [], []
+    necklines = {}
     for piece in outfit["pieces"]:
         kind = piece["kind"]
         mat = mats.get(piece["color"])
@@ -300,6 +351,8 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
             ob = shell_from_body(body, arm, set(piece["bones"]), f"{name}_{oname}_{piece['id']}",
                                  piece["offset_m"], mat, coll, piece.get("zrange"), piece.get("cuts"),
                                  ch.get("k", 1.0), ch.get("lo_raw", 0.0), piece.get("neckline"))
+            if "neckline" in ob:
+                necklines[piece["id"]] = dict(ob["neckline"])
         elif kind == "hem":
             # z in skeleton metres (same frame as the joints), converted to the scaled body
             zk, zlo = ch.get("k", 1.0), ch.get("lo_raw", 0.0)
@@ -331,7 +384,7 @@ def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
     return {"outfit": oname, "objects": [o.name for o in parts], "tris": tris,
             "deformed_by_rig": all(any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)
                                    for o in parts),
-            "colors": colors, "hand_clip_verts": hand_clip(body, hems)}
+            "colors": colors, "hand_clip_verts": hand_clip(body, hems), "necklines": necklines}
 
 
 def hand_clip(body, hems, bones=("hand_L", "hand_R", "wrist_L", "wrist_R")):
@@ -405,15 +458,16 @@ def build_helmet(ch, sk, k, lo_raw, mat_fn, coll):
     # visor: a flattened half-disc sticking out over the forehead
     vz = hm["front_el"] + hm["visor"]["el_above_deg"]
     vp, vn = surface_point(hf, 0.0, vz, lift=hm["offset_R"] * R)
-    vbm = bmesh.new()
-    bmesh.ops.create_circle(vbm, cap_ends=True, segments=24, radius=hm["visor"]["half_width_R"] * R)
-    for v in vbm.verts:
-        v.co.y = -abs(v.co.y) * hm["visor"]["depth_R"] / hm["visor"]["half_width_R"]
+    # loop 8: a true half-ellipse (the old full circle folded onto itself gave flipped faces that
+    # shaded near-black)
+    hw, dp = hm["visor"]["half_width_R"] * R, hm["visor"]["depth_R"] * R
+    vverts = [(hw * math.cos(math.pi * i / 16), -dp * math.sin(math.pi * i / 16), 0.0) for i in range(17)]
     vme = bpy.data.meshes.new(f"{name}_helmet_visor")
-    vbm.to_mesh(vme)
-    vbm.free()
-    if mat is not None:
-        vme.materials.append(mat)
+    vme.from_pydata(vverts, [], [tuple(range(16, -1, -1))])
+    vme.polygons[0].use_smooth = True
+    visor_mat = mat_fn(hm.get("visor_material", hm["material"]), None) if mat_fn else None
+    if visor_mat is not None:
+        vme.materials.append(visor_mat)
     visor = bpy.data.objects.new(f"{name}_helmet_visor", vme)
     coll.objects.link(visor)
     vs = visor.modifiers.new("Thickness", "SOLIDIFY")
