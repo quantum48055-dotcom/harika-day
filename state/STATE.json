@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 7,
+  "loop": 8,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 7,
-    "set_utc": "2026-12-13T02:53:20+00:00"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 6,
-    "score": 44,
-    "commit": "e7574c0639df6ae1ed70a158fbb70b819c701657"
+    "loop": 7,
+    "score": 46,
+    "commit": "d9e58519fc77f02a66d3718db39ee00ca97c7af3"
   },
   "best": {
-    "loop": 6,
-    "score": 44,
-    "commit": "e7574c0639df6ae1ed70a158fbb70b819c701657"
+    "loop": 7,
+    "score": 46,
+    "commit": "d9e58519fc77f02a66d3718db39ee00ca97c7af3"
   },
   "kept_commits": [
     {
@@ -47,6 +44,11 @@
       "loop": 6,
       "score": 44,
       "commit": "e7574c0639df6ae1ed70a158fbb70b819c701657"
+    },
+    {
+      "loop": 7,
+      "score": 46,
+      "commit": "d9e58519fc77f02a66d3718db39ee00ca97c7af3"
     }
   ],
   "needs_you_loops": [
@@ -55,6 +57,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 7 (P1): cheap fixes first (neckline + waist seam with plane cuts/overlap, hands clear of the kurta, outfit Line Art chaining), then helmet fitted to the factory head + school uniform so s06 can swap the proxy rider. Keep the approved look.",
+  "next_hint": "Loop 8 (P1): first make the home kurta neckline a shallow smooth scoop (G4 watch: V too deep for an 8-year-old; bisect the whole neck band, 48+ sides, cosine drop), helmet visor in darker orange + front edge over the fringe top + contrasting thicker strap; then factory Harika (school + helmet) in s06 riding pose, crank at wheel / 2 with bike_sync_err_deg logged. Keep the approved look.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
