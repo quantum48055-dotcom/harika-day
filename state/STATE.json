@@ -1,12 +1,9 @@
 {
   "film": "Harika's Day",
-  "loop": 11,
+  "loop": 12,
   "loop_budget": 50,
   "phase": "P1",
-  "lock": {
-    "loop": 11,
-    "set_utc": "2026-12-13T04:10:51+00:00"
-  },
+  "lock": null,
   "last_kept": {
     "loop": 9,
     "score": 56,
@@ -70,6 +67,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 11 (P1): loop 10 REVERTED at 56 (acceptance 3 missed by 5 px). Re-apply state/patches/loop10_rejected.diff (helmet rim lip, curved lifted lash strip, skirt hem drop, socks to 0.40) and close the 2-3 px sock-top sliver in s06 1068/1098 (socks a little higher or a small push on the front hem); remove the stray Line Art dash inside the sock (1098, 1134). Run render/contact_sheet.py after render/preview.py so previews/latest is fresh; delete chars/out/_turn_*.png temps. Then start factory Coco. Keep the approved look.",
+  "next_hint": "Loop 12 (P1): loops 10 and 11 REVERTED at 56; halve scope. git apply state/patches/loop11_rejected.diff (includes loop 10's fixes + socks on hip bones). Then only: sock top 0.40 -> 0.47 (hem rides above 0.40 on the bike), and stop the knee contour strokes inside the sock (Corrective Smooth after the Armature on the sock shell; if strokes survive, sock OCCLUSION_ONLY). Verify 1068/1098/1134/1164 yourself before scoring (skin px <= 4 in x135-157 y129-150; no grey ink x140-150 y136-150). Run factory with --turnaround --expressions LAST so harika_report.json keeps the sheet. Coco next loop.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
