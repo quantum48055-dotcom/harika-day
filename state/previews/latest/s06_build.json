@@ -7,12 +7,12 @@
     1271
   ],
   "lens_mm": 28.0,
-  "tris": 23460,
+  "tris": 24444,
   "line_art": true,
   "line_art_source": "CAST",
-  "line_art_strokes": 260,
+  "line_art_strokes": 270,
   "line_art_radius_m": 0.0249,
-  "cast_objects": 49,
+  "cast_objects": 53,
   "set_objects": 343,
   "cast": [
     "harika",
@@ -22,6 +22,14 @@
     "coco"
   ],
   "wheel_r": 0.254,
+  "wheel_parts": {
+    "tyre": "torus ring",
+    "hub": true,
+    "spokes": 6,
+    "spokes_line_art_usage": [
+      "EXCLUDE"
+    ]
+  },
   "coco_y_range": [
     3.15,
     3.85

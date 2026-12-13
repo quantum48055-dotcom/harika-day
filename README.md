@@ -30,7 +30,7 @@ Outputs land in `state/previews/latest/`: `<shot>_preview.mp4` (4 fps), `<shot>_
 
 ## Characters (P1, from loop 4)
 
-    xvfb-run -a python3 chars/factory.py harika --turnaround
+    xvfb-run -a python3 chars/factory.py harika --turnaround --expressions
 
 Skeleton JSON (`chars/skeletons/harika.json`) → Skin modifier → Subsurf → Skin "Create
 Armature" → auto weights; report + 4-view turnaround in `chars/out/`. The look is

@@ -1,6 +1,6 @@
 """Character factory: skeleton JSON (joints + radii) -> Skin modifier -> smoothing -> Skin
 "Create Armature" -> auto weights. One factory builds every character from chars/skeletons/*.json.
-Usage (headless): xvfb-run -a python3 chars/factory.py harika [--turnaround] [--save out.blend]
+Usage (headless): xvfb-run -a python3 chars/factory.py harika [--turnaround] [--expressions] [--save out.blend]
 Writes chars/out/<name>_report.json (+ <name>_turnaround.png with --turnaround).
 Functions only; guards API differences with bpy.app.version."""
 import json
@@ -246,11 +246,31 @@ def build_character(name, coll, mat_fn=None):
               "zero_weight_verts_auto": zero_before, "zero_weight_verts": zero_after,
               "scale_applied": round(k, 4),
               "deform_check_m": deform_check(body, arm)}
-    return {"body": body, "rig": arm, "skel": skel, "report": report}
+    report.update(limb_metrics(sk))
+    face = None
+    if sk.get("face"):
+        from chars import faces
+        face = faces.build_face({"rig": arm, "body": body}, sk, k, lo_raw, mat_fn, coll)
+        report["face"] = {key: v for key, v in face.items() if not key.startswith("_")}
+    return {"body": body, "rig": arm, "skel": skel, "report": report, "face": face}
 
 
-def turnaround(name, out_png):
-    """Front / three-quarter / side / back toon renders composited into one PNG strip."""
+def limb_metrics(sk):
+    """Side-view readability: how far the hands sit from the body centre and how long the feet
+    are (loop 4 penalty: arms merged into the torso in side view, stub feet). Skeleton metres."""
+    j = sk["joints"]
+    hand, ankle, toe = j.get("hand_L"), j.get("ankle_L"), j.get("toe_L")
+    out = {}
+    if hand:
+        out["hand_offset_x_m"] = round(abs(hand["pos"][0]), 3)
+    if ankle and toe:
+        out["toe_ahead_of_ankle_m"] = round(ankle["pos"][1] - toe["pos"][1], 3)
+    return out
+
+
+def studio(name, res):
+    """Toon studio scene (bright-morning segment) with the character built: used by the
+    turnaround and the expression sheet."""
     from render import toon
     from story import story_io
     style = story_io.load("style.json")
@@ -259,7 +279,7 @@ def turnaround(name, out_png):
     scene.render.engine = toon.eevee_engine_id() or "CYCLES"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = style["render"]["samples_preview"]
-    scene.render.resolution_x, scene.render.resolution_y = 270, 480
+    scene.render.resolution_x, scene.render.resolution_y = res
     scene.view_settings.view_transform = style["render"]["view_transform"]
     coll = bpy.data.collections.new("CAST")
     scene.collection.children.link(coll)
@@ -278,6 +298,70 @@ def turnaround(name, out_png):
     cam = bpy.data.objects.new("turn_cam", cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
+    return scene, ch, cam, coll, style
+
+
+def aim(cam, eye, target):
+    import mathutils
+    eye, target = mathutils.Vector(eye), mathutils.Vector(target)
+    cam.location = eye
+    cam.rotation_euler = (target - eye).to_track_quat("-Z", "Y").to_euler()
+
+
+EXPRESSIONS = [("neutral", {}), ("blink", {"blink": 1.0}), ("A", {"A": 1.0}), ("I", {"I": 1.0}),
+               ("U", {"U": 1.0}), ("E", {"E": 1.0}), ("O", {"O": 1.0}),
+               ("smile", {"smile": 1.0, "brow_raise": 0.6}),
+               ("look left", {"look": (0.45, 0.0)}), ("look right", {"look": (-0.45, 0.0), "brow_furrow": 0.7})]
+
+
+def expression_sheet(name, out_png):
+    """Head close-ups for every face control (shape keys + look-at) in a 5 x 2 labelled grid;
+    records the mean pixel change of each panel against neutral (proves the keys move)."""
+    from chars import faces
+    from render import toon
+    from PIL import Image, ImageChops, ImageDraw, ImageStat
+    size = 240
+    scene, ch, cam, coll, style = studio(name, (size, size))
+    face = ch["face"]
+    hb = load_skeleton(name)["head_ball"]
+    k = ch["report"]["scale_applied"]
+    # head centre in final coordinates (same maths as faces.head_frame)
+    hz = ch["report"]["height_m"] - hb["radius"] * k * hb.get("scale", (1, 1, 1))[2]
+    dist = 0.95
+    aim(cam, (0.22, -dist, hz + 0.03), (0.0, 0.0, hz - 0.01))
+    la = toon.line_art(scene, coll, cam, style, size / 1080 * 2, dist)
+    paths = []
+    for i, (label, expr) in enumerate(EXPRESSIONS):
+        faces.set_expression(face, expr)
+        scene.render.filepath = os.path.join(OUT, f"_expr_{i}.png")
+        bpy.ops.render.render(write_still=True)
+        paths.append((label, scene.render.filepath))
+    faces.set_expression(face, {})
+    ims = [(lab, Image.open(p).convert("RGB")) for lab, p in paths]
+    base = ims[0][1]
+    diffs = {}
+    for lab, im in ims[1:]:
+        diffs[lab] = round(sum(ImageStat.Stat(ImageChops.difference(base, im)).mean) / 3, 3)
+    cols, rows = 5, 2
+    sheet = Image.new("RGB", (cols * size, rows * (size + 22)), (247, 241, 227))
+    draw = ImageDraw.Draw(sheet)
+    for i, (lab, im) in enumerate(ims):
+        x, y = (i % cols) * size, (i // cols) * (size + 22)
+        sheet.paste(im, (x, y))
+        draw.text((x + 8, y + size + 4), lab, fill=(59, 47, 42))
+    sheet.save(out_png)
+    for _lab, p in paths:
+        os.remove(p)
+    ch["report"]["expression_sheet"] = os.path.relpath(out_png, ROOT)
+    ch["report"]["expression_mean_pixel_change"] = diffs
+    ch["report"]["expression_line_art_strokes"] = toon.stroke_count(la, scene.frame_current) if la else 0
+    return ch
+
+
+def turnaround(name, out_png):
+    """Front / three-quarter / side / back toon renders composited into one PNG strip."""
+    from render import toon
+    scene, ch, cam, coll, style = studio(name, (270, 480))
     h = ch["report"]["height_m"]
     dist = 3.4
     la = toon.line_art(scene, coll, cam, style, 1.0, dist)
@@ -317,6 +401,15 @@ def main(argv):
         png = os.path.join(OUT, f"{name}_turnaround.png")
         ch = turnaround(name, png)
         ch["report"]["turnaround"] = os.path.relpath(png, ROOT)
+        if "--expressions" in argv:
+            turn_rep = ch["report"]
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            ch = expression_sheet(name, os.path.join(OUT, f"{name}_expressions.png"))
+            turn_rep.update({key: ch["report"][key] for key in ch["report"]
+                             if key.startswith("expression")})
+            ch["report"] = turn_rep
+    elif "--expressions" in argv:
+        ch = expression_sheet(name, os.path.join(OUT, f"{name}_expressions.png"))
     else:
         coll = bpy.data.collections.new("CAST")
         bpy.context.scene.collection.children.link(coll)

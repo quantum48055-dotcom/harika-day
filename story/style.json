@@ -100,7 +100,10 @@
   "walls_home": "#F4E6D0",
   "classroom_walls": "#E8EFE4",
   "dance_floor": "#7E5E45",
-  "end_card_paper": "#F7F1E3"
+  "end_card_paper": "#F7F1E3",
+  "eye_white": "#FBF7F0",
+  "pupil": "#1E1512",
+  "mouth": "#8A3F38"
  },
  "outfits": {
   "home": {

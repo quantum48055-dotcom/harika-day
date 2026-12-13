@@ -47,6 +47,26 @@ def sphere(name, radius, loc, mat, coll, scale=(1, 1, 1), rot=(0, 0, 0), seg=16,
     return _finish(name, bm, mat, coll, loc, rot, smooth=True)
 
 
+def torus(name, major, minor, loc, mat, coll, rot=(0, 0, 0), segments=32, ring=8):
+    """Torus about local Z (a tyre ring): plain verts/faces, so the hole shows what is behind."""
+    verts, faces = [], []
+    for i in range(segments):
+        a = 2 * math.pi * i / segments
+        for j in range(ring):
+            b = 2 * math.pi * j / ring
+            r = major + minor * math.cos(b)
+            verts.append((r * math.cos(a), r * math.sin(a), minor * math.sin(b)))
+    for i in range(segments):
+        for j in range(ring):
+            i2, j2 = (i + 1) % segments, (j + 1) % ring
+            faces.append((i * ring + j, i2 * ring + j, i2 * ring + j2, i * ring + j2))
+    bm = bmesh.new()
+    bv = [bm.verts.new(v) for v in verts]
+    for f in faces:
+        bm.faces.new([bv[k] for k in f])
+    return _finish(name, bm, mat, coll, loc, rot, smooth=True)
+
+
 def limb(name, a, b, radius, mat, coll, segments=10):
     """Capsule-ish cylinder from point a to point b (object origin at a, so it rotates at a)."""
     a, b = Vector(a), Vector(b)

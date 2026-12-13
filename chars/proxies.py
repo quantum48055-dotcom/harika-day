@@ -31,17 +31,25 @@ def bike(coll, mat_fn, palette):
     root = _root("bike_rig", coll)
     frame = mat_fn("bike_frame", palette["bike_frame"])
     tyre = mat_fn("bike_tyre", "#3A3A3A")
-    metal = mat_fn("bike_metal", "#C9C9CF")
+    metal = mat_fn("bike_metal", "#E6E4DE")
     parts, wheels = [], []
+    spokes = []
     for name, x in (("wheel_rear", -0.42), ("wheel_front", 0.42)):
-        w = geo.cylinder(name, WHEEL_R, 0.05, (x, 0, WHEEL_R), tyre, coll, rot=(math.pi / 2, 0, 0),
-                         segments=20)
-        # two crossed spokes so the spin reads in the preview (parented to the wheel)
-        for i, a in enumerate((0.0, math.pi / 2)):
-            s = geo.box(f"{name}_spoke{i}", (WHEEL_R * 1.9, 0.02, 0.06), (0, 0, 0), metal, coll,
-                        rot=(0, 0, a))
+        # Tyre = torus ring (open centre); light hub + 3 light spokes (6 arms) read the spin.
+        # Spokes are thinner than the ink line at preview scale, so they stay out of Line Art
+        # (loop 4 lesson: inked spokes turned the wheel into a dark disc).
+        w = geo.torus(name, WHEEL_R - 0.022, 0.022, (x, 0, WHEEL_R), tyre, coll,
+                      rot=(math.pi / 2, 0, 0), segments=32, ring=8)
+        hub = geo.cylinder(f"{name}_hub", 0.04, 0.06, (0, 0, 0), metal, coll, segments=12)
+        hub.parent = w
+        for i in range(3):
+            s = geo.box(f"{name}_spoke{i}", (2 * (WHEEL_R - 0.03), 0.024, 0.014), (0, 0, 0), metal,
+                        coll, rot=(0, 0, i * math.pi / 3))
             s.parent = w
-            s.location = (0, 0, 0.0)
+            spokes.append(s)
+        for ob in [hub] + spokes[-3:]:
+            if hasattr(ob, "lineart"):
+                ob.lineart.usage = "EXCLUDE"
         wheels.append(w)
         parts.append(w)
     pts = {"rear": (-0.42, 0, WHEEL_R), "front": (0.42, 0, WHEEL_R), "crank": (0.0, 0, 0.30),
@@ -54,7 +62,7 @@ def bike(coll, mat_fn, palette):
     parts.append(geo.limb("handlebar", (0.32, -0.25, 0.84), (0.32, 0.25, 0.84), 0.016, metal, coll))
     parts.append(geo.cylinder("bell", 0.025, 0.02, (0.32, 0.18, 0.87), metal, coll))
     _parent(parts, root)
-    return {"root": root, "parts": parts, "wheels": wheels}
+    return {"root": root, "parts": parts, "wheels": wheels, "spokes": spokes}
 
 
 def harika_riding(coll, mat_fn, palette):

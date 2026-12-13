@@ -98,7 +98,10 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
     linear_keys(b["root"])
     for w in b["wheels"]:
         linear_keys(w)
-    info = {"cast": ["harika", "bike", "helmet", "backpack"], "wheel_r": proxies.WHEEL_R}
+    info = {"cast": ["harika", "bike", "helmet", "backpack"], "wheel_r": proxies.WHEEL_R,
+            "wheel_parts": {"tyre": "torus ring", "hub": True, "spokes": len(b["spokes"]),
+                            "spokes_line_art_usage": sorted({getattr(getattr(s, "lineart", None), "usage", "n/a")
+                                                             for s in b["spokes"]})}}
     if "coco" in shot["cast"]:
         c = proxies.coco(cast_coll, mat_fn)
         ox, oy, oz = lay["coco_offset"]

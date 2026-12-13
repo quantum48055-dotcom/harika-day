@@ -93,9 +93,9 @@
   },
   "elbow_L": {
    "pos": [
-    0.2,
+    0.235,
     0,
-    0.7
+    0.725
    ],
    "radius": [
     0.052,
@@ -105,9 +105,9 @@
   },
   "wrist_L": {
    "pos": [
-    0.24,
+    0.315,
     -0.01,
-    0.57
+    0.61
    ],
    "radius": [
     0.045,
@@ -117,9 +117,9 @@
   },
   "hand_L": {
    "pos": [
-    0.25,
+    0.345,
     -0.015,
-    0.51
+    0.565
    ],
    "radius": [
     0.062,
@@ -154,7 +154,7 @@
   "ankle_L": {
    "pos": [
     0.075,
-    0,
+    0.01,
     0.07
    ],
    "radius": [
@@ -166,12 +166,12 @@
   "toe_L": {
    "pos": [
     0.077,
-    -0.085,
-    0.04
+    -0.13,
+    0.035
    ],
    "radius": [
-    0.066,
-    0.06
+    0.062,
+    0.055
    ],
    "parent": "ankle_L"
   }
@@ -200,5 +200,103 @@
    0.98
   ],
   "note": "big round toon head: a smooth ball joined to the skin body and weighted to the head bone (a skin hull can't make a round head from one chain)"
+ },
+ "note_loop5": "Loop 5: A-pose arms (~40 deg from vertical) so the side view separates arms from torso; toe joint 0.14 m in front of the ankle for a real foot.",
+ "face": {
+  "note": "Loop 5 face, built by chars/faces.py on the head ball. Angles in degrees on the head ellipsoid (az: + = character's left, el: + = up, 0/0 = front centre); sizes as fractions of the head radius R.",
+  "eye": {
+   "az": 21,
+   "el": -6,
+   "radius_R": 0.24,
+   "protrude": 0.42,
+   "iris_deg": 40,
+   "pupil_deg": 21,
+   "highlight": [
+    0.38,
+    -0.82,
+    0.43
+   ],
+   "lid_open_deg": 38,
+   "lid_blink_deg": 158,
+   "highlight_dist": 0.97,
+   "highlight_radius": 0.14,
+   "lid_radius": 1.16
+  },
+  "brow": {
+   "el_above_eye": 24,
+   "half_span_deg": 12,
+   "arch_deg": 3,
+   "width_R": 0.07,
+   "raise_deg": 6,
+   "furrow_deg": 5
+  },
+  "mouth": {
+   "el": -34,
+   "visemes": {
+    "rest": [
+     0.213,
+     0.034,
+     0.06,
+     0.3
+    ],
+    "A": [
+     0.2,
+     0.203,
+     0.024,
+     0.35
+    ],
+    "I": [
+     0.3,
+     0.068,
+     0.036,
+     0.4
+    ],
+    "U": [
+     0.094,
+     0.095,
+     0.0,
+     0.5
+    ],
+    "E": [
+     0.25,
+     0.115,
+     0.036,
+     0.4
+    ],
+    "O": [
+     0.138,
+     0.176,
+     0.0,
+     0.5
+    ],
+    "smile": [
+     0.325,
+     0.108,
+     0.12,
+     0.15
+    ]
+   },
+   "visemes_note": "[half_width_R, half_height_R, upturn_R, top_fraction]"
+  },
+  "nose": {
+   "el": -17,
+   "radius_R": 0.055
+  },
+  "cheeks": {
+   "az": 34,
+   "el": -24,
+   "radius_R": 0.1
+  },
+  "look_target_m": 0.8,
+  "materials": {
+   "eye_white": "eye_white",
+   "iris": "eyes_iris",
+   "pupil": "pupil",
+   "mouth": "mouth",
+   "brow": "hair_harika",
+   "lid": "skin_harika",
+   "blush": "blush",
+   "nose": "skin_harika"
+  }
  }
 }

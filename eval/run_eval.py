@@ -376,6 +376,12 @@ def score_look_plan():
             if b.get("line_art") and not b.get("line_art_strokes"):
                 pts = max(0, pts - 1)
                 notes.append(f"{bj}: Line Art built but stroke count missing/zero")
+            wp = b.get("wheel_parts")
+            if "bike" in b.get("cast", []):
+                if wp and wp.get("spokes", 0) >= 3 and wp.get("hub") and wp.get("spokes_line_art_usage") == ["EXCLUDE"]:
+                    notes.append(f"{bj}: wheels = {wp['tyre']} + hub + {wp['spokes']} un-inked spokes")
+                else:
+                    notes.append(f"{bj}: wheel spokes/hub missing or inked (loop 4 penalty)")
     sheets = rel("state/previews/latest/contact_sheets")
     if os.path.isdir(sheets) and os.listdir(sheets):
         notes.append(f"frames: {len(os.listdir(sheets))} contact sheet(s); visual points (12) come from the Evaluator")
@@ -437,8 +443,37 @@ def score_character():
                      f"{r.get('bones')} bones, zero-weight {r.get('zero_weight_verts')}, "
                      f"deform {r.get('deform_check_m')} m, turnaround {'yes' if ok_turn else 'no'}")
         pts = max(pts, got if ok_turn else min(got, 2))
-    notes.append("appeal (face, hair, outfits, helmet) pending: Evaluator scores the rest")
-    return min(pts, 4), notes
+        fc_ok, fc_notes = face_controls(r)
+        if fc_ok:
+            pts = max(pts, min(got, 4) + 1)
+        notes += fc_notes
+    notes.append("appeal (hair, outfits, helmet, on-model in shots) pending: Evaluator scores the rest")
+    return min(pts, 5), notes
+
+
+FACE_KEYS = {"lids": ["blink"], "mouth": ["A", "I", "U", "E", "O", "smile"]}
+
+
+def face_controls(r):
+    """Spec face controls: eyes with iris/pupil, blink key, brows, visemes A I U E O smile,
+    look-at on both eyes, all on the head bone, and the expression sheet shows each change."""
+    f = r.get("face")
+    if not f:
+        return False, [f"{r.get('character')}: face pending"]
+    missing = [f"{obj}:{k}" for obj, keys in FACE_KEYS.items() for k in keys
+               if k not in f.get("shape_keys", {}).get(obj, [])]
+    parts = set(f.get("parts", []))
+    need = {"eyeball", "iris", "pupil", "lids", "brows", "mouth"}
+    look = len(f.get("look_at", {}).get("constrained", [])) >= 2
+    diffs = r.get("expression_mean_pixel_change", {})
+    still = [k for k, v in diffs.items() if v <= 0.02]
+    sheet = r.get("expression_sheet") and os.path.exists(rel(r["expression_sheet"]))
+    ok = not missing and need <= parts and look and f.get("all_on_head_bone") and sheet and not still
+    note = (f"{r.get('character')} face: parts {sorted(parts)}, keys {f.get('shape_keys')}, look-at "
+            f"{'yes' if look else 'NO'}, head bone {f.get('all_on_head_bone')}, sheet {'yes' if sheet else 'no'}")
+    if missing or still or not need <= parts:
+        note += f"; missing {missing + sorted(need - parts)}; unchanged panels {still}"
+    return bool(ok), [note]
 
 
 def score_code_health():

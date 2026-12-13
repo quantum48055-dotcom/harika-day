@@ -2,7 +2,7 @@
   "character": "harika",
   "height_m": 1.28,
   "height_target_m": 1.28,
-  "heads_tall": 4.55,
+  "heads_tall": 4.62,
   "heads_tall_target": 4.5,
   "bones": 22,
   "bone_names": [
@@ -29,12 +29,116 @@
     "wrist_L",
     "wrist_R"
   ],
-  "verts": 2366,
-  "tris": 4720,
+  "verts": 2494,
+  "tris": 4976,
   "zero_weight_verts_auto": 0,
   "zero_weight_verts": 0,
-  "scale_applied": 1.01,
-  "deform_check_m": 0.37,
-  "turnaround_line_art_strokes": 9,
-  "turnaround": "chars/out/harika_turnaround.png"
+  "scale_applied": 0.9962,
+  "deform_check_m": 0.354,
+  "hand_offset_x_m": 0.345,
+  "toe_ahead_of_ankle_m": 0.14,
+  "face": {
+    "objects": {
+      "eye_pivots": [
+        "harika_eye_L",
+        "harika_eye_R"
+      ],
+      "lids": "harika_lids",
+      "brows": "harika_brows",
+      "mouth": "harika_mouth",
+      "nose": "harika_nose",
+      "cheeks": [
+        "harika_cheek_L",
+        "harika_cheek_R"
+      ],
+      "look_target": "harika_look_target"
+    },
+    "parts": [
+      "brows",
+      "cheek",
+      "eye_hl",
+      "eyeball",
+      "iris",
+      "lids",
+      "mouth",
+      "nose",
+      "pupil"
+    ],
+    "shape_keys": {
+      "lids": [
+        "blink"
+      ],
+      "brows": [
+        "brow_raise",
+        "brow_furrow"
+      ],
+      "mouth": [
+        "A",
+        "I",
+        "U",
+        "E",
+        "O",
+        "smile"
+      ]
+    },
+    "look_at": {
+      "target": "harika_look_target",
+      "constrained": [
+        "harika_eye_L",
+        "harika_eye_R"
+      ]
+    },
+    "line_art_usage": {
+      "harika_eyeball_L": "OCCLUSION_ONLY",
+      "harika_iris_L": "OCCLUSION_ONLY",
+      "harika_pupil_L": "OCCLUSION_ONLY",
+      "harika_eye_hl_L": "EXCLUDE",
+      "harika_eyeball_R": "OCCLUSION_ONLY",
+      "harika_iris_R": "OCCLUSION_ONLY",
+      "harika_pupil_R": "OCCLUSION_ONLY",
+      "harika_eye_hl_R": "EXCLUDE",
+      "harika_lids": "OCCLUSION_ONLY",
+      "harika_brows": "OCCLUSION_ONLY",
+      "harika_mouth": "OCCLUSION_ONLY",
+      "harika_nose": "OCCLUSION_ONLY",
+      "harika_cheek_L": "EXCLUDE",
+      "harika_cheek_R": "EXCLUDE"
+    },
+    "shape_key_values_at_rest": {
+      "harika_lids": [
+        0.0
+      ],
+      "harika_brows": [
+        0.0,
+        0.0
+      ],
+      "harika_mouth": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "all_on_head_bone": true,
+    "head_bone": "head",
+    "eye_radius_m": 0.0339,
+    "face_tris": 2936
+  },
+  "turnaround_line_art_strokes": 11,
+  "turnaround": "chars/out/harika_turnaround.png",
+  "expression_sheet": "chars/out/harika_expressions.png",
+  "expression_mean_pixel_change": {
+    "blink": 1.223,
+    "A": 0.101,
+    "I": 0.049,
+    "U": 0.032,
+    "E": 0.07,
+    "O": 0.072,
+    "smile": 0.478,
+    "look left": 0.97,
+    "look right": 1.079
+  },
+  "expression_line_art_strokes": 15
 }
