@@ -18,7 +18,11 @@
   "view_transform": "Standard",
   "film_grain": 0.0,
   "preview_fps": 4,
-  "preview_note": "loop 3: software Eevee (xvfb + Mesa) costs ~7 s/frame at 8 samples, ~12 s at 16; previews use 8 samples at 4 fps to stay under the 10-min preview budget. Finals stay at 32 on the L4."
+  "preview_note": "loop 3: software Eevee (xvfb + Mesa) costs ~7 s/frame at 8 samples, ~12 s at 16; previews use 8 samples at 4 fps to stay under the 10-min preview budget. Finals stay at 32 on the L4.",
+  "studio_key_angle_deg": [
+   22,
+   15
+  ]
  },
  "toon_ramp": {
   "interpolation": "CONSTANT",
@@ -123,10 +127,10 @@
    ],
    "colors": {
     "top": "#C7B8E0",
-    "bottom": "#C7B8E0",
+    "bottom": "#9D8BC4",
     "trim": "#F2E3C9"
    },
-   "desc": "soft lilac pajamas at bedtime/morning, a lilac kurta + leggings for home practice"
+   "desc": "soft lilac pajamas at bedtime/morning, a lilac kurta + leggings for home practice; leggings a deeper lilac (#9D8BC4, loop 6) so the kurta reads apart from them"
   },
   "school": {
    "shots": [

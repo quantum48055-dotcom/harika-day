@@ -126,19 +126,46 @@
     "eye_radius_m": 0.0339,
     "face_tris": 2936
   },
-  "turnaround_line_art_strokes": 11,
+  "hair": {
+    "objects": [
+      "harika_hair",
+      "harika_ponytail",
+      "harika_hair_tie"
+    ],
+    "tris": 6240,
+    "on_head_bone": true,
+    "fringe_el_deg": 36,
+    "brow_top_el_deg": 27
+  },
+  "outfit": {
+    "outfit": "home",
+    "objects": [
+      "harika_home_kurta",
+      "harika_home_leggings",
+      "harika_home_kurta_hem_trim",
+      "harika_home_kurta_hem"
+    ],
+    "tris": 2234,
+    "deformed_by_rig": true,
+    "colors": {
+      "top": "#C7B8E0",
+      "bottom": "#9D8BC4",
+      "trim": "#F2E3C9"
+    }
+  },
+  "turnaround_line_art_strokes": 50,
   "turnaround": "chars/out/harika_turnaround.png",
   "expression_sheet": "chars/out/harika_expressions.png",
   "expression_mean_pixel_change": {
-    "blink": 1.223,
-    "A": 0.101,
-    "I": 0.049,
-    "U": 0.032,
-    "E": 0.07,
-    "O": 0.072,
-    "smile": 0.478,
-    "look left": 0.97,
-    "look right": 1.079
+    "blink": 1.065,
+    "A": 0.153,
+    "I": 0.083,
+    "U": 0.051,
+    "E": 0.106,
+    "O": 0.115,
+    "smile": 0.498,
+    "look left": 0.881,
+    "look right": 1.015
   },
-  "expression_line_art_strokes": 15
+  "expression_line_art_strokes": 60
 }

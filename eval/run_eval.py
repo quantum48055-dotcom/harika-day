@@ -447,8 +447,27 @@ def score_character():
         if fc_ok:
             pts = max(pts, min(got, 4) + 1)
         notes += fc_notes
-    notes.append("appeal (hair, outfits, helmet, on-model in shots) pending: Evaluator scores the rest")
-    return min(pts, 5), notes
+        ho_ok, ho_notes = hair_outfit(r)
+        if fc_ok and ho_ok:
+            pts = max(pts, min(got, 4) + 2)
+        notes += ho_notes
+    notes.append("appeal (helmet, other outfits, on-model in shots) pending: Evaluator scores the rest")
+    return min(pts, 6), notes
+
+
+def hair_outfit(r):
+    """Loop 6: hair on the head bone with the fringe above the brows (brow top incl. raise), and
+    an outfit whose pieces all deform with the rig and whose colours match story/style.json."""
+    h, o = r.get("hair"), r.get("outfit")
+    if not h or not o:
+        return False, [f"{r.get('character')}: hair/outfit pending"]
+    style_cols = load_json("story/style.json").get("outfits", {}).get(o.get("outfit"), {}).get("colors")
+    fringe_ok = h.get("brow_top_el_deg") is None or h.get("fringe_el_deg", 0) > h["brow_top_el_deg"]
+    ok = bool(h.get("on_head_bone") and fringe_ok and o.get("deformed_by_rig") and o.get("colors") == style_cols)
+    return ok, [f"{r.get('character')} hair {len(h.get('objects', []))} parts on head bone {h.get('on_head_bone')}, "
+                f"fringe {h.get('fringe_el_deg')} deg vs brow top {h.get('brow_top_el_deg')} deg; outfit "
+                f"{o.get('outfit')} {len(o.get('objects', []))} pieces, rig-deformed {o.get('deformed_by_rig')}, "
+                f"colours match style {o.get('colors') == style_cols}"]
 
 
 FACE_KEYS = {"lids": ["blink"], "mouth": ["A", "I", "U", "E", "O", "smile"]}

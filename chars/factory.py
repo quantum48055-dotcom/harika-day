@@ -1,6 +1,6 @@
 """Character factory: skeleton JSON (joints + radii) -> Skin modifier -> smoothing -> Skin
 "Create Armature" -> auto weights. One factory builds every character from chars/skeletons/*.json.
-Usage (headless): xvfb-run -a python3 chars/factory.py harika [--turnaround] [--expressions] [--save out.blend]
+Usage (headless): xvfb-run -a python3 chars/factory.py harika [--turnaround] [--expressions] [--outfit home] [--save out.blend]
 Writes chars/out/<name>_report.json (+ <name>_turnaround.png with --turnaround).
 Functions only; guards API differences with bpy.app.version."""
 import json
@@ -208,7 +208,7 @@ def deform_check(body, arm, bone="shoulder_L", deg=60.0):
     return round(moved, 3)
 
 
-def build_character(name, coll, mat_fn=None):
+def build_character(name, coll, mat_fn=None, outfit=None):
     sk = load_skeleton(name)
     skel, names = skeleton_mesh(sk, coll)
     sub = skel.modifiers.new("Smooth", "SUBSURF")
@@ -252,6 +252,20 @@ def build_character(name, coll, mat_fn=None):
         from chars import faces
         face = faces.build_face({"rig": arm, "body": body}, sk, k, lo_raw, mat_fn, coll)
         report["face"] = {key: v for key, v in face.items() if not key.startswith("_")}
+    from chars import outfits
+    hair = outfits.build_hair({"rig": arm, "body": body}, sk, k, lo_raw, mat_fn, coll)
+    if hair:
+        fc = sk.get("face", {})
+        if fc:
+            hair["brow_top_el_deg"] = fc["eye"]["el"] + fc["brow"]["el_above_eye"] + fc["brow"]["arch_deg"] \
+                + fc["brow"]["raise_deg"]
+        report["hair"] = hair
+    outfit = outfit or sk.get("default_outfit")
+    if outfit and outfit in sk.get("outfits", {}):
+        from story import story_io
+        colors = story_io.load("style.json")["outfits"][outfit]["colors"]
+        report["outfit"] = outfits.build_outfit({"rig": arm, "body": body, "k": k, "lo_raw": lo_raw}, sk,
+                                                dict(sk["outfits"][outfit], name=outfit), colors, mat_fn, coll)
     return {"body": body, "rig": arm, "skel": skel, "report": report, "face": face}
 
 
@@ -268,7 +282,7 @@ def limb_metrics(sk):
     return out
 
 
-def studio(name, res):
+def studio(name, res, outfit=None):
     """Toon studio scene (bright-morning segment) with the character built: used by the
     turnaround and the expression sheet."""
     from render import toon
@@ -288,11 +302,14 @@ def studio(name, res):
 
     def mat_fn(mname, _hex):
         if mname not in cache:
-            cache[mname] = toon.toon_material(mname, pal[mname], style, seg)
+            cache[mname] = toon.toon_material(mname, _hex or pal[mname], style, seg)
         return cache[mname]
-    ch = build_character(name, coll, mat_fn)
+    ch = build_character(name, coll, mat_fn, outfit)
     toon.sky_world(scene, seg)
-    toon.key_light(scene, scene.collection, seg)
+    # loop 6: studio sheets use a near-frontal key (style.render.studio_key_angle_deg) so the
+    # shadow terminator stays off the face; shots keep their colour-script key angle.
+    seg_key = dict(seg, key_angle_deg=style["render"].get("studio_key_angle_deg", seg["key_angle_deg"]))
+    toon.key_light(scene, scene.collection, seg_key)
     cam_data = bpy.data.cameras.new("turn_cam")
     cam_data.lens = 50
     cam = bpy.data.objects.new("turn_cam", cam_data)
@@ -314,14 +331,14 @@ EXPRESSIONS = [("neutral", {}), ("blink", {"blink": 1.0}), ("A", {"A": 1.0}), ("
                ("look left", {"look": (0.45, 0.0)}), ("look right", {"look": (-0.45, 0.0), "brow_furrow": 0.7})]
 
 
-def expression_sheet(name, out_png):
+def expression_sheet(name, out_png, outfit=None):
     """Head close-ups for every face control (shape keys + look-at) in a 5 x 2 labelled grid;
     records the mean pixel change of each panel against neutral (proves the keys move)."""
     from chars import faces
     from render import toon
     from PIL import Image, ImageChops, ImageDraw, ImageStat
     size = 240
-    scene, ch, cam, coll, style = studio(name, (size, size))
+    scene, ch, cam, coll, style = studio(name, (size, size), outfit)
     face = ch["face"]
     hb = load_skeleton(name)["head_ball"]
     k = ch["report"]["scale_applied"]
@@ -358,10 +375,10 @@ def expression_sheet(name, out_png):
     return ch
 
 
-def turnaround(name, out_png):
+def turnaround(name, out_png, outfit=None):
     """Front / three-quarter / side / back toon renders composited into one PNG strip."""
     from render import toon
-    scene, ch, cam, coll, style = studio(name, (270, 480))
+    scene, ch, cam, coll, style = studio(name, (270, 480), outfit)
     h = ch["report"]["height_m"]
     dist = 3.4
     la = toon.line_art(scene, coll, cam, style, 1.0, dist)
@@ -397,23 +414,24 @@ def main(argv):
     name = argv[0]
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    outfit = argv[argv.index("--outfit") + 1] if "--outfit" in argv else None
     if "--turnaround" in argv:
         png = os.path.join(OUT, f"{name}_turnaround.png")
-        ch = turnaround(name, png)
+        ch = turnaround(name, png, outfit)
         ch["report"]["turnaround"] = os.path.relpath(png, ROOT)
         if "--expressions" in argv:
             turn_rep = ch["report"]
             bpy.ops.wm.read_factory_settings(use_empty=True)
-            ch = expression_sheet(name, os.path.join(OUT, f"{name}_expressions.png"))
+            ch = expression_sheet(name, os.path.join(OUT, f"{name}_expressions.png"), outfit)
             turn_rep.update({key: ch["report"][key] for key in ch["report"]
                              if key.startswith("expression")})
             ch["report"] = turn_rep
     elif "--expressions" in argv:
-        ch = expression_sheet(name, os.path.join(OUT, f"{name}_expressions.png"))
+        ch = expression_sheet(name, os.path.join(OUT, f"{name}_expressions.png"), outfit)
     else:
         coll = bpy.data.collections.new("CAST")
         bpy.context.scene.collection.children.link(coll)
-        ch = build_character(name, coll)
+        ch = build_character(name, coll, outfit=outfit)
     rep = ch["report"]
     print("FACTORY", json.dumps(rep))
     with open(os.path.join(OUT, f"{name}_report.json"), "w") as fh:

@@ -208,7 +208,7 @@
    "az": 21,
    "el": -6,
    "radius_R": 0.24,
-   "protrude": 0.42,
+   "protrude": 0.32,
    "iris_deg": 40,
    "pupil_deg": 21,
    "highlight": [
@@ -218,7 +218,7 @@
    ],
    "lid_open_deg": 38,
    "lid_blink_deg": 158,
-   "highlight_dist": 0.97,
+   "highlight_dist": 0.9,
    "highlight_radius": 0.14,
    "lid_radius": 1.16
   },
@@ -240,34 +240,34 @@
      0.3
     ],
     "A": [
-     0.2,
-     0.203,
-     0.024,
-     0.35
+     0.22,
+     0.25,
+     0.02,
+     0.4
     ],
     "I": [
-     0.3,
-     0.068,
-     0.036,
-     0.4
+     0.33,
+     0.085,
+     0.05,
+     0.5
     ],
     "U": [
-     0.094,
-     0.095,
+     0.09,
+     0.13,
      0.0,
-     0.5
+     0.6
     ],
     "E": [
-     0.25,
-     0.115,
-     0.036,
-     0.4
+     0.24,
+     0.15,
+     0.03,
+     0.45
     ],
     "O": [
-     0.138,
-     0.176,
+     0.16,
+     0.21,
      0.0,
-     0.5
+     0.6
     ],
     "smile": [
      0.325,
@@ -297,6 +297,230 @@
    "lid": "skin_harika",
    "blush": "blush",
    "nose": "skin_harika"
+  },
+  "note_loop6": "Loop 6: visemes exaggerated so A/I/U/E/O read apart at sheet size (I wide+thin, E mid-open, U small pucker, O round); eye protrude 0.42->0.32 and highlight_dist 0.97->0.9 keep the highlight inside the head in side view."
+ },
+ "hair": {
+  "note": "Loop 6, chars/outfits.py: shell on the head ellipsoid. Elevations in degrees (0 = eye line level at the head centre). Fringe sits above the brows (brow top incl. raise <= 30 deg). Sizes in head radii R.",
+  "material": "hair_harika",
+  "face_half_deg": 58,
+  "fringe_el": 36,
+  "fringe_scallop_deg": 5,
+  "fringe_clumps": 7,
+  "sideburn_deg": 24,
+  "side_el": -24,
+  "back_el": -50,
+  "offset_R": 0.035,
+  "top_volume_R": 0.07,
+  "back_volume_R": 0.07,
+  "thickness_R": 0.05,
+  "ponytail": {
+   "anchor_el": -22,
+   "points_R": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.2,
+     -0.1
+    ],
+    [
+     0,
+     0.32,
+     -0.42
+    ],
+    [
+     0,
+     0.26,
+     -0.8
+    ],
+    [
+     0,
+     0.14,
+     -1.1
+    ]
+   ],
+   "radii_R": [
+    0.15,
+    0.2,
+    0.22,
+    0.15,
+    0.05
+   ],
+   "flatten": 0.85,
+   "tie_radius_R": 0.11,
+   "tie_material": "marigold"
+  }
+ },
+ "default_outfit": "home",
+ "outfits": {
+  "home": {
+   "note": "Loop 6: lilac kurta (torso + upper-arm sleeves + flared hem with a cream trim band) over leggings; bare feet indoors. Colours from story/style.json outfits.home. z in skeleton metres.",
+   "pieces": [
+    {
+     "id": "kurta",
+     "kind": "shell",
+     "color": "top",
+     "offset_m": 0.012,
+     "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "shoulder_L",
+      "shoulder_R",
+      "elbow_L",
+      "elbow_R",
+      "wrist_L",
+      "wrist_R",
+      "hip_L",
+      "hip_R"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.87
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": [
+        "chest",
+        "spine",
+        "shoulder_L",
+        "shoulder_R"
+       ]
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.575
+       ],
+       "no": [
+        0,
+        0,
+        -1
+       ],
+       "bones": [
+        "pelvis",
+        "spine",
+        "hip_L",
+        "hip_R"
+       ]
+      },
+      {
+       "co": [
+        0.225,
+        0,
+        0.74
+       ],
+       "no": [
+        0.6,
+        0,
+        -0.8
+       ],
+       "bones": [
+        "elbow_L",
+        "elbow_R",
+        "wrist_L",
+        "wrist_R",
+        "hand_L",
+        "hand_R"
+       ]
+      },
+      {
+       "co": [
+        -0.225,
+        0,
+        0.74
+       ],
+       "no": [
+        -0.6,
+        0,
+        -0.8
+       ],
+       "bones": [
+        "elbow_L",
+        "elbow_R",
+        "wrist_L",
+        "wrist_R",
+        "hand_L",
+        "hand_R"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "leggings",
+     "kind": "shell",
+     "color": "bottom",
+     "offset_m": 0.007,
+     "bones": [
+      "hip_L",
+      "hip_R",
+      "knee_L",
+      "knee_R",
+      "ankle_L",
+      "ankle_R",
+      "pelvis"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.5
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.1
+       ],
+       "no": [
+        0,
+        0,
+        -1
+       ],
+       "bones": []
+      }
+     ]
+    },
+    {
+     "id": "kurta_hem",
+     "kind": "hem",
+     "color": "top",
+     "bone": "pelvis",
+     "z_top": 0.59,
+     "z_bot": 0.4,
+     "margin_m": 0.022,
+     "flare": 1.22,
+     "trim": {
+      "height_m": 0.035,
+      "color": "trim"
+     },
+     "extent_bones": [
+      "pelvis",
+      "spine",
+      "hip_L",
+      "hip_R"
+     ]
+    }
+   ]
   }
  }
 }

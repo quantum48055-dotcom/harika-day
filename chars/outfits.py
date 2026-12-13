@@ -1,0 +1,268 @@
+"""Hair and outfits for factory characters (P1, loop 6).
+
+Hair: a shell around the head ellipsoid with a scalloped fringe above the brows, sides down past
+the ears and a longer back, given thickness by Solidify; plus a low ponytail built as a Skin chain
+(the factory's own skeleton -> Skin -> Subsurf idea) with a hair bobble. All on the head bone.
+Outfits: shells copied from the weighted body (vertex groups come along, so the clothes deform
+with the same rig), kept where the dominant bone is in the outfit's bone list and pushed out
+along the normals; a flared hem cone (kurta skirt) weighted to the pelvis; a trim band at the hem.
+Driven by the "hair" and "outfits" blocks of chars/skeletons/<name>.json and the colours in
+story/style.json "outfits". Functions only, bmesh only, no bpy.ops."""
+import math
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+
+def _lerp(a, b, t):
+    return a + (b - a) * max(0.0, min(1.0, t))
+
+
+def hair_bottom_el(hs, az_deg):
+    """Lowest elevation the hair reaches at azimuth az (0 = face centre, 180 = back)."""
+    a = abs(az_deg)
+    fh = hs["face_half_deg"]
+    if a <= fh:
+        clump = abs(math.cos(math.radians(az_deg) * hs["fringe_clumps"]))
+        return hs["fringe_el"] - hs["fringe_scallop_deg"] * clump
+    if a <= fh + hs["sideburn_deg"]:
+        return _lerp(hs["fringe_el"], hs["side_el"], (a - fh) / hs["sideburn_deg"])
+    return _lerp(hs["side_el"], hs["back_el"], (a - fh - hs["sideburn_deg"]) / (180.0 - fh - hs["sideburn_deg"]))
+
+
+def hair_shell_mesh(hf, hs, name, nu=64, nv=20):
+    """Parametric cap: a pole on top and nv rings per azimuth column running down to
+    hair_bottom_el(az), so the hairline follows the fringe/side/back curve smoothly (no stair
+    steps from deleting sphere vertices)."""
+    s, c, R = hf["s"], hf["c"], hf["R"]
+    verts = [None]
+    dirs = [Vector((0.0, 0.0, 1.0))]
+    for j in range(1, nv + 1):
+        for i in range(nu):
+            az = -180.0 + 360.0 * i / nu
+            el = 90.0 - (90.0 - hair_bottom_el(hs, az)) * j / nv
+            a, e = math.radians(az), math.radians(el)
+            dirs.append(Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))))
+    out = []
+    for d in dirs:
+        puff = hs["offset_R"] + hs["top_volume_R"] * max(0.0, d.z) + hs["back_volume_R"] * max(0.0, d.y)
+        out.append(c + Vector((d.x * s.x, d.y * s.y, d.z * s.z)) * R * (1.0 + puff))
+    faces = [(0, 1 + (i + 1) % nu, 1 + i) for i in range(nu)]
+    for j in range(nv - 1):
+        b0, b1 = 1 + j * nu, 1 + (j + 1) * nu
+        faces += [(b0 + i, b0 + (i + 1) % nu, b1 + (i + 1) % nu, b1 + i) for i in range(nu)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in out], [], faces)
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def ponytail_chain(hf, hs, name, mat, coll):
+    """Skin chain from the nape anchor (points given in head-radius units, relative to the
+    anchor: x right/left, y back(+)/front(-), z up)."""
+    from chars.faces import surface_point
+    pt = hs["ponytail"]
+    anchor, nrm = surface_point(hf, 180.0, pt["anchor_el"], lift=hs["offset_R"] * hf["R"])
+    R = hf["R"]
+    verts = [anchor + Vector(p) * R for p in pt["points_R"]]
+    edges = [(i, i + 1) for i in range(len(verts) - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in verts], edges, [])
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    skin = ob.modifiers.new("Skin", "SKIN")
+    skin.use_smooth_shade = True
+    sv = me.skin_vertices[0].data
+    for i, r in enumerate(pt["radii_R"]):
+        sv[i].radius = (r * R, r * R * pt.get("flatten", 1.0))
+        sv[i].use_root = i == 0
+    sub = ob.modifiers.new("Smooth", "SUBSURF")
+    sub.levels = sub.render_levels = 2
+    if mat is not None:
+        me.materials.append(mat)
+    return ob, anchor, nrm
+
+
+def build_hair(ch, sk, k, lo_raw, mat_fn, coll):
+    from chars.faces import _sphere, head_frame, parent_to_bone
+    hs = sk.get("hair")
+    if not hs or not sk.get("head_ball"):
+        return None
+    name, arm, bone = sk["name"], ch["rig"], sk["head_ball"]["joint"]
+    hf = head_frame(sk, k, lo_raw)
+    mat = mat_fn(hs["material"], None) if mat_fn else None
+    me = hair_shell_mesh(hf, hs, f"{name}_hair")
+    if mat is not None:
+        me.materials.append(mat)
+    shell = bpy.data.objects.new(f"{name}_hair", me)
+    coll.objects.link(shell)
+    sol = shell.modifiers.new("Thickness", "SOLIDIFY")
+    sol.thickness = hs["thickness_R"] * hf["R"]
+    sol.offset = -1.0
+    sol.use_even_offset = True
+    parent_to_bone(shell, arm, bone, Matrix.Identity(4))
+    parts = [shell]
+    tail = None
+    if hs.get("ponytail"):
+        tail, anchor, nrm = ponytail_chain(hf, hs, f"{name}_ponytail", mat, coll)
+        parent_to_bone(tail, arm, bone, Matrix.Identity(4))
+        tie_mat = mat_fn(hs["ponytail"]["tie_material"], None) if mat_fn else None
+        tr = hs["ponytail"]["tie_radius_R"] * hf["R"]
+        tie = _sphere(f"{name}_hair_tie", tr, tie_mat, coll, scale=(1.0, 0.7, 1.0))
+        p0 = anchor + Vector(hs["ponytail"]["points_R"][1]) * hf["R"] * 0.5
+        parent_to_bone(tie, arm, bone, Matrix.Translation(p0))
+        parts += [tail, tie]
+    dg = bpy.context.evaluated_depsgraph_get()
+    tris = 0
+    for ob in parts:
+        ev = ob.evaluated_get(dg)
+        tris += sum(len(p.vertices) - 2 for p in ev.data.polygons)
+    return {"objects": [o.name for o in parts], "tris": tris, "on_head_bone": all(
+        o.parent == arm and o.parent_bone == bone for o in parts),
+        "fringe_el_deg": hs["fringe_el"], "brow_top_el_deg": None}
+
+
+def dominant_bone(dvert, names):
+    best, bw = None, 0.0
+    for gi, w in dvert.items():
+        if w > bw:
+            best, bw = names.get(gi), w
+    return best
+
+
+def apply_cuts(bm, dl, names, cuts, k, lo_raw):
+    """Clean straight hems: each cut is a plane (point + normal in skeleton metres); vertices of
+    the listed bones on the normal's side are removed after bisecting along the plane."""
+    for cut in cuts:
+        co = Vector(cut["co"])
+        co = Vector((co.x * k, co.y * k, (co.z - lo_raw) * k))
+        no = Vector(cut["no"]).normalized()
+        within = set(cut.get("bones") or [])
+        geom_f = [f for f in bm.faces if not within or any(dominant_bone(v[dl], names) in within
+                                                            for v in f.verts)]
+        geom = list({v for f in geom_f for v in f.verts}) + list({e for f in geom_f for e in f.edges}) + geom_f
+        if not geom_f:
+            continue
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, dist=1e-5)
+        bm.verts.ensure_lookup_table()
+        drop = [v for v in bm.verts if (v.co - co).dot(no) > 1e-5
+                and (not within or dominant_bone(v[dl], names) in within)]
+        bmesh.ops.delete(bm, geom=drop, context="VERTS")
+
+
+def shell_from_body(body, arm, bones, name, offset_m, mat, coll, zrange=None, cuts=None, k=1.0, lo_raw=0.0):
+    """Copy of the weighted body kept where the dominant bone is in `bones`, pushed out along the
+    normals by offset_m. Keeps the vertex groups, so an Armature modifier deforms it with the rig."""
+    me = body.data.copy()
+    me.name = name
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    if len(ob.vertex_groups) == 0:
+        for g in body.vertex_groups:
+            ob.vertex_groups.new(name=g.name)
+    names = {g.index: g.name for g in ob.vertex_groups}
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    dl = bm.verts.layers.deform.verify()
+    drop = []
+    for v in bm.verts:
+        b = dominant_bone(v[dl], names)
+        if b not in bones or (zrange and not (zrange[0] <= v.co.z <= zrange[1])):
+            drop.append(v)
+    bmesh.ops.delete(bm, geom=drop, context="VERTS")
+    if cuts:
+        apply_cuts(bm, dl, names, cuts, k, lo_raw)
+    bm.normal_update()
+    for v in bm.verts:
+        v.co += v.normal * offset_m
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.clear()
+    if mat is not None:
+        me.materials.append(mat)
+    mod = ob.modifiers.new("Armature", "ARMATURE")
+    mod.object = arm
+    ob.parent = arm
+    return ob
+
+
+def body_extent(body, z0, z1, bones):
+    """Half-width/half-depth of the body's torso/hip vertices in a z band (arms excluded)."""
+    names = {g.index: g.name for g in body.vertex_groups}
+    xs = [(abs(v.co.x), abs(v.co.y)) for v in body.data.vertices if z0 <= v.co.z <= z1
+          and dominant_bone({g.group: g.weight for g in v.groups}, names) in bones]
+    return max(x for x, _ in xs), max(y for _, y in xs)
+
+
+def ring_tube(name, z_top, z_bot, r_top, r_bot, y_scale, mat, coll, segments=32):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=segments,
+                          radius1=r_bot, radius2=r_top, depth=z_top - z_bot)
+    for v in bm.verts:
+        v.co = (v.co.x, v.co.y * y_scale, v.co.z + (z_top + z_bot) / 2.0)
+    for f in bm.faces:
+        f.smooth = True
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    if mat is not None:
+        me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    return ob
+
+
+def weight_all(ob, arm, bone):
+    g = ob.vertex_groups.new(name=bone)
+    g.add(list(range(len(ob.data.vertices))), 1.0, "REPLACE")
+    mod = ob.modifiers.new("Armature", "ARMATURE")
+    mod.object = arm
+    ob.parent = arm
+
+
+def build_outfit(ch, sk, outfit, colors, mat_fn, coll):
+    """outfit: geometry block from the skeleton JSON; colors: story/style.json outfits[name]."""
+    name, arm, body = sk["name"], ch["rig"], ch["body"]
+    oname = outfit["name"]
+    mats = {key: (mat_fn(f"outfit_{oname}_{key}", hexv) if mat_fn else None) for key, hexv in colors.items()}
+    parts = []
+    for piece in outfit["pieces"]:
+        kind = piece["kind"]
+        mat = mats.get(piece["color"])
+        if kind == "shell":
+            ob = shell_from_body(body, arm, set(piece["bones"]), f"{name}_{oname}_{piece['id']}",
+                                 piece["offset_m"], mat, coll, piece.get("zrange"), piece.get("cuts"),
+                                 ch.get("k", 1.0), ch.get("lo_raw", 0.0))
+        elif kind == "hem":
+            # z in skeleton metres (same frame as the joints), converted to the scaled body
+            zk, zlo = ch.get("k", 1.0), ch.get("lo_raw", 0.0)
+            z_top, z_bot = (piece["z_top"] - zlo) * zk, (piece["z_bot"] - zlo) * zk
+            ex, ey = body_extent(body, z_top - 0.03, z_top + 0.03, set(piece["extent_bones"]))
+            r_top = ex + piece["margin_m"]
+            ob = ring_tube(f"{name}_{oname}_{piece['id']}", z_top, z_bot, r_top, r_top * piece["flare"],
+                           (ey + piece["margin_m"]) / r_top, mat, coll)
+            weight_all(ob, arm, piece["bone"])
+            sol = ob.modifiers.new("Thickness", "SOLIDIFY")
+            sol.thickness = 0.006
+            sol.offset = -1.0
+            if piece.get("trim"):
+                t = piece["trim"]
+                band_top = z_bot + t["height_m"]
+                rt = r_top + (r_top * piece["flare"] - r_top) * (z_top - band_top) / (z_top - z_bot)
+                band = ring_tube(f"{name}_{oname}_{piece['id']}_trim", band_top, z_bot - 0.002,
+                                 rt + 0.004, r_top * piece["flare"] + 0.004, (ey + piece["margin_m"]) / r_top,
+                                 mats.get(t["color"]), coll)
+                weight_all(band, arm, piece["bone"])
+                parts.append(band)
+        else:
+            continue
+        parts.append(ob)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    tris = sum(sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).data.polygons) for o in parts)
+    return {"outfit": oname, "objects": [o.name for o in parts], "tris": tris,
+            "deformed_by_rig": all(any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers)
+                                   for o in parts),
+            "colors": colors}
