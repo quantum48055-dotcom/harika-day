@@ -1,2 +1,3 @@
 loop,phase,objective,score,gates,decision,shots_done,film_s,foot_slide_cm,beat_offset_f,lufs,preview_render_s,notes
 1,P0,"repo layout + bootstrap + state + eval stub + spec completion",12,G1 pass|G2 pending|G3 pending|G4 pass,KEEP,0,,,,,0,"bpy 5.3.1 pip; Eevee via xvfb-run; push to main works"
+2,P0,"story bible: shots.json (33), narration.json (31 lines), style.json, generated script.md, eval bible checks",22,G1 pass|G2 pass|G3 pending|G4 pass,KEEP,0,300.0,,,,0,"Evaluator subagent 22 (auto 25); its 3 penalties fixed post-score"

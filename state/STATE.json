@@ -1,28 +1,29 @@
 {
   "film": "Harika's Day",
-  "loop": 2,
+  "loop": 3,
   "loop_budget": 50,
   "phase": "P0",
-  "lock": {
-    "loop": 2,
-    "set_utc": "2026-12-13T00:50:29+00:00",
-    "by": "thread session loop 2"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 1,
-    "score": 12,
-    "commit": "8f511c6e6ac7a5bb8d94cfb3c2e4f69842f9066a"
+    "loop": 2,
+    "score": 22,
+    "commit": "8346a355f000181078130170309c080067336707"
   },
   "best": {
-    "loop": 1,
-    "score": 12,
-    "commit": "8f511c6e6ac7a5bb8d94cfb3c2e4f69842f9066a"
+    "loop": 2,
+    "score": 22,
+    "commit": "8346a355f000181078130170309c080067336707"
   },
   "kept_commits": [
     {
       "loop": 1,
       "score": 12,
       "commit": "8f511c6e6ac7a5bb8d94cfb3c2e4f69842f9066a"
+    },
+    {
+      "loop": 2,
+      "score": 22,
+      "commit": "8346a355f000181078130170309c080067336707"
     }
   ],
   "needs_you_loops": [
@@ -31,5 +32,5 @@
     40,
     50
   ],
-  "next_hint": "Loop 2: story bible \u2014 script.md, narration.json (stable line IDs), shots.json (~30 shots, 6\u201312 s, sum 300 s), style.json (palette, color script, line weights). Eevee previews need xvfb-run -a."
+  "next_hint": "Loop 3 (NEEDS-YOU): walking skeleton, one shot end to end (blockout set + gray proxies + camera from shots.json -> xvfb-run Eevee 480x270 preview + contact sheet -> animatic stub with temp narration/timed silence), scored. Suggest s06 or s20. story_io.py has loaders + {SCHOOL_SIGN} resolver; style.json has color script + render budget."
 }
