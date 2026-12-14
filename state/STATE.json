@@ -1,17 +1,13 @@
 {
   "film": "Harika's Day",
-  "loop": 19,
+  "loop": 20,
   "loop_budget": 50,
   "phase": "P2",
-  "lock": {
-    "loop": 19,
-    "started": "2026-12-14T03:27:19Z",
-    "by": "thread loop 19"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 18,
+    "loop": 19,
     "score": 66,
-    "commit": "94f2cfcfaa06598a77fd89a2cf89671c7c62c734"
+    "commit": "6e2a44df4bbee03b6dc05963d74bf99c9e21d0c0"
   },
   "best": {
     "loop": 18,
@@ -93,6 +89,11 @@
       "loop": 18,
       "score": 66,
       "commit": "94f2cfcfaa06598a77fd89a2cf89671c7c62c734"
+    },
+    {
+      "loop": 19,
+      "score": 66,
+      "commit": "6e2a44df4bbee03b6dc05963d74bf99c9e21d0c0"
     }
   ],
   "needs_you_loops": [
@@ -101,6 +102,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 19: P2 classroom (s10-s14: desks, board with a shapes chart, art corner; teacher + classmates for scale) as a sheet via render_set.py (add a 'sheet' block). First, quick: crossing sign plate in front of the post (figure visible), drop Coco from the street sheet (s08 cast is Harika + guard), determinism note written by code. See PENALTIES.md.",
+  "next_hint": "Loop 20: P2 dance hall + mirror (s15-s18) as a sheet via render_set.py. First, quick: Line Art on small props (sketchbooks, pencils) goes black at distance in the classroom s13 view; thin or drop it beyond a distance. Then the code leftovers in PENALTIES.md #2 if time. See PENALTIES.md.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
