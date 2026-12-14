@@ -1,47 +1,59 @@
 {
   "lineup": "chars/out/cast_lineup.png",
   "order": [
-    "teacher",
+    "guard",
     "classmate_1",
     "classmate_2",
     "harika",
     "classmate_3",
     "classmate_4",
-    "guard"
+    "teacher"
   ],
   "x_m": [
-    -2.34,
-    -1.56,
-    -0.78,
-    0.0,
-    0.78,
-    1.56,
-    2.34
+    -3.1,
+    -1.825,
+    -0.825,
+    0.175,
+    1.175,
+    2.175,
+    3.275
   ],
-  "line_art_strokes": 297,
+  "line_art_strokes": 277,
   "characters": {
-    "teacher": {
-      "character": "teacher",
-      "height_m": 1.62,
-      "height_target_m": 1.62,
-      "heads_tall": 6.02,
-      "heads_tall_target": 6.0,
+    "guard": {
+      "character": "guard",
+      "height_m": 1.7,
+      "height_target_m": 1.7,
+      "heads_tall": 6.2,
+      "heads_tall_target": 6.1,
       "bones": 22,
       "tris": 5232,
       "zero_weight_verts": 0,
-      "deform_check_m": 0.464,
-      "outfit": "teacher",
-      "outfit_tris": 1182,
+      "deform_check_m": 0.494,
+      "stop_sign": {
+        "objects": [
+          "stop_pole",
+          "stop_rim",
+          "stop_disc",
+          "stop_disc_back",
+          "stop_word"
+        ],
+        "word": "STOP",
+        "top_z_m": 1.725,
+        "profile_clear_m": 0.116
+      },
+      "outfit": "guard",
+      "outfit_tris": 6582,
       "necklines": {
-        "blouse": {
-          "edge_z_min": 1.3052,
-          "edge_z_max": 1.3195,
-          "depth_m": 0.0142
+        "shirt": {
+          "edge_z_min": 1.3572,
+          "edge_z_max": 1.367,
+          "depth_m": 0.0097
         }
       },
       "deformed_by_rig": true,
       "face_tris": null,
-      "hair_tris": 5984
+      "hair_tris": 5120
     },
     "classmate_1": {
       "character": "classmate_1",
@@ -158,39 +170,28 @@
       "face_tris": null,
       "hair_tris": 5120
     },
-    "guard": {
-      "character": "guard",
-      "height_m": 1.7,
-      "height_target_m": 1.7,
-      "heads_tall": 6.2,
-      "heads_tall_target": 6.1,
+    "teacher": {
+      "character": "teacher",
+      "height_m": 1.62,
+      "height_target_m": 1.62,
+      "heads_tall": 6.02,
+      "heads_tall_target": 6.0,
       "bones": 22,
       "tris": 5232,
       "zero_weight_verts": 0,
-      "deform_check_m": 0.494,
-      "stop_sign": {
-        "objects": [
-          "stop_pole",
-          "stop_rim",
-          "stop_disc",
-          "stop_disc_back",
-          "stop_word"
-        ],
-        "word": "STOP",
-        "top_z_m": 1.804
-      },
-      "outfit": "guard",
-      "outfit_tris": 6582,
+      "deform_check_m": 0.464,
+      "outfit": "teacher",
+      "outfit_tris": 1182,
       "necklines": {
-        "shirt": {
-          "edge_z_min": 1.3572,
-          "edge_z_max": 1.367,
-          "depth_m": 0.0097
+        "blouse": {
+          "edge_z_min": 1.3052,
+          "edge_z_max": 1.3195,
+          "depth_m": 0.0142
         }
       },
       "deformed_by_rig": true,
       "face_tris": null,
-      "hair_tris": 5120
+      "hair_tris": 5984
     }
   }
 }

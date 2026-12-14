@@ -1,0 +1,276 @@
+{
+  "set": "bedroom",
+  "note": "Loop 16: Harika's upstairs bedroom (invented house). Room centred on the origin: back wall at +y, window in the left (-x) wall over the bed head, door in the right (+x) wall. Metres. Procedural only; the view out is invented rooftops, never a real place. No text anywhere. Loop 16: door swings out (keeps wide views clear); night lamp pool painted on the left wall + floor like the sun patch.",
+  "room": {
+    "w": 4.2,
+    "d": 3.8,
+    "h": 2.7,
+    "wall_t": 0.1
+  },
+  "window": {
+    "y0": 0.45,
+    "y1": 1.45,
+    "z0": 0.95,
+    "z1": 2.05,
+    "frame": 0.06
+  },
+  "door": {
+    "y0": -1.55,
+    "y1": -0.7,
+    "h": 2.0,
+    "open_deg": -70
+  },
+  "bed": {
+    "x0": -2.05,
+    "x1": -0.3,
+    "y0": 0.88,
+    "y1": 1.85,
+    "frame_z": [
+      0.1,
+      0.3
+    ],
+    "mattress_top": 0.47,
+    "quilt_grid": [
+      5,
+      3
+    ]
+  },
+  "bedside": {
+    "xy": [
+      -1.72,
+      0.58
+    ],
+    "size": [
+      0.4,
+      0.38,
+      0.5
+    ]
+  },
+  "lamp": {
+    "base_r": 0.07,
+    "stem_h": 0.24,
+    "shade_r": [
+      0.14,
+      0.08
+    ],
+    "shade_h": 0.16,
+    "light_w": 90.0,
+    "light_color": "#FFCF8A",
+    "on_tods": [
+      "blue_night"
+    ],
+    "pool": {
+      "wall_rings": [
+        [
+          0.5,
+          0.24,
+          0.22
+        ],
+        [
+          0.36,
+          0.17,
+          0.42
+        ],
+        [
+          0.22,
+          0.1,
+          0.62
+        ]
+      ],
+      "floor_rings": [
+        [
+          0.55,
+          0.22
+        ],
+        [
+          0.38,
+          0.42
+        ],
+        [
+          0.22,
+          0.62
+        ]
+      ],
+      "clip_below_sill_m": 0.03,
+      "note": "loop 17: stepped rings [ry, rz, mix] on the wall (clipped below the sill) and [r, mix] on the floor"
+    }
+  },
+  "desk": {
+    "x0": 0.55,
+    "x1": 1.6,
+    "y0": 1.4,
+    "y1": 1.88,
+    "top_z": 0.62
+  },
+  "shelf": {
+    "x0": 0.4,
+    "x1": 1.75,
+    "z": 1.42,
+    "depth": 0.22,
+    "books": 9
+  },
+  "drawings": [
+    {
+      "x": -1.45,
+      "z": 1.62,
+      "w": 0.3,
+      "h": 0.22,
+      "doodle": "sun"
+    },
+    {
+      "x": -1.05,
+      "z": 1.38,
+      "w": 0.26,
+      "h": 0.2,
+      "doodle": "dog"
+    },
+    {
+      "x": -0.62,
+      "z": 1.66,
+      "w": 0.3,
+      "h": 0.22,
+      "doodle": "cat"
+    },
+    {
+      "x": -0.2,
+      "z": 1.4,
+      "w": 0.28,
+      "h": 0.21,
+      "doodle": "flower"
+    },
+    {
+      "x": 0.12,
+      "z": 1.72,
+      "w": 0.24,
+      "h": 0.18,
+      "doodle": "house"
+    }
+  ],
+  "rug": {
+    "xy": [
+      0.05,
+      0.1
+    ],
+    "r": 0.95
+  },
+  "wardrobe": {
+    "x0": 1.55,
+    "y0": -0.55,
+    "y1": 0.55,
+    "h": 1.85
+  },
+  "basket": {
+    "xy": [
+      0.95,
+      -0.75
+    ],
+    "r": 0.42,
+    "sy": 0.72
+  },
+  "backpack": {
+    "xy": [
+      1.5,
+      0.95
+    ]
+  },
+  "outside": {
+    "rooftops": 11,
+    "x_near": -4.5,
+    "x_far": -16.0,
+    "top_z": [
+      -0.4,
+      1.5
+    ]
+  },
+  "sky_disc": {
+    "dawn": {
+      "color": "#FFE0B0",
+      "pos": [
+        -34.0,
+        6.0,
+        1.0
+      ],
+      "r": 1.6
+    },
+    "bright_morning": {
+      "color": "#FFF6DE",
+      "pos": [
+        -30.0,
+        -6.0,
+        9.0
+      ],
+      "r": 1.2
+    },
+    "blue_night": {
+      "color": "#E6ECFF",
+      "pos": [
+        -30.0,
+        4.0,
+        7.0
+      ],
+      "r": 0.9
+    }
+  },
+  "sunpatch_mix": 0.5,
+  "colors": {
+    "floor": "#C9A27E",
+    "floor_seam": "#B08866",
+    "wall": "#F4E6D0",
+    "wall_low": "#EBD6BC",
+    "skirting": "#E3CFAF",
+    "window_frame": "#FBF7F0",
+    "curtain": "#E8B7A8",
+    "bed_wood": "#B07A52",
+    "mattress": "#FBF7F0",
+    "pillow": "#F7F1E3",
+    "quilt_choices": [
+      "#F2CC8F",
+      "#E07A5F",
+      "#81B29A",
+      "#7F95D1",
+      "#F6D7C3",
+      "#B784A7"
+    ],
+    "furniture": "#D6A97E",
+    "furniture_dark": "#9C6B48",
+    "paper": "#FBF7F0",
+    "pin": "#C8463D",
+    "doodle_yellow": "#F4A93B",
+    "doodle_brown": "#A36A3C",
+    "doodle_grey": "#8E8A99",
+    "doodle_green": "#5E9B4E",
+    "doodle_red": "#D9534F",
+    "rug": "#E9B7B8",
+    "rug_inner": "#F2E3C9",
+    "wardrobe": "#E8EFE4",
+    "basket": "#C97B4A",
+    "cushion": "#7F95D1",
+    "book_choices": [
+      "#E07A5F",
+      "#3FA7A0",
+      "#F2C14E",
+      "#7F95D1",
+      "#81B29A",
+      "#B784A7"
+    ],
+    "lamp_base": "#3FA7A0",
+    "lamp_shade": "#F7E3B5",
+    "sketchbook": "#F7F1E3",
+    "sketchbook_cover": "#E86A4A",
+    "pencil": "#F2C14E",
+    "backpack": "#F2C14E",
+    "house_choices": [
+      "#F4E6D0",
+      "#F6D7C3",
+      "#E8EFE4",
+      "#F3E3B5",
+      "#DDE7F0"
+    ],
+    "roof": "#C46A4A",
+    "tank": "#DDE7F0",
+    "tree": "#5E9B4E"
+  },
+  "exposure_offset": {
+    "blue_night": -0.8
+  }
+}

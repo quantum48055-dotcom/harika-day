@@ -613,6 +613,9 @@
    "color": "#C8463D",
    "disc_R_m": 0.21,
    "hand": "hand_R",
+   "hold_fwd_m": 0.05,
+   "hold_lean_deg": 13,
+   "hold_tilt_deg": 22,
    "pole_m": 1.25,
    "rim": "#FFFFFF",
    "word": "STOP"

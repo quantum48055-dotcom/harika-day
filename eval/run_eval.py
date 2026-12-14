@@ -129,6 +129,13 @@ def gate_g2():
         if s.get("set") not in KNOWN_SETS:
             ok = False
             notes.append(f"{s.get('id', '?')} unknown set {s.get('set')}")
+        # loop 16: every cast name resolves (cast_alias in shots.json) to a factory skeleton
+        alias = {k: v for k, v in load_json("story/shots.json").get("cast_alias", {}).items() if k != "note"}
+        for c in s.get("cast", []):
+            for m in alias.get(c, [c]):
+                if not os.path.exists(rel(f"chars/skeletons/{m}.json")):
+                    ok = False
+                    notes.append(f"{s.get('id', '?')} cast {c} -> {m} has no skeleton")
     if os.path.exists(rel("story/narration.json")):
         doc = narration_doc()
         lines = doc["lines"]
@@ -494,6 +501,8 @@ def score_character():
     pts, notes = 0, []
     for f in reps:
         r = load_json(f"chars/out/{f}")
+        if "height_m" not in r:
+            continue  # loop 16: cast_report.json and other non-character reports
         name = r.get("character")
         ok_h = abs(r.get("height_m", 0) - r.get("height_target_m", 1)) <= 0.03 * r.get("height_target_m", 1)
         ok_heads = (r.get("heads_tall_target") is None
@@ -566,7 +575,8 @@ def face_controls(r):
         return False, [f"{r.get('character')}: face pending"]
     missing = [f"{obj}:{k}" for obj, keys in FACE_KEYS.items() for k in keys
                if k not in f.get("shape_keys", {}).get(obj, [])]
-    parts = set(f.get("parts", []))
+    # loop 16: cast face parts carry an "<n>_" prefix (1_brows); compare on the bare part name
+    parts = {re.sub(r"^\d+_", "", p) for p in f.get("parts", [])}
     need = {"eyeball", "iris", "pupil", "lids", "brows", "mouth"}
     look = len(f.get("look_at", {}).get("constrained", [])) >= 2
     diffs = r.get("expression_mean_pixel_change", {})

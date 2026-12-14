@@ -174,7 +174,8 @@
       "stop_word"
     ],
     "word": "STOP",
-    "top_z_m": 1.804
+    "top_z_m": 1.725,
+    "profile_clear_m": 0.116
   },
   "turnaround": "chars/out/cast_lineup.png",
   "turnaround_note": "cast lineup rows: front, 3/4, side, back"

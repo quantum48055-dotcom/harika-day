@@ -1,6 +1,10 @@
 {
   "shot": "s06",
   "set": "street",
+  "cast_resolved": [
+    "harika",
+    "coco"
+  ],
   "tod": "bright_morning",
   "frames": [
     1032,
@@ -10,7 +14,7 @@
   "tris": 48594,
   "line_art": true,
   "line_art_source": "CAST",
-  "line_art_strokes": 147,
+  "line_art_strokes": 148,
   "line_art_radius_m": 0.0249,
   "cast_objects": 78,
   "set_objects": 343,

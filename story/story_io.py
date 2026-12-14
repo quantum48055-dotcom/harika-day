@@ -30,6 +30,22 @@ def shots():
     return load("shots.json")["shots"]
 
 
+def cast_alias():
+    return {k: v for k, v in load("shots.json").get("cast_alias", {}).items() if k != "note"}
+
+
+def resolve_cast(names):
+    """shots.json cast names -> factory skeleton names (loop 16: crossing_guard -> guard,
+    classmates -> classmate_1..4). Unknown names pass through unchanged."""
+    alias = cast_alias()
+    out = []
+    for n in names:
+        for m in alias.get(n, [n]):
+            if m not in out:
+                out.append(m)
+    return out
+
+
 def lines():
     return load("narration.json")["lines"]
 

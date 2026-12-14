@@ -296,7 +296,12 @@
     "sky_bottom": "#3C4F86",
     "shadow_tint": "#2C3566",
     "exposure": -0.3,
-    "mood": "moonlit blue with one warm lamp pool"
+    "mood": "moonlit blue with one warm lamp pool",
+    "grade": {
+     "mul": "#8E9BE0",
+     "amount": 1.0,
+     "note": "loop 17: toon bands (set + cast) multiplied toward moonlit blue; lamp/moon glows stay ungraded"
+    }
    }
   }
  },

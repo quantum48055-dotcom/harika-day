@@ -1,1087 +1,1099 @@
 {
- "film": "Harika's Day",
- "fps": 24,
- "duration_s": 300.0,
- "placeholders": {
-  "{SCHOOL_SIGN}": "story/config.json school_sign (public_cut_school_sign when public_cut is true)"
- },
- "shots": [
-  {
-   "id": "s01",
-   "beat": "b1",
-   "start": 0.0,
-   "dur": 8.0,
-   "start_f": 0,
-   "dur_f": 192,
-   "set": "bedroom",
-   "tod": "dawn",
-   "cast": [
-    "harika",
-    "luna"
-   ],
-   "props": [
-    "window",
-    "quilt"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 24,
-    "move": "crane down from rooftops to the bedroom window"
-   },
-   "action": "Sunrise over the rooftops of the invented neighborhood; the camera drifts down to Harika's window, where she is asleep and Luna is curled on the quilt.",
-   "audio": [
-    "music:tanpura_dawn_drone",
-    "sfx:birdsong_soft",
-    "vo:n010"
-   ],
-   "narration": [
-    "n010"
-   ]
+  "film": "Harika's Day",
+  "fps": 24,
+  "duration_s": 300.0,
+  "placeholders": {
+    "{SCHOOL_SIGN}": "story/config.json school_sign (public_cut_school_sign when public_cut is true)"
   },
-  {
-   "id": "s02",
-   "beat": "b1",
-   "start": 8.0,
-   "dur": 10.0,
-   "start_f": 192,
-   "dur_f": 240,
-   "set": "bedroom",
-   "tod": "dawn",
-   "cast": [
-    "harika",
-    "luna",
-    "coco"
-   ],
-   "props": [
-    "quilt",
-    "pillow"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 50,
-    "move": "slow push in"
-   },
-   "action": "Luna stays curled in a ball. Coco pads in, rests a chin on the bed and nudges Harika's cheek with a cold nose; her eyes flutter open and she smiles.",
-   "audio": [
-    "sfx:paws_on_floor",
-    "sfx:collar_jingle",
-    "sfx:dog_sniff",
-    "vo:n020",
-    "vo:h030"
-   ],
-   "narration": [
-    "n020",
-    "h030"
-   ]
+  "cast_alias": {
+    "note": "Loop 16: shots.json cast names -> factory skeletons (chars/skeletons/*.json); props are not cast.",
+    "crossing_guard": [
+      "guard"
+    ],
+    "classmates": [
+      "classmate_1",
+      "classmate_2",
+      "classmate_3",
+      "classmate_4"
+    ]
   },
-  {
-   "id": "s03",
-   "beat": "b1",
-   "start": 18.0,
-   "dur": 8.0,
-   "start_f": 432,
-   "dur_f": 192,
-   "set": "bedroom",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "luna",
-    "coco"
-   ],
-   "props": [
-    "quilt"
-   ],
-   "camera": {
-    "shot": "medium two-shot",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "Harika sits up and stretches tall with her arms wide; Luna copies with a long cat stretch beside her while Coco wags at the bedside.",
-   "audio": [
-    "music:morning_theme",
-    "sfx:yawn_small",
-    "vo:n040"
-   ],
-   "narration": [
-    "n040"
-   ]
-  },
-  {
-   "id": "s04",
-   "beat": "b1",
-   "start": 26.0,
-   "dur": 9.0,
-   "start_f": 624,
-   "dur_f": 216,
-   "set": "music_room",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "coco"
-   ],
-   "props": [
-    "breakfast_plate",
-    "milk_glass",
-    "sketchbook",
-    "pencils",
-    "backpack"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "pan following the sketchbook into the backpack"
-   },
-   "action": "Quick breakfast at the table by the living-room window: idli and a glass of milk. She slides her sketchbook and pencils into her backpack and zips it shut.",
-   "audio": [
-    "music:morning_theme",
-    "sfx:spoon_clink",
-    "sfx:zip",
-    "vo:n050"
-   ],
-   "narration": [
-    "n050"
-   ]
-  },
-  {
-   "id": "s05",
-   "beat": "b2",
-   "start": 35.0,
-   "dur": 8.0,
-   "start_f": 840,
-   "dur_f": 192,
-   "set": "street",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "coco"
-   ],
-   "props": [
-    "bike",
-    "helmet",
-    "backpack",
-    "front_gate",
-    "parent_silhouette"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "At the front gate Harika buckles her helmet, checks the strap with two fingers, and waves goodbye to a parent at the doorway, seen only as a silhouette and a waving hand. Coco wags beside the bike.",
-   "audio": [
-    "sfx:helmet_buckle_click",
-    "vo:h060",
-    "vo:n070"
-   ],
-   "narration": [
-    "h060",
-    "n070"
-   ]
-  },
-  {
-   "id": "s06",
-   "beat": "b2",
-   "start": 43.0,
-   "dur": 10.0,
-   "start_f": 1032,
-   "dur_f": 240,
-   "set": "street",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "coco"
-   ],
-   "props": [
-    "bike",
-    "helmet",
-    "backpack"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 28,
-    "move": "tracking alongside"
-   },
-   "action": "Helmet on, Harika rides her bike down the leafy invented street, past painted gates and flower pots, while Coco trots happily alongside on the footpath side, away from the road.",
-   "audio": [
-    "music:ride_theme",
-    "sfx:bike_freewheel",
-    "sfx:paws_trot",
-    "vo:n080"
-   ],
-   "narration": [
-    "n080"
-   ]
-  },
-  {
-   "id": "s07",
-   "beat": "b2",
-   "start": 53.0,
-   "dur": 7.0,
-   "start_f": 1272,
-   "dur_f": 168,
-   "set": "street",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "coco"
-   ],
-   "props": [
-    "bike",
-    "helmet",
-    "garden_gate"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "At the corner of their own garden fence Coco stops and sits as practiced. Harika, helmet on, pauses her bike and waves; Coco wags, then trots back in through the garden gate.",
-   "audio": [
-    "sfx:tail_thump",
-    "sfx:gate_latch",
-    "vo:h090"
-   ],
-   "narration": [
-    "h090"
-   ]
-  },
-  {
-   "id": "s08",
-   "beat": "b2",
-   "start": 60.0,
-   "dur": 10.0,
-   "start_f": 1440,
-   "dur_f": 240,
-   "set": "street",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "crossing_guard"
-   ],
-   "props": [
-    "bike",
-    "helmet",
-    "stop_paddle",
-    "zebra_crossing"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 35,
-    "move": "static, then a gentle pan"
-   },
-   "action": "At the crossing Harika stops at the curb with one foot down, helmet on, and looks left, right and left again. The crossing guard steps out with the stop paddle, smiles and waves her over; she walks her bike across the zebra lines.",
-   "audio": [
-    "sfx:street_ambience_quiet",
-    "vo:n100",
-    "vo:g110"
-   ],
-   "narration": [
-    "n100",
-    "g110"
-   ]
-  },
-  {
-   "id": "s09",
-   "beat": "b2",
-   "start": 70.0,
-   "dur": 10.0,
-   "start_f": 1680,
-   "dur_f": 240,
-   "set": "school_exterior",
-   "tod": "bright_morning",
-   "cast": [
-    "harika",
-    "classmates"
-   ],
-   "props": [
-    "bike",
-    "helmet",
-    "bike_bell",
-    "school_sign",
-    "bike_rack"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 28,
-    "move": "slow push to the school sign"
-   },
-   "action": "Back on her bike with her helmet on, she rings her bell twice and rolls up to the bike rack under the {SCHOOL_SIGN} school sign; classmates wave hello.",
-   "audio": [
-    "sfx:bike_bell_double",
-    "sfx:school_chatter",
-    "vo:n120"
-   ],
-   "narration": [
-    "n120"
-   ]
-  },
-  {
-   "id": "s10",
-   "beat": "b3",
-   "start": 80.0,
-   "dur": 8.0,
-   "start_f": 1920,
-   "dur_f": 192,
-   "set": "classroom",
-   "tod": "classroom",
-   "cast": [
-    "harika",
-    "teacher",
-    "classmates"
-   ],
-   "props": [
-    "shape_chart",
-    "desks"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "Class time: the teacher points to a chart of shapes; Harika raises her hand high and answers.",
-   "audio": [
-    "sfx:chalk_tap",
-    "sfx:classroom_room_tone",
-    "vo:n130"
-   ],
-   "narration": [
-    "n130"
-   ]
-  },
-  {
-   "id": "s11",
-   "beat": "b3",
-   "start": 88.0,
-   "dur": 10.0,
-   "start_f": 2112,
-   "dur_f": 240,
-   "set": "classroom",
-   "tod": "classroom",
-   "cast": [
-    "harika",
-    "classmates"
-   ],
-   "props": [
-    "sketchbook",
-    "pencils",
-    "desks"
-   ],
-   "camera": {
-    "shot": "over-the-shoulder close",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "Art period. Harika opens her sketchbook and draws Coco and Luna in quick pencil lines, tongue poking out in concentration.",
-   "audio": [
-    "music:art_theme_pizzicato",
-    "sfx:pencil_scratch",
-    "vo:n140"
-   ],
-   "narration": [
-    "n140"
-   ]
-  },
-  {
-   "id": "s12",
-   "beat": "b3",
-   "start": 98.0,
-   "dur": 12.0,
-   "start_f": 2352,
-   "dur_f": 288,
-   "set": "classroom",
-   "tod": "classroom",
-   "cast": [
-    "harika"
-   ],
-   "props": [
-    "sketchbook",
-    "gp_drawing_coco",
-    "gp_drawing_luna",
-    "gp_butterfly"
-   ],
-   "camera": {
-    "shot": "extreme close, top-down on the page",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "Grease Pencil moment: the drawn Coco wiggles, blinks and hops off its outline across the page, and drawn Luna bats at a drawn butterfly. Harika's hands lift in delight.",
-   "audio": [
-    "music:art_theme_pizzicato",
-    "sfx:paper_boing",
-    "sfx:sparkle",
-    "vo:n150"
-   ],
-   "narration": [
-    "n150"
-   ]
-  },
-  {
-   "id": "s13",
-   "beat": "b3",
-   "start": 110.0,
-   "dur": 7.0,
-   "start_f": 2640,
-   "dur_f": 168,
-   "set": "classroom",
-   "tod": "classroom",
-   "cast": [
-    "harika",
-    "classmates"
-   ],
-   "props": [
-    "sketchbook",
-    "desks"
-   ],
-   "camera": {
-    "shot": "medium wide",
-    "lens_mm": 28,
-    "move": "static"
-   },
-   "action": "Classmates lean in to see; they smile and giggle as the little drawing settles back into place.",
-   "audio": [
-    "music:art_theme_pizzicato",
-    "sfx:kids_giggle"
-   ],
-   "narration": []
-  },
-  {
-   "id": "s14",
-   "beat": "b3",
-   "start": 117.0,
-   "dur": 8.0,
-   "start_f": 2808,
-   "dur_f": 192,
-   "set": "classroom",
-   "tod": "classroom",
-   "cast": [
-    "harika"
-   ],
-   "props": [
-    "sketchbook",
-    "pencils"
-   ],
-   "camera": {
-    "shot": "close",
-    "lens_mm": 85,
-    "move": "static"
-   },
-   "action": "Harika grins, adds a little heart beside her pets, and closes the sketchbook.",
-   "audio": [
-    "music:art_theme_end",
-    "vo:h160"
-   ],
-   "narration": [
-    "h160"
-   ]
-  },
-  {
-   "id": "s15",
-   "beat": "b4",
-   "start": 125.0,
-   "dur": 8.0,
-   "start_f": 3000,
-   "dur_f": 192,
-   "set": "dance_hall",
-   "tod": "warm_afternoon",
-   "cast": [
-    "teacher",
-    "harika",
-    "classmates"
-   ],
-   "props": [
-    "mirror",
-    "wooden_floor"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 24,
-    "move": "static"
-   },
-   "action": "In the dance hall with its long mirror, the teacher claps and calls the rhythm in solkattu syllables.",
-   "audio": [
-    "music:adi_tala_click",
-    "sfx:hand_clap_on_beat",
-    "vo:t170"
-   ],
-   "narration": [
-    "t170"
-   ]
-  },
-  {
-   "id": "s16",
-   "beat": "b4",
-   "start": 133.0,
-   "dur": 9.0,
-   "start_f": 3192,
-   "dur_f": 216,
-   "set": "dance_hall",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika",
-    "teacher"
-   ],
-   "props": [
-    "mirror",
-    "wooden_floor"
-   ],
-   "camera": {
-    "shot": "medium, low angle",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "Harika steps on the beat: flat-foot stamps in a half-sit adavu stance, arms out in a straight line, eyes on the mirror.",
-   "audio": [
-    "music:adi_tala_click",
-    "sfx:foot_stamp_on_beat",
-    "vo:n180"
-   ],
-   "narration": [
-    "n180"
-   ]
-  },
-  {
-   "id": "s17",
-   "beat": "b4",
-   "start": 142.0,
-   "dur": 7.0,
-   "start_f": 3408,
-   "dur_f": 168,
-   "set": "dance_hall",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika",
-    "teacher"
-   ],
-   "props": [
-    "mirror"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "On a quick turn she wobbles, wobbles, and laughs at herself; the teacher gives an encouraging nod.",
-   "audio": [
-    "music:adi_tala_click",
-    "sfx:soft_floor_squeak",
-    "vo:h190"
-   ],
-   "narration": [
-    "h190"
-   ]
-  },
-  {
-   "id": "s18",
-   "beat": "b4",
-   "start": 149.0,
-   "dur": 10.0,
-   "start_f": 3576,
-   "dur_f": 240,
-   "set": "dance_hall",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika",
-    "teacher",
-    "classmates"
-   ],
-   "props": [
-    "mirror",
-    "wooden_floor"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "tracking"
-   },
-   "action": "She takes a breath, counts with the teacher, and tries again: this time every step lands right on the beat.",
-   "audio": [
-    "music:adi_tala_click",
-    "sfx:foot_stamp_on_beat",
-    "vo:n200"
-   ],
-   "narration": [
-    "n200"
-   ]
-  },
-  {
-   "id": "s19",
-   "beat": "b4",
-   "start": 159.0,
-   "dur": 11.0,
-   "start_f": 3816,
-   "dur_f": 264,
-   "set": "dance_hall",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika",
-    "teacher",
-    "classmates"
-   ],
-   "props": [
-    "mirror"
-   ],
-   "camera": {
-    "shot": "over-the-shoulder into the mirror",
-    "lens_mm": 50,
-    "move": "slow push in"
-   },
-   "action": "Final pose: Harika freezes in a proud pose and meets her own eyes in the mirror; the teacher and classmates clap.",
-   "audio": [
-    "music:dance_resolve",
-    "sfx:claps",
-    "vo:n210"
-   ],
-   "narration": [
-    "n210"
-   ]
-  },
-  {
-   "id": "s20",
-   "beat": "b5",
-   "start": 170.0,
-   "dur": 9.0,
-   "start_f": 4080,
-   "dur_f": 216,
-   "set": "music_room",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika",
-    "luna",
-    "coco"
-   ],
-   "props": [
-    "tanpura",
-    "floor_mat",
-    "window_sill"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "At home in the music corner, Harika sits cross-legged on a mat beside the tanpura and plucks its strings; the drone begins to hum.",
-   "audio": [
-    "music:tanpura_drone",
-    "vo:n220"
-   ],
-   "narration": [
-    "n220"
-   ]
-  },
-  {
-   "id": "s21",
-   "beat": "b5",
-   "start": 179.0,
-   "dur": 10.0,
-   "start_f": 4296,
-   "dur_f": 240,
-   "set": "music_room",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika"
-   ],
-   "props": [
-    "tanpura",
-    "floor_mat"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 50,
-    "move": "slow push in"
-   },
-   "action": "She sings the sarali varisai swaras, sa ri ga ma, keeping Adi tala with her hand: clap, finger counts, wave.",
-   "audio": [
-    "music:tanpura_drone",
-    "sing:sarali_varisai_1"
-   ],
-   "narration": []
-  },
-  {
-   "id": "s22",
-   "beat": "b5",
-   "start": 189.0,
-   "dur": 8.0,
-   "start_f": 4536,
-   "dur_f": 192,
-   "set": "music_room",
-   "tod": "warm_afternoon",
-   "cast": [
-    "luna",
-    "harika"
-   ],
-   "props": [
-    "window_sill",
-    "tanpura"
-   ],
-   "camera": {
-    "shot": "close on the tail",
-    "lens_mm": 85,
-    "move": "static"
-   },
-   "action": "Luna sits on the window sill and her tail sways in time with the tala.",
-   "audio": [
-    "music:tanpura_drone",
-    "sing:sarali_varisai_2"
-   ],
-   "narration": []
-  },
-  {
-   "id": "s23",
-   "beat": "b5",
-   "start": 197.0,
-   "dur": 9.0,
-   "start_f": 4728,
-   "dur_f": 216,
-   "set": "music_room",
-   "tod": "warm_afternoon",
-   "cast": [
-    "coco",
-    "harika"
-   ],
-   "props": [
-    "floor_mat",
-    "tanpura"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "Coco tilts one ear, lifts a nose to the ceiling and joins the swaras with a soft, wobbly aroo.",
-   "audio": [
-    "music:tanpura_drone",
-    "sing:sarali_varisai_3",
-    "sfx:dog_sing_aroo",
-    "vo:n230"
-   ],
-   "narration": [
-    "n230"
-   ]
-  },
-  {
-   "id": "s24",
-   "beat": "b5",
-   "start": 206.0,
-   "dur": 9.0,
-   "start_f": 4944,
-   "dur_f": 216,
-   "set": "music_room",
-   "tod": "warm_afternoon",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "floor_mat",
-    "tanpura"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "Harika bursts into giggles; Luna hops down from the sill, Coco wags, and the three of them lean together laughing.",
-   "audio": [
-    "music:tanpura_drone_fade",
-    "sfx:giggles",
-    "vo:h240"
-   ],
-   "narration": [
-    "h240"
-   ]
-  },
-  {
-   "id": "s25",
-   "beat": "b6",
-   "start": 215.0,
-   "dur": 9.0,
-   "start_f": 5160,
-   "dur_f": 216,
-   "set": "garden",
-   "tod": "golden_hour",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "mango_tree",
-    "marigolds",
-    "garden_wall",
-    "sketchbook"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 24,
-    "move": "crane down through the leaves"
-   },
-   "action": "Golden hour in the garden: long warm light through mango leaves and marigolds as Harika steps out onto the grass with her sketchbook under one arm and sets it on the wall.",
-   "audio": [
-    "music:finale_song_intro",
-    "sfx:evening_birds",
-    "vo:n250"
-   ],
-   "narration": [
-    "n250"
-   ]
-  },
-  {
-   "id": "s26",
-   "beat": "b6",
-   "start": 224.0,
-   "dur": 12.0,
-   "start_f": 5376,
-   "dur_f": 288,
-   "set": "garden",
-   "tod": "golden_hour",
-   "cast": [
-    "harika"
-   ],
-   "props": [
-    "marigolds"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "tracking"
-   },
-   "action": "She sings the finale melody and dances the adavus she practiced, every step on the beat.",
-   "audio": [
-    "music:finale_song",
-    "sing:finale_vocal",
-    "sfx:foot_stamp_on_beat"
-   ],
-   "narration": []
-  },
-  {
-   "id": "s27",
-   "beat": "b6",
-   "start": 236.0,
-   "dur": 10.0,
-   "start_f": 5664,
-   "dur_f": 240,
-   "set": "garden",
-   "tod": "golden_hour",
-   "cast": [
-    "coco",
-    "harika"
-   ],
-   "props": [
-    "marigolds"
-   ],
-   "camera": {
-    "shot": "medium, low angle",
-    "lens_mm": 28,
-    "move": "static"
-   },
-   "action": "Coco bounds over and hops in a happy circle around her, tail wagging in time.",
-   "audio": [
-    "music:finale_song",
-    "sfx:paws_on_grass"
-   ],
-   "narration": []
-  },
-  {
-   "id": "s28",
-   "beat": "b6",
-   "start": 246.0,
-   "dur": 10.0,
-   "start_f": 5904,
-   "dur_f": 240,
-   "set": "garden",
-   "tod": "golden_hour",
-   "cast": [
-    "luna",
-    "harika",
-    "coco"
-   ],
-   "props": [
-    "garden_wall"
-   ],
-   "camera": {
-    "shot": "medium",
-    "lens_mm": 35,
-    "move": "pan down the wall"
-   },
-   "action": "Luna walks the garden wall like a stage, then hops down beside Harika, tail curling in a spiral to the music.",
-   "audio": [
-    "music:finale_song",
-    "vo:n260"
-   ],
-   "narration": [
-    "n260"
-   ]
-  },
-  {
-   "id": "s29",
-   "beat": "b6",
-   "start": 256.0,
-   "dur": 12.0,
-   "start_f": 6144,
-   "dur_f": 288,
-   "set": "garden",
-   "tod": "golden_hour",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "sketchbook",
-    "gp_drawing_coco",
-    "gp_drawing_luna",
-    "gp_butterfly",
-    "gp_stars"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 28,
-    "move": "slow orbit"
-   },
-   "action": "Her drawings float up out of the sketchbook: pencil Coco, pencil Luna, butterflies and stars, circling around her as she dances.",
-   "audio": [
-    "music:finale_song",
-    "sfx:sparkle_soft",
-    "vo:n270"
-   ],
-   "narration": [
-    "n270"
-   ]
-  },
-  {
-   "id": "s30",
-   "beat": "b6",
-   "start": 268.0,
-   "dur": 12.0,
-   "start_f": 6432,
-   "dur_f": 288,
-   "set": "garden",
-   "tod": "golden_hour",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "gp_drawing_coco",
-    "gp_drawing_luna",
-    "gp_stars"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 24,
-    "move": "crane up"
-   },
-   "action": "Wide finale: Harika strikes her final pose with Coco and Luna at her feet, the drawings settling around them like fireflies as the sun dips.",
-   "audio": [
-    "music:finale_song_end",
-    "vo:h280"
-   ],
-   "narration": [
-    "h280"
-   ]
-  },
-  {
-   "id": "s31",
-   "beat": "b7",
-   "start": 280.0,
-   "dur": 6.0,
-   "start_f": 6720,
-   "dur_f": 144,
-   "set": "bedroom",
-   "tod": "blue_night",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "sketchbook",
-    "pencils",
-    "bedside_lamp",
-    "quilt"
-   ],
-   "camera": {
-    "shot": "close",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "In bed by lamplight, Harika makes one last sketch: herself, Coco and Luna, side by side.",
-   "audio": [
-    "music:lullaby_tanpura",
-    "sfx:pencil_scratch",
-    "vo:n290"
-   ],
-   "narration": [
-    "n290"
-   ]
-  },
-  {
-   "id": "s32",
-   "beat": "b7",
-   "start": 286.0,
-   "dur": 8.0,
-   "start_f": 6864,
-   "dur_f": 192,
-   "set": "bedroom",
-   "tod": "blue_night",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "sketchbook",
-    "bedside_lamp",
-    "quilt"
-   ],
-   "camera": {
-    "shot": "wide",
-    "lens_mm": 35,
-    "move": "static"
-   },
-   "action": "She sets the sketchbook down and switches the lamp off; Coco and Luna curl up together at the foot of the bed in blue moonlight.",
-   "audio": [
-    "music:lullaby_tanpura",
-    "sfx:lamp_click",
-    "vo:h300"
-   ],
-   "narration": [
-    "h300"
-   ]
-  },
-  {
-   "id": "s33",
-   "beat": "b7",
-   "start": 294.0,
-   "dur": 6.0,
-   "start_f": 7056,
-   "dur_f": 144,
-   "set": "end_card",
-   "tod": "blue_night",
-   "cast": [
-    "harika",
-    "coco",
-    "luna"
-   ],
-   "props": [
-    "gp_bedtime_sketch",
-    "gp_title"
-   ],
-   "camera": {
-    "shot": "full frame card",
-    "lens_mm": 50,
-    "move": "static"
-   },
-   "action": "End card: the bedtime sketch of the three of them fills the frame, and the title Harika's Day writes itself in pencil.",
-   "audio": [
-    "music:end_card_sting",
-    "vo:n310"
-   ],
-   "narration": [
-    "n310"
-   ]
-  }
- ]
+  "shots": [
+    {
+      "id": "s01",
+      "beat": "b1",
+      "start": 0.0,
+      "dur": 8.0,
+      "start_f": 0,
+      "dur_f": 192,
+      "set": "bedroom",
+      "tod": "dawn",
+      "cast": [
+        "harika",
+        "luna"
+      ],
+      "props": [
+        "window",
+        "quilt"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 24,
+        "move": "crane down from rooftops to the bedroom window"
+      },
+      "action": "Sunrise over the rooftops of the invented neighborhood; the camera drifts down to Harika's window, where she is asleep and Luna is curled on the quilt.",
+      "audio": [
+        "music:tanpura_dawn_drone",
+        "sfx:birdsong_soft",
+        "vo:n010"
+      ],
+      "narration": [
+        "n010"
+      ]
+    },
+    {
+      "id": "s02",
+      "beat": "b1",
+      "start": 8.0,
+      "dur": 10.0,
+      "start_f": 192,
+      "dur_f": 240,
+      "set": "bedroom",
+      "tod": "dawn",
+      "cast": [
+        "harika",
+        "luna",
+        "coco"
+      ],
+      "props": [
+        "quilt",
+        "pillow"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 50,
+        "move": "slow push in"
+      },
+      "action": "Luna stays curled in a ball. Coco pads in, rests a chin on the bed and nudges Harika's cheek with a cold nose; her eyes flutter open and she smiles.",
+      "audio": [
+        "sfx:paws_on_floor",
+        "sfx:collar_jingle",
+        "sfx:dog_sniff",
+        "vo:n020",
+        "vo:h030"
+      ],
+      "narration": [
+        "n020",
+        "h030"
+      ]
+    },
+    {
+      "id": "s03",
+      "beat": "b1",
+      "start": 18.0,
+      "dur": 8.0,
+      "start_f": 432,
+      "dur_f": 192,
+      "set": "bedroom",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "luna",
+        "coco"
+      ],
+      "props": [
+        "quilt"
+      ],
+      "camera": {
+        "shot": "medium two-shot",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "Harika sits up and stretches tall with her arms wide; Luna copies with a long cat stretch beside her while Coco wags at the bedside.",
+      "audio": [
+        "music:morning_theme",
+        "sfx:yawn_small",
+        "vo:n040"
+      ],
+      "narration": [
+        "n040"
+      ]
+    },
+    {
+      "id": "s04",
+      "beat": "b1",
+      "start": 26.0,
+      "dur": 9.0,
+      "start_f": 624,
+      "dur_f": 216,
+      "set": "music_room",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "coco"
+      ],
+      "props": [
+        "breakfast_plate",
+        "milk_glass",
+        "sketchbook",
+        "pencils",
+        "backpack"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "pan following the sketchbook into the backpack"
+      },
+      "action": "Quick breakfast at the table by the living-room window: idli and a glass of milk. She slides her sketchbook and pencils into her backpack and zips it shut.",
+      "audio": [
+        "music:morning_theme",
+        "sfx:spoon_clink",
+        "sfx:zip",
+        "vo:n050"
+      ],
+      "narration": [
+        "n050"
+      ]
+    },
+    {
+      "id": "s05",
+      "beat": "b2",
+      "start": 35.0,
+      "dur": 8.0,
+      "start_f": 840,
+      "dur_f": 192,
+      "set": "street",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "coco"
+      ],
+      "props": [
+        "bike",
+        "helmet",
+        "backpack",
+        "front_gate",
+        "parent_silhouette"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "At the front gate Harika buckles her helmet, checks the strap with two fingers, and waves goodbye to a parent at the doorway, seen only as a silhouette and a waving hand. Coco wags beside the bike.",
+      "audio": [
+        "sfx:helmet_buckle_click",
+        "vo:h060",
+        "vo:n070"
+      ],
+      "narration": [
+        "h060",
+        "n070"
+      ]
+    },
+    {
+      "id": "s06",
+      "beat": "b2",
+      "start": 43.0,
+      "dur": 10.0,
+      "start_f": 1032,
+      "dur_f": 240,
+      "set": "street",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "coco"
+      ],
+      "props": [
+        "bike",
+        "helmet",
+        "backpack"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 28,
+        "move": "tracking alongside"
+      },
+      "action": "Helmet on, Harika rides her bike down the leafy invented street, past painted gates and flower pots, while Coco trots happily alongside on the footpath side, away from the road.",
+      "audio": [
+        "music:ride_theme",
+        "sfx:bike_freewheel",
+        "sfx:paws_trot",
+        "vo:n080"
+      ],
+      "narration": [
+        "n080"
+      ]
+    },
+    {
+      "id": "s07",
+      "beat": "b2",
+      "start": 53.0,
+      "dur": 7.0,
+      "start_f": 1272,
+      "dur_f": 168,
+      "set": "street",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "coco"
+      ],
+      "props": [
+        "bike",
+        "helmet",
+        "garden_gate"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "At the corner of their own garden fence Coco stops and sits as practiced. Harika, helmet on, pauses her bike and waves; Coco wags, then trots back in through the garden gate.",
+      "audio": [
+        "sfx:tail_thump",
+        "sfx:gate_latch",
+        "vo:h090"
+      ],
+      "narration": [
+        "h090"
+      ]
+    },
+    {
+      "id": "s08",
+      "beat": "b2",
+      "start": 60.0,
+      "dur": 10.0,
+      "start_f": 1440,
+      "dur_f": 240,
+      "set": "street",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "crossing_guard"
+      ],
+      "props": [
+        "bike",
+        "helmet",
+        "stop_paddle",
+        "zebra_crossing"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 35,
+        "move": "static, then a gentle pan"
+      },
+      "action": "At the crossing Harika stops at the curb with one foot down, helmet on, and looks left, right and left again. The crossing guard steps out with the stop paddle, smiles and waves her over; she walks her bike across the zebra lines.",
+      "audio": [
+        "sfx:street_ambience_quiet",
+        "vo:n100",
+        "vo:g110"
+      ],
+      "narration": [
+        "n100",
+        "g110"
+      ]
+    },
+    {
+      "id": "s09",
+      "beat": "b2",
+      "start": 70.0,
+      "dur": 10.0,
+      "start_f": 1680,
+      "dur_f": 240,
+      "set": "school_exterior",
+      "tod": "bright_morning",
+      "cast": [
+        "harika",
+        "classmates"
+      ],
+      "props": [
+        "bike",
+        "helmet",
+        "bike_bell",
+        "school_sign",
+        "bike_rack"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 28,
+        "move": "slow push to the school sign"
+      },
+      "action": "Back on her bike with her helmet on, she rings her bell twice and rolls up to the bike rack under the {SCHOOL_SIGN} school sign; classmates wave hello.",
+      "audio": [
+        "sfx:bike_bell_double",
+        "sfx:school_chatter",
+        "vo:n120"
+      ],
+      "narration": [
+        "n120"
+      ]
+    },
+    {
+      "id": "s10",
+      "beat": "b3",
+      "start": 80.0,
+      "dur": 8.0,
+      "start_f": 1920,
+      "dur_f": 192,
+      "set": "classroom",
+      "tod": "classroom",
+      "cast": [
+        "harika",
+        "teacher",
+        "classmates"
+      ],
+      "props": [
+        "shape_chart",
+        "desks"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "Class time: the teacher points to a chart of shapes; Harika raises her hand high and answers.",
+      "audio": [
+        "sfx:chalk_tap",
+        "sfx:classroom_room_tone",
+        "vo:n130"
+      ],
+      "narration": [
+        "n130"
+      ]
+    },
+    {
+      "id": "s11",
+      "beat": "b3",
+      "start": 88.0,
+      "dur": 10.0,
+      "start_f": 2112,
+      "dur_f": 240,
+      "set": "classroom",
+      "tod": "classroom",
+      "cast": [
+        "harika",
+        "classmates"
+      ],
+      "props": [
+        "sketchbook",
+        "pencils",
+        "desks"
+      ],
+      "camera": {
+        "shot": "over-the-shoulder close",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "Art period. Harika opens her sketchbook and draws Coco and Luna in quick pencil lines, tongue poking out in concentration.",
+      "audio": [
+        "music:art_theme_pizzicato",
+        "sfx:pencil_scratch",
+        "vo:n140"
+      ],
+      "narration": [
+        "n140"
+      ]
+    },
+    {
+      "id": "s12",
+      "beat": "b3",
+      "start": 98.0,
+      "dur": 12.0,
+      "start_f": 2352,
+      "dur_f": 288,
+      "set": "classroom",
+      "tod": "classroom",
+      "cast": [
+        "harika"
+      ],
+      "props": [
+        "sketchbook",
+        "gp_drawing_coco",
+        "gp_drawing_luna",
+        "gp_butterfly"
+      ],
+      "camera": {
+        "shot": "extreme close, top-down on the page",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "Grease Pencil moment: the drawn Coco wiggles, blinks and hops off its outline across the page, and drawn Luna bats at a drawn butterfly. Harika's hands lift in delight.",
+      "audio": [
+        "music:art_theme_pizzicato",
+        "sfx:paper_boing",
+        "sfx:sparkle",
+        "vo:n150"
+      ],
+      "narration": [
+        "n150"
+      ]
+    },
+    {
+      "id": "s13",
+      "beat": "b3",
+      "start": 110.0,
+      "dur": 7.0,
+      "start_f": 2640,
+      "dur_f": 168,
+      "set": "classroom",
+      "tod": "classroom",
+      "cast": [
+        "harika",
+        "classmates"
+      ],
+      "props": [
+        "sketchbook",
+        "desks"
+      ],
+      "camera": {
+        "shot": "medium wide",
+        "lens_mm": 28,
+        "move": "static"
+      },
+      "action": "Classmates lean in to see; they smile and giggle as the little drawing settles back into place.",
+      "audio": [
+        "music:art_theme_pizzicato",
+        "sfx:kids_giggle"
+      ],
+      "narration": []
+    },
+    {
+      "id": "s14",
+      "beat": "b3",
+      "start": 117.0,
+      "dur": 8.0,
+      "start_f": 2808,
+      "dur_f": 192,
+      "set": "classroom",
+      "tod": "classroom",
+      "cast": [
+        "harika"
+      ],
+      "props": [
+        "sketchbook",
+        "pencils"
+      ],
+      "camera": {
+        "shot": "close",
+        "lens_mm": 85,
+        "move": "static"
+      },
+      "action": "Harika grins, adds a little heart beside her pets, and closes the sketchbook.",
+      "audio": [
+        "music:art_theme_end",
+        "vo:h160"
+      ],
+      "narration": [
+        "h160"
+      ]
+    },
+    {
+      "id": "s15",
+      "beat": "b4",
+      "start": 125.0,
+      "dur": 8.0,
+      "start_f": 3000,
+      "dur_f": 192,
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cast": [
+        "teacher",
+        "harika",
+        "classmates"
+      ],
+      "props": [
+        "mirror",
+        "wooden_floor"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 24,
+        "move": "static"
+      },
+      "action": "In the dance hall with its long mirror, the teacher claps and calls the rhythm in solkattu syllables.",
+      "audio": [
+        "music:adi_tala_click",
+        "sfx:hand_clap_on_beat",
+        "vo:t170"
+      ],
+      "narration": [
+        "t170"
+      ]
+    },
+    {
+      "id": "s16",
+      "beat": "b4",
+      "start": 133.0,
+      "dur": 9.0,
+      "start_f": 3192,
+      "dur_f": 216,
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika",
+        "teacher"
+      ],
+      "props": [
+        "mirror",
+        "wooden_floor"
+      ],
+      "camera": {
+        "shot": "medium, low angle",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "Harika steps on the beat: flat-foot stamps in a half-sit adavu stance, arms out in a straight line, eyes on the mirror.",
+      "audio": [
+        "music:adi_tala_click",
+        "sfx:foot_stamp_on_beat",
+        "vo:n180"
+      ],
+      "narration": [
+        "n180"
+      ]
+    },
+    {
+      "id": "s17",
+      "beat": "b4",
+      "start": 142.0,
+      "dur": 7.0,
+      "start_f": 3408,
+      "dur_f": 168,
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika",
+        "teacher"
+      ],
+      "props": [
+        "mirror"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "On a quick turn she wobbles, wobbles, and laughs at herself; the teacher gives an encouraging nod.",
+      "audio": [
+        "music:adi_tala_click",
+        "sfx:soft_floor_squeak",
+        "vo:h190"
+      ],
+      "narration": [
+        "h190"
+      ]
+    },
+    {
+      "id": "s18",
+      "beat": "b4",
+      "start": 149.0,
+      "dur": 10.0,
+      "start_f": 3576,
+      "dur_f": 240,
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika",
+        "teacher",
+        "classmates"
+      ],
+      "props": [
+        "mirror",
+        "wooden_floor"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "tracking"
+      },
+      "action": "She takes a breath, counts with the teacher, and tries again: this time every step lands right on the beat.",
+      "audio": [
+        "music:adi_tala_click",
+        "sfx:foot_stamp_on_beat",
+        "vo:n200"
+      ],
+      "narration": [
+        "n200"
+      ]
+    },
+    {
+      "id": "s19",
+      "beat": "b4",
+      "start": 159.0,
+      "dur": 11.0,
+      "start_f": 3816,
+      "dur_f": 264,
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika",
+        "teacher",
+        "classmates"
+      ],
+      "props": [
+        "mirror"
+      ],
+      "camera": {
+        "shot": "over-the-shoulder into the mirror",
+        "lens_mm": 50,
+        "move": "slow push in"
+      },
+      "action": "Final pose: Harika freezes in a proud pose and meets her own eyes in the mirror; the teacher and classmates clap.",
+      "audio": [
+        "music:dance_resolve",
+        "sfx:claps",
+        "vo:n210"
+      ],
+      "narration": [
+        "n210"
+      ]
+    },
+    {
+      "id": "s20",
+      "beat": "b5",
+      "start": 170.0,
+      "dur": 9.0,
+      "start_f": 4080,
+      "dur_f": 216,
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika",
+        "luna",
+        "coco"
+      ],
+      "props": [
+        "tanpura",
+        "floor_mat",
+        "window_sill"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "At home in the music corner, Harika sits cross-legged on a mat beside the tanpura and plucks its strings; the drone begins to hum.",
+      "audio": [
+        "music:tanpura_drone",
+        "vo:n220"
+      ],
+      "narration": [
+        "n220"
+      ]
+    },
+    {
+      "id": "s21",
+      "beat": "b5",
+      "start": 179.0,
+      "dur": 10.0,
+      "start_f": 4296,
+      "dur_f": 240,
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika"
+      ],
+      "props": [
+        "tanpura",
+        "floor_mat"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 50,
+        "move": "slow push in"
+      },
+      "action": "She sings the sarali varisai swaras, sa ri ga ma, keeping Adi tala with her hand: clap, finger counts, wave.",
+      "audio": [
+        "music:tanpura_drone",
+        "sing:sarali_varisai_1"
+      ],
+      "narration": []
+    },
+    {
+      "id": "s22",
+      "beat": "b5",
+      "start": 189.0,
+      "dur": 8.0,
+      "start_f": 4536,
+      "dur_f": 192,
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cast": [
+        "luna",
+        "harika"
+      ],
+      "props": [
+        "window_sill",
+        "tanpura"
+      ],
+      "camera": {
+        "shot": "close on the tail",
+        "lens_mm": 85,
+        "move": "static"
+      },
+      "action": "Luna sits on the window sill and her tail sways in time with the tala.",
+      "audio": [
+        "music:tanpura_drone",
+        "sing:sarali_varisai_2"
+      ],
+      "narration": []
+    },
+    {
+      "id": "s23",
+      "beat": "b5",
+      "start": 197.0,
+      "dur": 9.0,
+      "start_f": 4728,
+      "dur_f": 216,
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cast": [
+        "coco",
+        "harika"
+      ],
+      "props": [
+        "floor_mat",
+        "tanpura"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "Coco tilts one ear, lifts a nose to the ceiling and joins the swaras with a soft, wobbly aroo.",
+      "audio": [
+        "music:tanpura_drone",
+        "sing:sarali_varisai_3",
+        "sfx:dog_sing_aroo",
+        "vo:n230"
+      ],
+      "narration": [
+        "n230"
+      ]
+    },
+    {
+      "id": "s24",
+      "beat": "b5",
+      "start": 206.0,
+      "dur": 9.0,
+      "start_f": 4944,
+      "dur_f": 216,
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "floor_mat",
+        "tanpura"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "Harika bursts into giggles; Luna hops down from the sill, Coco wags, and the three of them lean together laughing.",
+      "audio": [
+        "music:tanpura_drone_fade",
+        "sfx:giggles",
+        "vo:h240"
+      ],
+      "narration": [
+        "h240"
+      ]
+    },
+    {
+      "id": "s25",
+      "beat": "b6",
+      "start": 215.0,
+      "dur": 9.0,
+      "start_f": 5160,
+      "dur_f": 216,
+      "set": "garden",
+      "tod": "golden_hour",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "mango_tree",
+        "marigolds",
+        "garden_wall",
+        "sketchbook"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 24,
+        "move": "crane down through the leaves"
+      },
+      "action": "Golden hour in the garden: long warm light through mango leaves and marigolds as Harika steps out onto the grass with her sketchbook under one arm and sets it on the wall.",
+      "audio": [
+        "music:finale_song_intro",
+        "sfx:evening_birds",
+        "vo:n250"
+      ],
+      "narration": [
+        "n250"
+      ]
+    },
+    {
+      "id": "s26",
+      "beat": "b6",
+      "start": 224.0,
+      "dur": 12.0,
+      "start_f": 5376,
+      "dur_f": 288,
+      "set": "garden",
+      "tod": "golden_hour",
+      "cast": [
+        "harika"
+      ],
+      "props": [
+        "marigolds"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "tracking"
+      },
+      "action": "She sings the finale melody and dances the adavus she practiced, every step on the beat.",
+      "audio": [
+        "music:finale_song",
+        "sing:finale_vocal",
+        "sfx:foot_stamp_on_beat"
+      ],
+      "narration": []
+    },
+    {
+      "id": "s27",
+      "beat": "b6",
+      "start": 236.0,
+      "dur": 10.0,
+      "start_f": 5664,
+      "dur_f": 240,
+      "set": "garden",
+      "tod": "golden_hour",
+      "cast": [
+        "coco",
+        "harika"
+      ],
+      "props": [
+        "marigolds"
+      ],
+      "camera": {
+        "shot": "medium, low angle",
+        "lens_mm": 28,
+        "move": "static"
+      },
+      "action": "Coco bounds over and hops in a happy circle around her, tail wagging in time.",
+      "audio": [
+        "music:finale_song",
+        "sfx:paws_on_grass"
+      ],
+      "narration": []
+    },
+    {
+      "id": "s28",
+      "beat": "b6",
+      "start": 246.0,
+      "dur": 10.0,
+      "start_f": 5904,
+      "dur_f": 240,
+      "set": "garden",
+      "tod": "golden_hour",
+      "cast": [
+        "luna",
+        "harika",
+        "coco"
+      ],
+      "props": [
+        "garden_wall"
+      ],
+      "camera": {
+        "shot": "medium",
+        "lens_mm": 35,
+        "move": "pan down the wall"
+      },
+      "action": "Luna walks the garden wall like a stage, then hops down beside Harika, tail curling in a spiral to the music.",
+      "audio": [
+        "music:finale_song",
+        "vo:n260"
+      ],
+      "narration": [
+        "n260"
+      ]
+    },
+    {
+      "id": "s29",
+      "beat": "b6",
+      "start": 256.0,
+      "dur": 12.0,
+      "start_f": 6144,
+      "dur_f": 288,
+      "set": "garden",
+      "tod": "golden_hour",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "sketchbook",
+        "gp_drawing_coco",
+        "gp_drawing_luna",
+        "gp_butterfly",
+        "gp_stars"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 28,
+        "move": "slow orbit"
+      },
+      "action": "Her drawings float up out of the sketchbook: pencil Coco, pencil Luna, butterflies and stars, circling around her as she dances.",
+      "audio": [
+        "music:finale_song",
+        "sfx:sparkle_soft",
+        "vo:n270"
+      ],
+      "narration": [
+        "n270"
+      ]
+    },
+    {
+      "id": "s30",
+      "beat": "b6",
+      "start": 268.0,
+      "dur": 12.0,
+      "start_f": 6432,
+      "dur_f": 288,
+      "set": "garden",
+      "tod": "golden_hour",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "gp_drawing_coco",
+        "gp_drawing_luna",
+        "gp_stars"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 24,
+        "move": "crane up"
+      },
+      "action": "Wide finale: Harika strikes her final pose with Coco and Luna at her feet, the drawings settling around them like fireflies as the sun dips.",
+      "audio": [
+        "music:finale_song_end",
+        "vo:h280"
+      ],
+      "narration": [
+        "h280"
+      ]
+    },
+    {
+      "id": "s31",
+      "beat": "b7",
+      "start": 280.0,
+      "dur": 6.0,
+      "start_f": 6720,
+      "dur_f": 144,
+      "set": "bedroom",
+      "tod": "blue_night",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "sketchbook",
+        "pencils",
+        "bedside_lamp",
+        "quilt"
+      ],
+      "camera": {
+        "shot": "close",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "In bed by lamplight, Harika makes one last sketch: herself, Coco and Luna, side by side.",
+      "audio": [
+        "music:lullaby_tanpura",
+        "sfx:pencil_scratch",
+        "vo:n290"
+      ],
+      "narration": [
+        "n290"
+      ]
+    },
+    {
+      "id": "s32",
+      "beat": "b7",
+      "start": 286.0,
+      "dur": 8.0,
+      "start_f": 6864,
+      "dur_f": 192,
+      "set": "bedroom",
+      "tod": "blue_night",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "sketchbook",
+        "bedside_lamp",
+        "quilt"
+      ],
+      "camera": {
+        "shot": "wide",
+        "lens_mm": 35,
+        "move": "static"
+      },
+      "action": "She sets the sketchbook down and switches the lamp off; Coco and Luna curl up together at the foot of the bed in blue moonlight.",
+      "audio": [
+        "music:lullaby_tanpura",
+        "sfx:lamp_click",
+        "vo:h300"
+      ],
+      "narration": [
+        "h300"
+      ]
+    },
+    {
+      "id": "s33",
+      "beat": "b7",
+      "start": 294.0,
+      "dur": 6.0,
+      "start_f": 7056,
+      "dur_f": 144,
+      "set": "end_card",
+      "tod": "blue_night",
+      "cast": [
+        "harika",
+        "coco",
+        "luna"
+      ],
+      "props": [
+        "gp_bedtime_sketch",
+        "gp_title"
+      ],
+      "camera": {
+        "shot": "full frame card",
+        "lens_mm": 50,
+        "move": "static"
+      },
+      "action": "End card: the bedtime sketch of the three of them fills the frame, and the title Harika's Day writes itself in pencil.",
+      "audio": [
+        "music:end_card_sting",
+        "vo:n310"
+      ],
+      "narration": [
+        "n310"
+      ]
+    }
+  ]
 }

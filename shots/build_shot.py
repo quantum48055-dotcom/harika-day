@@ -15,11 +15,13 @@ import bpy  # noqa: E402
 
 from chars import proxies, rider  # noqa: E402
 from render import toon  # noqa: E402
-from sets import geo, street  # noqa: E402
+from sets import bedroom, geo, street  # noqa: E402
 from shots import cameras  # noqa: E402
 from story import story_io  # noqa: E402
 
-SET_BUILDERS = {"street": street.build_street}
+SET_BUILDERS = {"street": street.build_street, "bedroom": bedroom.build_bedroom}
+# loop 16: sets that take key props (Line Art source), the time of day and its colour segment
+SET_KWARGS = {"bedroom"}
 
 
 def load_layout(shot_id):
@@ -179,7 +181,10 @@ def build(shot_id, save=None):
     mat_fn = material_factory(style, seg)
     if shot["set"] not in SET_BUILDERS:
         raise RuntimeError(f"set '{shot['set']}' has no builder yet")
-    set_info = SET_BUILDERS[shot["set"]](set_coll, mat_fn, cfg["seed"])
+    kw = {"props_coll": cast_coll, "tod": shot["tod"], "seg": seg} if shot["set"] in SET_KWARGS else {}
+    set_info = SET_BUILDERS[shot["set"]](set_coll, mat_fn, cfg["seed"], **kw)
+    if set_info.get("exposure_offset"):
+        scene.view_settings.exposure += set_info["exposure_offset"]
     path, info = stage_riding(shot, lay, cast_coll, mat_fn, style["palette"], style["render"]["fps"])
     cam = cameras.make_camera(scene.collection, shot["camera"])
     if shot["camera"]["move"].startswith("tracking"):
@@ -201,7 +206,7 @@ def build(shot_id, save=None):
             raise RuntimeError("Line Art produced no strokes")
     dg = bpy.context.evaluated_depsgraph_get()
     tris = geo.tri_count(list(scene.objects), dg)
-    report = {"shot": shot_id, "set": shot["set"], "tod": shot["tod"], "frames": [scene.frame_start, scene.frame_end],
+    report = {"shot": shot_id, "set": shot["set"], "cast_resolved": story_io.resolve_cast(shot["cast"]), "tod": shot["tod"], "frames": [scene.frame_start, scene.frame_end],
               "lens_mm": cam.data.lens, "tris": tris, "line_art": la is not None,
               "line_art_source": cast_coll.name if la else None,
               "line_art_strokes": la_strokes,

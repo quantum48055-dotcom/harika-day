@@ -40,6 +40,17 @@ def eevee_engine_id():
     return None
 
 
+def night_grade(cols, seg):
+    """Loop 17: a segment's optional "grade" {"mul": hex, "amount": 0..1} multiplies every toon band
+    (set and cast alike) toward a moonlit colour, so night reads blue and the cast dims with the room.
+    Flat emission glows (lamp, pools, moon) are not toon materials and stay warm/bright."""
+    g = seg.get("grade")
+    if not g:
+        return cols
+    f = mix((1.0, 1.0, 1.0), hex_rgb(g["mul"]), g.get("amount", 1.0))
+    return {k: tuple(c * m for c, m in zip(v, f)) for k, v in cols.items()}
+
+
 def toon_material(name, base_hex, style, seg):
     """Diffuse -> Shader to RGB -> constant ramp (shadow/base/highlight) -> Emission."""
     ramp_spec = style["toon_ramp"]
@@ -55,6 +66,7 @@ def toon_material(name, base_hex, style, seg):
     shadow = mix(shadow, base, ov.get("shadow_lift", 0.0))
     high = mix(high, base, ov.get("highlight_lift", 0.0))
     cols = {"shadow": shadow, "base": base, "highlight": high}
+    cols = night_grade(cols, seg)
     mat = bpy.data.materials.new(name)
     if bpy.app.version < (5, 0, 0):
         mat.use_nodes = True

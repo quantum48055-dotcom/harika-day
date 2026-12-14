@@ -237,6 +237,7 @@ def cast_specs(base):
         derive(base, "guard", 1.70, 6.1, 1.47, 1.2, 1.16, "#8D5A3B", "#2A1E1B",
                hair_style(base, "short", "hair_guard"), "guard", guard_outfit(base), eye_scale=0.8,
                extra={"props": {"stop_sign": {"hand": "hand_R", "pole_m": 1.25, "disc_R_m": 0.21,
+                                              "hold_lean_deg": 13, "hold_fwd_m": 0.05, "hold_tilt_deg": 22,
                                               "color": "#C8463D", "rim": "#FFFFFF", "word": "STOP"}}}),
     ]
     rng = random.Random(SEED)
@@ -299,10 +300,22 @@ def build_stop_sign(ch, spec, mat_fn, coll):
     pole = bpy.data.objects.new("stop_pole", pole_me)
     pole_me.materials.append(mat_fn("stop_pole", "#D8D2C4"))
     coll.objects.link(pole)
-    base = Vector((hand.x + 0.02, hand.y - 0.03, z0 + pole_len * 0.5))
-    parent_to_bone(pole, arm, spec["hand"], Matrix.Translation(base))
+    # loop 16: the pole stays in the hand but leans outward (hold_lean_deg) and a little forward, so
+    # the plate and pole clear the head and shoulder in every view
+    side = 1.0 if hand.x >= arm.matrix_world.translation.x else -1.0
+    fwd = spec.get("hold_fwd_m", 0.0)
+    lean = math.radians(spec.get("hold_lean_deg", 0.0)) * side
+    # loop 17: tilt the pole forward about the grip (hold_tilt_deg) so the plate sits in front of the
+    # face in profile; the grip stays in the hand. rot = lean (outward, Y) after tilt (forward, X).
+    tilt = math.radians(spec.get("hold_tilt_deg", 0.0))
+    rot = Matrix.Rotation(lean, 4, "Y") @ Matrix.Rotation(tilt, 4, "X")
+    d = (rot @ Vector((0.0, 0.0, 1.0, 0.0))).xyz.normalized()
+    grip = Vector((hand.x + side * 0.02, hand.y - 0.03 - fwd, hand.z))
+    above = z0 + pole_len - hand.z          # pole length above the grip (same split as before)
+    base = grip + d * (above - pole_len * 0.5)
+    parent_to_bone(pole, arm, spec["hand"], Matrix.Translation(base) @ rot)
     parts.append(pole)
-    top = Vector((base.x, base.y - 0.02, z0 + pole_len + r * 0.85))
+    top = grip + d * (above + r * 0.85) + (rot @ Vector((0, -0.02, 0, 0))).xyz
     for nm, rad, col, dy in (("stop_rim", r, spec["rim"], 0.0), ("stop_disc", r * 0.86, spec["color"], -0.006),
                              ("stop_disc_back", r * 0.86, spec["color"], 0.018)):  # red on both sides, word front only
         me = bpy.data.meshes.new(nm)
@@ -317,7 +330,7 @@ def build_stop_sign(ch, spec, mat_fn, coll):
         sol = ob.modifiers.new("Thickness", "SOLIDIFY")
         sol.thickness = 0.012
         coll.objects.link(ob)
-        parent_to_bone(ob, arm, spec["hand"], Matrix.Translation(top + Vector((0, dy, 0))))
+        parent_to_bone(ob, arm, spec["hand"], Matrix.Translation(top + (rot @ Vector((0, dy, 0, 0))).xyz) @ rot)
         parts.append(ob)
     cu = bpy.data.curves.new("stop_word", "FONT")
     cu.body = spec["word"]
@@ -329,9 +342,37 @@ def build_stop_sign(ch, spec, mat_fn, coll):
     coll.objects.link(word)
     word.lineart.usage = "EXCLUDE"
     parent_to_bone(word, arm, spec["hand"],
-                   Matrix.Translation(top + Vector((0, -0.014, 0))) @ Matrix.Rotation(math.radians(90), 4, "X"))
+                   Matrix.Translation(top + (rot @ Vector((0, -0.014, 0, 0))).xyz) @ rot
+                   @ Matrix.Rotation(math.radians(90), 4, "X"))
     parts.append(word)
-    return {"objects": [o.name for o in parts], "word": spec["word"], "top_z_m": round(top.z + r, 3)}
+    return {"objects": [o.name for o in parts], "word": spec["word"], "top_z_m": round(top.z + r, 3),
+            "profile_clear_m": sign_profile_clearance(ch, parts)}
+
+
+def sign_profile_clearance(ch, parts):
+    """Loop 17 lineup check: gap (m) between the sign plate and the head in the side (profile) view,
+    measured along the forward axis (-y) in rest pose, where the head is its head ball plus a 3 cm
+    nose/hair margin. Positive = clear; the plate only counts where it overlaps the head in height."""
+    from mathutils import Vector
+    from chars import factory
+    name = ch["report"].get("character")
+    hb = factory.load_skeleton(name).get("head_ball") if name else None
+    if not hb:
+        return None
+    rig = ch["rig"].matrix_world
+    c = rig @ Vector(hb["center"])
+    rad = hb["radius"] * max(hb.get("scale", [1, 1, 1])) + 0.03
+    head_front, z0, z1 = c.y - rad, c.z - rad, c.z + rad
+    best = None
+    for ob in parts:
+        if not ob.name.startswith(("stop_rim", "stop_disc")):
+            continue
+        pts = [ob.matrix_world @ Vector(v) for v in ob.bound_box]
+        if max(p.z for p in pts) < z0 or min(p.z for p in pts) > z1:
+            continue
+        gap = head_front - max(p.y for p in pts)
+        best = gap if best is None else min(best, gap)
+    return round(best, 3) if best is not None else 1.0
 
 
 def move_character(ch, dx):
@@ -369,10 +410,16 @@ def lineup(names, out_png):
         if mname not in cache:
             cache[mname] = toon.toon_material(mname, _hex or pal[mname], style, seg)
         return cache[mname]
-    spacing = 0.78
+    # loop 16: slots 1.0 m for kids, 1.2 m for adults so hands and the sign never join silhouettes
+    slots = [(1.2 if factory.load_skeleton(n)["height_m"] >= 1.4 else 1.0)
+             + (0.35 if factory.load_skeleton(n).get("props", {}).get("stop_sign") else 0.0) for n in names]
+    total_w = sum(slots)
     reports = {}
     rigs = []
-    xs = [(i - (len(names) - 1) / 2.0) * spacing for i in range(len(names))]
+    xs, acc = [], -total_w / 2.0
+    for w in slots:
+        xs.append(acc + w / 2.0)
+        acc += w
     tallest = 0.0
     for name, x in zip(names, xs):
         ch = factory.build_character(name, coll, mat_fn)
@@ -389,7 +436,7 @@ def lineup(names, out_png):
     toon.key_light(scene, scene.collection, seg_key)
     cam_data = bpy.data.cameras.new("lineup_cam")
     cam_data.type = "ORTHO"
-    cam_data.ortho_scale = max(spacing * len(names) + 0.4, tallest * res[0] / res[1] + 0.3)
+    cam_data.ortho_scale = max(total_w + 0.4, tallest * res[0] / res[1] + 0.3)
     cam = bpy.data.objects.new("lineup_cam", cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
@@ -428,7 +475,7 @@ def main(argv):
         import bpy
         os.makedirs(OUT, exist_ok=True)
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        order = ["teacher", "classmate_1", "classmate_2", "harika", "classmate_3", "classmate_4", "guard"]
+        order = ["guard", "classmate_1", "classmate_2", "harika", "classmate_3", "classmate_4", "teacher"]  # loop 16: guard at the left end, sign hand outward
         png = os.path.join(OUT, "cast_lineup.png")
         reports, strokes, xs = lineup(order, png)
         keep = ("character", "height_m", "height_target_m", "heads_tall", "heads_tall_target", "bones", "tris",

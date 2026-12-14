@@ -1,5 +1,5 @@
 {
-  "loop": 15,
+  "loop": 17,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 48594, preview 252.8s"
+        "samples 8, max tris 48594, preview 265.0s"
       ]
     },
     "G4": {
@@ -49,24 +49,20 @@
     "character": {
       "points": 7,
       "notes": [
-        "None: height None m, None heads, None bones, zero-weight None, deform None m, turnaround no",
-        "None: face pending",
-        "None: hair/outfit pending",
-        "None: helmet + school outfit pending",
         "classmate_1: height 1.329 m, 4.7 heads, 22 bones, zero-weight 0, deform 0.37 m, turnaround yes",
-        "classmate_1 face: parts ['1_brows', '1_cheek', '1_eye_hl', '1_eyeball', '1_iris', '1_lids', '1_mouth', '1_nose', '1_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_1 face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no",
         "classmate_1 hair 3 parts on head bone True, fringe 37.3 deg vs brow top 27 deg; outfit school 5 pieces, rig-deformed True, colours match style True",
         "classmate_1: helmet + school outfit pending",
         "classmate_2: height 1.321 m, 4.69 heads, 22 bones, zero-weight 0, deform 0.372 m, turnaround yes",
-        "classmate_2 face: parts ['2_brows', '2_cheek', '2_eye_hl', '2_eyeball', '2_iris', '2_lids', '2_mouth', '2_nose', '2_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_2 face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no",
         "classmate_2 hair 1 parts on head bone True, fringe 42.9 deg vs brow top 27 deg; outfit school_trousers 3 pieces, rig-deformed True, colours match style False",
         "classmate_2: helmet + school outfit pending",
         "classmate_3: height 1.271 m, 4.53 heads, 22 bones, zero-weight 0, deform 0.354 m, turnaround yes",
-        "classmate_3 face: parts ['3_brows', '3_cheek', '3_eye_hl', '3_eyeball', '3_iris', '3_lids', '3_mouth', '3_nose', '3_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_3 face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no",
         "classmate_3 hair 1 parts on head bone True, fringe 31.6 deg vs brow top 27 deg; outfit school 5 pieces, rig-deformed True, colours match style True",
         "classmate_3: helmet + school outfit pending",
         "classmate_4: height 1.24 m, 4.45 heads, 22 bones, zero-weight 0, deform 0.347 m, turnaround yes",
-        "classmate_4 face: parts ['4_brows', '4_cheek', '4_eye_hl', '4_eyeball', '4_iris', '4_lids', '4_mouth', '4_nose', '4_pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no; missing ['brows', 'eyeball', 'iris', 'lids', 'mouth', 'pupil']; unchanged panels []",
+        "classmate_4 face: parts ['brows', 'cheek', 'eye_hl', 'eyeball', 'iris', 'lids', 'mouth', 'nose', 'pupil'], keys {'lids': ['blink'], 'brows': ['brow_raise', 'brow_furrow'], 'mouth': ['A', 'I', 'U', 'E', 'O', 'smile']}, look-at yes, head bone True, sheet no",
         "classmate_4 hair 1 parts on head bone True, fringe 48.4 deg vs brow top 27 deg; outfit school_trousers 3 pieces, rig-deformed True, colours match style False",
         "classmate_4: helmet + school outfit pending",
         "coco: height 0.6 m, 3.11 heads, 24 bones, zero-weight 0, deform None m, turnaround yes",
@@ -124,6 +120,6 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 252.8
+    "preview_render_s": 265.0
   }
 }
