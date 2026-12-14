@@ -28,7 +28,7 @@
     "doodle": "#3B5A8C", "outside_grass": "#8DBA6A"
   },
   "sheet": {
-    "note": "Loop 19 set sheet: classroom for s10-s14. Teacher by the shape chart; Harika (school uniform) standing at her desk in the middle of the class with her sketchbook open; four classmates at other desks for scale. The cast has no seated pose yet (P4), so the children stand in the aisles.",
+    "note": "Loop 19 set sheet: classroom for s10-s14. Teacher by the shape chart; Harika (school uniform) standing at her desk in the middle of the class with her sketchbook open; four classmates at other desks for scale. The cast has no seated pose yet (P4), so the children stand in the aisles; loop 20: standing poses vary (one hand raised, arms down, hands behind) and Harika reaches toward her sketchbook.",
     "views": [
       {"label": "s10 teacher at the shape chart", "shot": "s10", "tod": "classroom", "cam": [-1.2, -2.7, 1.35], "target": [1.3, 3.6, 1.35]},
       {"label": "s13 class from the front corner", "shot": "s13", "tod": "classroom", "cam": [3.7, 3.5, 1.9], "target": [-0.6, -1.3, 0.75]},
@@ -38,11 +38,11 @@
     ],
     "places": {
       "teacher": {"at": [1.05, 3.3, 0.0], "turn": -15},
-      "harika": {"at": [0.28, -0.85, 0.0], "turn": 195},
-      "classmate_1": {"at": [-1.45, 0.75, 0.0], "turn": 180},
-      "classmate_2": {"at": [-1.45, -2.45, 0.0], "turn": 170},
-      "classmate_3": {"at": [2.6, -0.85, 0.0], "turn": 185},
-      "classmate_4": {"at": [0.6, 0.75, 0.0], "turn": 175}
+      "harika": {"at": [0.28, -0.85, 0.0], "turn": 195, "pose": "draw_reach"},
+      "classmate_1": {"at": [-1.45, 0.75, 0.0], "turn": 180, "pose": "hand_raised"},
+      "classmate_2": {"at": [-1.45, -2.45, 0.0], "turn": 170, "pose": "arms_down"},
+      "classmate_3": {"at": [2.6, -0.85, 0.0], "turn": 185, "pose": "hands_behind"},
+      "classmate_4": {"at": [0.6, 0.75, 0.0], "turn": 175, "pose": "arms_down"}
     },
     "outfits": {"harika": "school"},
     "helmets": [],

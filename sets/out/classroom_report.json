@@ -17,8 +17,8 @@
       ],
       "lens_mm": 35,
       "tris": 105846,
-      "line_art_strokes": 179,
-      "render_s": 3.6,
+      "line_art_strokes": 166,
+      "render_s": 7.3,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -37,8 +37,8 @@
       ],
       "lens_mm": 28,
       "tris": 105846,
-      "line_art_strokes": 231,
-      "render_s": 5.6,
+      "line_art_strokes": 208,
+      "render_s": 7.7,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -57,8 +57,8 @@
       ],
       "lens_mm": 50,
       "tris": 105846,
-      "line_art_strokes": 86,
-      "render_s": 5.0,
+      "line_art_strokes": 68,
+      "render_s": 7.7,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -77,8 +77,8 @@
       ],
       "lens_mm": 28,
       "tris": 105846,
-      "line_art_strokes": 89,
-      "render_s": 5.5,
+      "line_art_strokes": 75,
+      "render_s": 7.1,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -97,8 +97,8 @@
       ],
       "lens_mm": 24,
       "tris": 105846,
-      "line_art_strokes": 226,
-      "render_s": 5.9,
+      "line_art_strokes": 221,
+      "render_s": 8.2,
       "lamp_on": false,
       "sun_patch": null
     }
@@ -108,8 +108,6 @@
   "set_objects": 303,
   "key_props_line_art": [
     "art_sketchbook_cover",
-    "art_sketchbook_doodle",
-    "art_sketchbook_page",
     "board_frame",
     "chart_circle",
     "chart_paper",
@@ -122,9 +120,6 @@
     "easel_paper",
     "easel_sun",
     "harika_sketchbook_cover",
-    "harika_sketchbook_doodle",
-    "harika_sketchbook_page",
-    "pencil",
     "pencil_cup"
   ],
   "text_objects": [],
@@ -137,60 +132,116 @@
         1.05,
         3.3,
         0.0
-      ]
+      ],
+      "pose_report": null
     },
     "harika": {
       "tris": 4976,
       "height_m": 1.28,
-      "pose": null,
+      "pose": "draw_reach",
       "at": [
         0.28,
         -0.85,
         0.0
-      ]
+      ],
+      "pose_report": {
+        "pose": "draw_reach",
+        "hand_ik_cm": 0.0,
+        "metrics": {
+          "wrist_x_m": [
+            0.205,
+            -0.136
+          ],
+          "hand_tip_gap_m": 0.449
+        }
+      }
     },
     "classmate_1": {
       "tris": 4976,
       "height_m": 1.329,
-      "pose": null,
+      "pose": "hand_raised",
       "at": [
         -1.45,
         0.75,
         0.0
-      ]
+      ],
+      "pose_report": {
+        "pose": "hand_raised",
+        "hand_ik_cm": 0.0,
+        "metrics": {
+          "wrist_x_m": [
+            0.208,
+            -0.201
+          ],
+          "hand_tip_gap_m": 0.812
+        }
+      }
     },
     "classmate_2": {
       "tris": 4976,
       "height_m": 1.321,
-      "pose": null,
+      "pose": "arms_down",
       "at": [
         -1.45,
         -2.45,
         0.0
-      ]
+      ],
+      "pose_report": {
+        "pose": "arms_down",
+        "hand_ik_cm": 0.0,
+        "metrics": {
+          "wrist_x_m": [
+            0.217,
+            -0.217
+          ],
+          "hand_tip_gap_m": 0.454
+        }
+      }
     },
     "classmate_3": {
       "tris": 4976,
       "height_m": 1.271,
-      "pose": null,
+      "pose": "hands_behind",
       "at": [
         2.6,
         -0.85,
         0.0
-      ]
+      ],
+      "pose_report": {
+        "pose": "hands_behind",
+        "hand_ik_cm": 0.0,
+        "metrics": {
+          "wrist_x_m": [
+            0.146,
+            -0.146
+          ],
+          "hand_tip_gap_m": 0.247
+        }
+      }
     },
     "classmate_4": {
       "tris": 5056,
       "height_m": 1.24,
-      "pose": null,
+      "pose": "arms_down",
       "at": [
         0.6,
         0.75,
         0.0
-      ]
+      ],
+      "pose_report": {
+        "pose": "arms_down",
+        "hand_ik_cm": 0.0,
+        "metrics": {
+          "wrist_x_m": [
+            0.21,
+            -0.21
+          ],
+          "hand_tip_gap_m": 0.438
+        }
+      }
     }
   },
-  "render_s_total": 25.7,
+  "render_s_total": 38.0,
   "note": "invented classroom; shapes only on the chart, board and pinned drawings; no words or numbers",
   "determinism": {
     "by_tod": {

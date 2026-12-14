@@ -1,16 +1,13 @@
 {
   "film": "Harika's Day",
-  "loop": 21,
+  "loop": 22,
   "loop_budget": 50,
   "phase": "P2",
-  "lock": {
-    "loop": 21,
-    "started": "2026-12-14T04:00:25Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 19,
-    "score": 66,
-    "commit": "6e2a44df4bbee03b6dc05963d74bf99c9e21d0c0"
+    "loop": 21,
+    "score": 68,
+    "commit": "PENDING"
   },
   "best": {
     "loop": 18,

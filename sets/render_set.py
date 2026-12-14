@@ -19,14 +19,15 @@ if ROOT not in sys.path:
 
 import bpy  # noqa: E402
 
-from chars import cast, factory, pets, proxies  # noqa: E402
+from chars import cast, factory, pets, poses, proxies  # noqa: E402
 from render import toon  # noqa: E402
-from sets import bedroom, classroom, geo, school_exterior, street  # noqa: E402
+from sets import bedroom, classroom, dance_hall, geo, school_exterior, street  # noqa: E402
 from story import story_io  # noqa: E402
 
 OUT = os.path.join(ROOT, "sets", "out")
 BUILDERS = {"bedroom": bedroom.build_bedroom, "street": street.build_street,
-            "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom}
+            "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom,
+            "dance_hall": dance_hall.build_dance_hall}
 
 CHECK_TODS = ["dawn", "bright_morning", "blue_night"]
 
@@ -103,10 +104,13 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
             props = factory.load_skeleton(name).get("props", {})
             if props.get("stop_sign"):  # the crossing guard carries the STOP plate (chars/cast.py)
                 ch["report"]["stop_sign"] = cast.build_stop_sign(ch, props["stop_sign"], mat_fn, cast_coll)
+            if pose:  # loop 20: named standing poses (chars/poses.py)
+                ch["report"]["pose_report"] = poses.pose_character(ch, pose)
         new = [o for o in bpy.data.objects if o not in before]
         place(new, (x, y, z), turn, name)
         reports[name] = {"tris": ch["report"].get("tris"), "height_m": ch["report"].get("height_m"),
-                         "pose": pose, "at": [x, y, z]}
+                         "pose": pose, "at": [x, y, z],
+                         "pose_report": ch["report"].get("pose_report")}
     return reports
 
 

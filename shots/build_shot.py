@@ -15,12 +15,13 @@ import bpy  # noqa: E402
 
 from chars import proxies, rider  # noqa: E402
 from render import toon  # noqa: E402
-from sets import bedroom, classroom, geo, school_exterior, street  # noqa: E402
+from sets import bedroom, classroom, dance_hall, geo, school_exterior, street  # noqa: E402
 from shots import cameras  # noqa: E402
 from story import story_io  # noqa: E402
 
 SET_BUILDERS = {"street": street.build_street, "bedroom": bedroom.build_bedroom,
-               "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom}
+               "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom,
+               "dance_hall": dance_hall.build_dance_hall}
 # loop 16: sets that take key props (Line Art source), the time of day and its colour segment
 SET_KWARGS = {"bedroom"}
 

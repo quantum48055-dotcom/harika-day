@@ -154,27 +154,32 @@ def chair(x, y, seat_z, m, coll):
     return obs
 
 
-def sketchbook(name, x, y, z, m, coll, open_=True, turn=0.0):
-    """Closed: a cover block. Open: two cream pages on a cover, with a few doodle shapes."""
+def sketchbook(name, x, y, z, m, coll, open_=True, turn=0.0, plain_coll=None):
+    """Closed: a cover block. Open: two cream pages on a cover, with a few doodle shapes.
+    Loop 20: only the cover is inked (coll); pages + doodles go to plain_coll (no Line Art), so a
+    distant sketchbook no longer turns into a black tray."""
+    plain_coll = plain_coll or coll
     if not open_:
         return [geo.box(name, (0.3, 0.22, 0.025), (x, y, z + 0.012), m["sketch_cover"], coll, rot=(0, 0, turn))]
     obs = [geo.box(name + "_cover", (0.48, 0.32, 0.012), (x, y, z + 0.006), m["sketch_cover"], coll),
-           geo.box(name + "_page", (0.22, 0.29, 0.01), (x - 0.115, y, z + 0.016), m["paper"], coll),
-           geo.box(name + "_page", (0.22, 0.29, 0.01), (x + 0.115, y, z + 0.016), m["paper"], coll)]
-    obs.append(geo.torus(name + "_doodle", 0.05, 0.005, (x - 0.12, y + 0.04, z + 0.023), m["doodle"], coll,
+           geo.box(name + "_page", (0.22, 0.29, 0.01), (x - 0.115, y, z + 0.016), m["paper"], plain_coll),
+           geo.box(name + "_page", (0.22, 0.29, 0.01), (x + 0.115, y, z + 0.016), m["paper"], plain_coll)]
+    obs.append(geo.torus(name + "_doodle", 0.05, 0.005, (x - 0.12, y + 0.04, z + 0.023), m["doodle"], plain_coll,
                          segments=16, ring=3))
-    obs.append(geo.torus(name + "_doodle", 0.035, 0.005, (x + 0.1, y - 0.03, z + 0.023), m["doodle"], coll,
+    obs.append(geo.torus(name + "_doodle", 0.035, 0.005, (x + 0.1, y - 0.03, z + 0.023), m["doodle"], plain_coll,
                          segments=16, ring=3))
     return obs
 
 
-def pencil_cup(x, y, z, m, coll, rng):
+def pencil_cup(x, y, z, m, coll, rng, plain_coll=None):
+    """Loop 20: the cup is inked (coll); the thin pencils go to plain_coll (no Line Art)."""
+    plain_coll = plain_coll or coll
     obs = [geo.cylinder("pencil_cup", 0.045, 0.1, (x, y, z + 0.05), m["pencil_cup"], coll, segments=12)]
     for k, key in enumerate(("pencil_a", "pencil_b", "pencil_c", "pencil_d")):
         a = 2 * math.pi * k / 4 + rng.uniform(-0.3, 0.3)
         tilt = rng.uniform(0.08, 0.2)
         obs.append(geo.cylinder("pencil", 0.008, 0.17, (x + 0.02 * math.cos(a), y + 0.02 * math.sin(a), z + 0.14),
-                                m[key], coll, rot=(tilt * math.sin(a), -tilt * math.cos(a), 0), segments=6))
+                                m[key], plain_coll, rot=(tilt * math.sin(a), -tilt * math.cos(a), 0), segments=6))
     return obs
 
 
@@ -188,8 +193,9 @@ def build_desks(sp, coll, props_coll, m, rng):
             for sx in (-0.27, 0.27):   # two chairs per desk, tucked in on the class side
                 obs += chair(x + sx, y - dk["d"] / 2 - 0.12, dk["chair_seat_z"], m, coll)
             if (ci, ri) == (hc, hr):
-                obs += sketchbook("harika_sketchbook", x + 0.15, y - 0.05, dk["top_z"], m, props_coll, open_=True)
-                obs += pencil_cup(x - 0.38, y + 0.12, dk["top_z"], m, props_coll, rng)
+                obs += sketchbook("harika_sketchbook", x + 0.15, y - 0.05, dk["top_z"], m, props_coll, open_=True,
+                                  plain_coll=coll)
+                obs += pencil_cup(x - 0.38, y + 0.12, dk["top_z"], m, props_coll, rng, plain_coll=coll)
             elif rng.random() < 0.55:
                 obs += sketchbook("sketchbook", x + rng.uniform(-0.3, 0.3), y + rng.uniform(-0.05, 0.08),
                                   dk["top_z"], m, coll, open_=False, turn=rng.uniform(-0.4, 0.4))
@@ -200,9 +206,9 @@ def build_art_corner(sp, coll, props_coll, m, rng):
     ac, d = sp["art_corner"], sp["room"]["d"]
     x, y, w, dpt, top = ac["table"]
     obs = desk("art_table", x, y, w, dpt, top, m["desk_top"], m["desk_leg"], coll)
-    obs += pencil_cup(x - 0.5, y + 0.15, top, m, props_coll, rng)
-    obs += pencil_cup(x - 0.3, y - 0.2, top, m, props_coll, rng)
-    obs += sketchbook("art_sketchbook", x + 0.3, y, top, m, props_coll, open_=True)
+    obs += pencil_cup(x - 0.5, y + 0.15, top, m, props_coll, rng, plain_coll=coll)
+    obs += pencil_cup(x - 0.3, y - 0.2, top, m, props_coll, rng, plain_coll=coll)
+    obs += sketchbook("art_sketchbook", x + 0.3, y, top, m, props_coll, open_=True, plain_coll=coll)
     for k in range(3):   # paint pots
         key = ("bin_a", "bin_c", "bin_d")[k]
         obs.append(geo.cylinder("paint_pot", 0.05, 0.08, (x - 0.05 + k * 0.13, y + 0.25, top + 0.04), m[key], coll,

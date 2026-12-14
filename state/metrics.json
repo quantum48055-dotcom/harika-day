@@ -1,11 +1,10 @@
 {
-  "loop": 19,
+  "loop": 21,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
-        "preview engine eevee",
-        "s06: 8 keyframes"
+        "preview engine eevee"
       ]
     },
     "G2": {

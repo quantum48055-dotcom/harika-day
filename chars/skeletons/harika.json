@@ -537,6 +537,176 @@
     }
    ]
   },
+  "dance": {
+   "note": "Loop 20: dance practice outfit = the home kurta + leggings cut (same pieces), recoloured from story/style.json outfits.dance: plum top, mustard pants, mustard sash band at the hem. Bare feet in the dance hall.",
+   "pieces": [
+    {
+     "id": "kurta",
+     "kind": "shell",
+     "color": "top",
+     "offset_m": 0.012,
+     "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "shoulder_L",
+      "shoulder_R",
+      "elbow_L",
+      "elbow_R",
+      "wrist_L",
+      "wrist_R",
+      "hip_L",
+      "hip_R",
+      "neck"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.575
+       ],
+       "no": [
+        0,
+        0,
+        -1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0.225,
+        0,
+        0.74
+       ],
+       "no": [
+        0.6,
+        0,
+        -0.8
+       ],
+       "bones": [
+        "elbow_L",
+        "elbow_R",
+        "wrist_L",
+        "wrist_R",
+        "hand_L",
+        "hand_R"
+       ]
+      },
+      {
+       "co": [
+        -0.225,
+        0,
+        0.74
+       ],
+       "no": [
+        -0.6,
+        0,
+        -0.8
+       ],
+       "bones": [
+        "elbow_L",
+        "elbow_R",
+        "wrist_L",
+        "wrist_R",
+        "hand_L",
+        "hand_R"
+       ]
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.97
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      }
+     ],
+     "neckline": {
+      "type": "ellipsoid",
+      "center": [
+       0,
+       0.0,
+       0.955
+      ],
+      "radii": [
+       0.09,
+       0.085,
+       0.075
+      ],
+      "note": "Loop 8 (G4): shallow scoop for an 8-year-old; edge split exactly on the ellipsoid (outfits.apply_scoop_neckline)."
+     }
+    },
+    {
+     "id": "leggings",
+     "kind": "shell",
+     "color": "pants",
+     "offset_m": 0.007,
+     "bones": [
+      "hip_L",
+      "hip_R",
+      "knee_L",
+      "knee_R",
+      "ankle_L",
+      "ankle_R",
+      "pelvis"
+     ],
+     "cuts": [
+      {
+       "co": [
+        0,
+        0,
+        0.5
+       ],
+       "no": [
+        0,
+        0,
+        1
+       ],
+       "bones": []
+      },
+      {
+       "co": [
+        0,
+        0,
+        0.1
+       ],
+       "no": [
+        0,
+        0,
+        -1
+       ],
+       "bones": []
+      }
+     ]
+    },
+    {
+     "id": "kurta_hem",
+     "kind": "hem",
+     "color": "top",
+     "bone": "pelvis",
+     "z_top": 0.63,
+     "z_bot": 0.4,
+     "margin_m": 0.02,
+     "flare": 1.22,
+     "trim": {
+      "height_m": 0.035,
+      "color": "sash"
+     },
+     "extent_bones": [
+      "pelvis",
+      "spine",
+      "hip_L",
+      "hip_R"
+     ]
+    }
+   ]
+  },
   "school": {
    "note": "Loop 7: white short-sleeved shirt (round collar), teal pinafore (sleeveless bib cut by planes + flared skirt cone to the knee), white knee socks, dark closed shoes. Colours from story/style.json outfits.school. z in skeleton metres.",
    "pieces": [
