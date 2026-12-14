@@ -818,9 +818,6 @@ index 494bbe3..758fc8b 100644
    "note": "invented classroom; shapes only on the chart, board and pinned drawings; no words or numbers",
    "determinism": {
      "by_tod": {
-diff --git a/sets/out/classroom_sheet.png b/sets/out/classroom_sheet.png
-index 3ab04b1..21047d9 100644
-Binary files a/sets/out/classroom_sheet.png and b/sets/out/classroom_sheet.png differ
 diff --git a/sets/render_set.py b/sets/render_set.py
 index 581777e..ce7ae45 100644
 --- a/sets/render_set.py
