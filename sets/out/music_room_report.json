@@ -16,9 +16,9 @@
         0.8
       ],
       "lens_mm": 35,
-      "tris": 38864,
-      "line_art_strokes": 152,
-      "render_s": 4.0,
+      "tris": 39308,
+      "line_art_strokes": 158,
+      "render_s": 3.2,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -36,9 +36,9 @@
         0.85
       ],
       "lens_mm": 50,
-      "tris": 38864,
+      "tris": 39308,
       "line_art_strokes": 118,
-      "render_s": 5.8,
+      "render_s": 4.6,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -56,9 +56,9 @@
         1.05
       ],
       "lens_mm": 85,
-      "tris": 38864,
+      "tris": 39308,
       "line_art_strokes": 32,
-      "render_s": 5.5,
+      "render_s": 4.4,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -76,9 +76,9 @@
         0.35
       ],
       "lens_mm": 50,
-      "tris": 38864,
-      "line_art_strokes": 38,
-      "render_s": 5.5,
+      "tris": 39308,
+      "line_art_strokes": 44,
+      "render_s": 4.6,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -96,9 +96,9 @@
         0.7
       ],
       "lens_mm": 22,
-      "tris": 38864,
-      "line_art_strokes": 128,
-      "render_s": 6.1,
+      "tris": 39308,
+      "line_art_strokes": 130,
+      "render_s": 4.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -116,16 +116,16 @@
         0.75
       ],
       "lens_mm": 35,
-      "tris": 38864,
+      "tris": 39308,
       "line_art_strokes": 37,
-      "render_s": 5.8,
+      "render_s": 4.8,
       "lamp_on": false,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 38864,
+  "tris_max_with_cast": 39308,
   "tris_budget": 1500000,
-  "set_objects": 134,
+  "set_objects": 137,
   "key_props_line_art": [
     "idli",
     "milk_glass",
@@ -153,7 +153,6 @@
       ],
       "pose_report": {
         "pose": "clap",
-        "hand_ik_cm": 0.0,
         "mittens": {
           "L": {
             "centre": [
@@ -193,19 +192,43 @@
             43.8
           ],
           "palm_gap_m": 0.021
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 102.8,
+            "R": 102.8
+          },
+          "reach": {
+            "hand_L": 0.627,
+            "hand_R": 0.627
+          },
+          "limits_ok": true
         }
       }
     },
     "coco": {
       "tris": 5296,
       "height_m": 0.6,
-      "pose": null,
+      "pose": "dog_sit",
       "at": [
         -0.75,
         0.55,
         0.0
       ],
-      "pose_report": null
+      "pose_report": {
+        "unreachable": 0,
+        "paw_miss_cm": 0.0,
+        "paw_ground_err_cm": 0.0,
+        "hips_z": 0.163,
+        "chest_z": 0.301,
+        "tail_tip": [
+          0.121,
+          0.311,
+          -0.001
+        ],
+        "pose": "dog_sit"
+      }
     },
     "luna": {
       "tris": 5760,
@@ -216,22 +239,34 @@
         0.5,
         0.91
       ],
-      "pose_report": null
+      "pose_report": {
+        "unreachable": 0,
+        "paw_miss_cm": 0.0,
+        "paw_ground_err_cm": 0.0,
+        "hips_z": 0.094,
+        "chest_z": 0.187,
+        "tail_tip": [
+          0.191,
+          0.147,
+          -0.002
+        ],
+        "pose": "cat_sit"
+      }
     }
   },
-  "render_s_total": 32.8,
+  "render_s_total": 26.5,
   "note": "invented living room with a music corner; tanpura, sruti box, breakfast table; no words or numbers",
   "determinism": {
     "by_tod": {
       "warm_afternoon": {
         "runs": [
           [
-            197,
-            38864
+            200,
+            39308
           ],
           [
-            197,
-            38864
+            200,
+            39308
           ]
         ],
         "identical": true
@@ -239,12 +274,12 @@
       "bright_morning": {
         "runs": [
           [
-            197,
-            38864
+            200,
+            39308
           ],
           [
-            197,
-            38864
+            200,
+            39308
           ]
         ],
         "identical": true

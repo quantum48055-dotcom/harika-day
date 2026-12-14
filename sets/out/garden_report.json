@@ -1,0 +1,287 @@
+{
+  "set": "garden",
+  "sheet": "sets/out/garden_sheet.png",
+  "views": [
+    {
+      "label": "s25 garden wide, veranda left",
+      "tod": "golden_hour",
+      "cam": [
+        1.2,
+        -5.8,
+        2.3
+      ],
+      "target": [
+        -0.2,
+        1.8,
+        1.0
+      ],
+      "lens_mm": 24,
+      "tris": 58552,
+      "line_art_strokes": 104,
+      "render_s": 3.5,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s26 Harika dancing",
+      "tod": "golden_hour",
+      "cam": [
+        1.5,
+        -2.7,
+        1.05
+      ],
+      "target": [
+        0.05,
+        0.6,
+        0.75
+      ],
+      "lens_mm": 35,
+      "tris": 58552,
+      "line_art_strokes": 129,
+      "render_s": 5.3,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s27 Coco low angle",
+      "tod": "golden_hour",
+      "cam": [
+        -0.2,
+        -2.1,
+        0.45
+      ],
+      "target": [
+        -0.3,
+        0.6,
+        0.55
+      ],
+      "lens_mm": 28,
+      "tris": 58552,
+      "line_art_strokes": 117,
+      "render_s": 5.3,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s28 Luna on the wall",
+      "tod": "golden_hour",
+      "cam": [
+        0.3,
+        1.3,
+        1.75
+      ],
+      "target": [
+        1.2,
+        4.2,
+        1.35
+      ],
+      "lens_mm": 35,
+      "tris": 58552,
+      "line_art_strokes": 34,
+      "render_s": 4.5,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s29 wide orbit with the tree",
+      "tod": "golden_hour",
+      "cam": [
+        -3.0,
+        -3.6,
+        1.8
+      ],
+      "target": [
+        0.6,
+        1.2,
+        1.1
+      ],
+      "lens_mm": 28,
+      "tris": 58552,
+      "line_art_strokes": 123,
+      "render_s": 5.3,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s30 finale wide",
+      "tod": "golden_hour",
+      "cam": [
+        0.4,
+        -6.4,
+        3.0
+      ],
+      "target": [
+        0.3,
+        1.4,
+        1.1
+      ],
+      "lens_mm": 24,
+      "tris": 58552,
+      "line_art_strokes": 92,
+      "render_s": 5.4,
+      "lamp_on": false,
+      "sun_patch": null
+    }
+  ],
+  "tris_max_with_cast": 58552,
+  "tris_budget": 1500000,
+  "set_objects": 405,
+  "key_props_line_art": [
+    "sketchbook"
+  ],
+  "text_objects": [],
+  "cast": {
+    "harika": {
+      "tris": 4976,
+      "height_m": 1.28,
+      "pose": "adavu_stance",
+      "at": [
+        0.05,
+        0.6,
+        0.0
+      ],
+      "pose_report": {
+        "pose": "adavu_stance",
+        "drop_m": 0.135,
+        "mittens": {
+          "L": {
+            "centre": [
+              0.469,
+              -0.008,
+              0.949
+            ],
+            "normal": [
+              -0.007,
+              -1.0,
+              -0.019
+            ],
+            "half_t": 0.0139
+          },
+          "R": {
+            "centre": [
+              -0.469,
+              -0.008,
+              0.949
+            ],
+            "normal": [
+              0.007,
+              -1.0,
+              -0.019
+            ],
+            "half_t": 0.0139
+          }
+        },
+        "metrics": {
+          "thigh_yaw_out_deg": [
+            74.3,
+            74.3
+          ],
+          "heel_gap_m": 0.11,
+          "toe_out_deg": [
+            48.8,
+            48.8
+          ],
+          "torso_tilt_deg": 0.0,
+          "wrist_x_m": [
+            0.439,
+            -0.439
+          ],
+          "hand_tip_gap_m": 0.915,
+          "wrist_break_deg": [
+            70.4,
+            70.4
+          ]
+        },
+        "hand_ik_cm": 0.0,
+        "foot_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 22.9,
+            "R": 22.9
+          },
+          "knee_bend_deg": {
+            "L": 90.2,
+            "R": 90.2
+          },
+          "reach": {
+            "hand_L": 0.98,
+            "hand_R": 0.98,
+            "foot_L": 0.706,
+            "foot_R": 0.706
+          },
+          "toe_floor_cm": {
+            "L": -0.0,
+            "R": -0.0
+          },
+          "limits_ok": true
+        }
+      }
+    },
+    "coco": {
+      "tris": 5296,
+      "height_m": 0.6,
+      "pose": "dog_sit",
+      "at": [
+        -0.75,
+        0.25,
+        0.0
+      ],
+      "pose_report": {
+        "unreachable": 0,
+        "paw_miss_cm": 0.0,
+        "paw_ground_err_cm": 0.0,
+        "hips_z": 0.163,
+        "chest_z": 0.301,
+        "tail_tip": [
+          0.121,
+          0.311,
+          -0.001
+        ],
+        "pose": "dog_sit"
+      }
+    },
+    "luna": {
+      "tris": 5760,
+      "height_m": 0.42,
+      "pose": "cat_sit",
+      "at": [
+        1.2,
+        4.2,
+        1.11
+      ],
+      "pose_report": {
+        "unreachable": 0,
+        "paw_miss_cm": 0.0,
+        "paw_ground_err_cm": 0.0,
+        "hips_z": 0.094,
+        "chest_z": 0.187,
+        "tail_tip": [
+          0.191,
+          0.147,
+          -0.002
+        ],
+        "pose": "cat_sit"
+      }
+    }
+  },
+  "render_s_total": 29.3,
+  "note": "invented back garden at golden hour: lawn, veranda, low wall with marigolds, mango tree, sketchbook; no words or numbers",
+  "determinism": {
+    "by_tod": {
+      "golden_hour": {
+        "runs": [
+          [
+            468,
+            58552
+          ],
+          [
+            468,
+            58552
+          ]
+        ],
+        "identical": true
+      }
+    },
+    "identical": true
+  }
+}

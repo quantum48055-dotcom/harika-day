@@ -1,126 +1,136 @@
-# Penalties (ranked by points lost ÷ fix effort): after loop 22 (Evaluator score 70)
+# Penalties (ranked by points lost ÷ fix effort): after loop 23 (Evaluator score 69)
 
-Score 70 = Story 18, Character 19, Animation 11, Look 12, Sound 1, Code 9 (auto score 35; gates G1–G4 pass; previous best 68).
+Score 69 = Story 18, Character 19, Animation 11, Look 11, Sound 1, Code 9 (auto score 35; gates G1–G4 pass; last kept 70,
+keep threshold 65).
 
-Coordinates are view-local (x, y inside that view's 480×270 frame) unless marked "sheet". Items from sheets not
-re-rendered this loop (street, school, bedroom, lineup, pets, classroom) keep their earlier citations.
+Coordinates are view-local (x, y inside that view's 480×270 frame). Items from sheets not re-rendered this loop
+(street, school, bedroom, lineup, pets, classroom) keep their earlier citations.
 
-G4 visual check passed. Both sheets are wordless (text_objects [] for dance_hall and music_room). The hall stays
-invented and free of statues and lettering; the bench now carries inked gold ankle bells. The music room is an invented
-living room: tiled floor, striped mat, red cushion, tanpura, sruti box, shelf with plain coloured spines, lavender sofa,
-plant, three framed shape drawings, a window sill where Luna sits, and a breakfast table with idli, plate and milk glass.
-No logos or words. Harika wears the practice outfit in the hall and the lavender home kurta in the music room; the
-teacher's drape is ankle-length; Coco and Luna are calm and handled kindly. No beat is scary. Watch items: the red disc
-on a white frame reads as a national flag (s20 x≈207–243, y≈8–40; overview x≈70–100, y≈75–100); the classroom clock
-still reads as an "L"; PUBLIC_CUT is still false; the street STOP plate and school sign are still the only words; s06
-unchanged (helmet on, Coco on the footpath).
+G4 visual check passed. All three sheets are wordless (text_objects [] for dance_hall, music_room, garden). The garden is
+an invented back garden: pink house wall with a veranda door, lawn, stepping stones, low wall with a marigold bed, a
+fruit tree with orange mangoes, pots, an open field beyond; no lettering, logos, flags or religious objects, no real
+place. The red-disc frame is gone: the music room now shows a sun over a green hill on pale-blue paper (s20 x≈207–243,
+y≈8–40), a blue triangle and a green square. Harika wears the practice outfit in the hall and the lavender home kurta
+in the music room and garden; the teacher's drape is ankle-length. Coco sits calmly beside Harika; Luna sits on the
+garden wall top (~1.1 m), calm, not a peril beat. Watch items: PUBLIC_CUT is still false; classroom clock still reads
+as an "L"; street STOP plate and school sign are still the only words; s06 unchanged (helmet on, Coco on the footpath).
 
-1. Look/Story (bells and door view, old #2 mostly paid; acceptance 2 passes): the bench bells now read (door view
-   x≈60–215, y≈165–215), but the door top is cut by the frame again (x≈255–318, y=0), the bench slab fills the lower
-   left (x≈0–275, y≈160–270) with bare wall above (x≈0–250, y≈0–150), and a white sliver runs down the door's right edge
-   (x≈308, y≈0–185). The floor strap reads as a dark stick, bells not visible (mirror corner x≈268–297, y≈213–221; s15
-   x≈255–265, y≈207–217) and it is outside the s16 frame (−0.5, very low). Fix: door view lens 24, target z 1.0 so the
-   door top clears; floor strap bells-up at (0.45, 0.9) in s16's frame with a warm fill; close the door gap.
-2. Look (music room frames, new): red disc centred on a white sheet reads as a national flag (see G4) (−0.25, very
-   low). Fix: sun over a hill line, or offset two shapes on tinted paper.
-3. Code (old #1 remainder): (a) README, poses.json and palm_gap_m are paid. (b) hand_ik_cm and foot_ik_cm are still 0.0
-   by construction. (c) Coco's pose is null in music_room_report while the sheet note says she sits on the floor.
-   (d) Old list: bedroom determinism_note, school_exterior determinism null, "colours match style" False for
-   classmate_2/4, guard, teacher; s06 builds the off-camera crossing; lineup render_s missing (−1, low). Fix: measure
-   IK residuals from bone tails; add a coco_sit clip and report its pose; then the old list.
-4. Look (s04 breakfast, new): the wall behind the table is a flat cool grey (x≈0–250, y≈0–200) and the floor carries
-   grey shadow wedges (x≈270–480, y≈130–270), so bright morning reads overcast; table and chairs are uninked while the
-   plate and glass are inked (x≈95–345, y≈95–270); the foreground chair is cut (x≈0–150, y≈175–270) (−0.75, low).
-   Fix: sun through the window onto the left wall (or warm wall fill for bright_morning), lift shadow floor to cream,
-   add table/chair to key props or drop plate/glass ink so the set reads consistently; cam 0.4 m right.
-5. Story/Staging (music room, new): Harika stands on the cushion clapping with palms at her chin, so tala-keeping reads
-   as praying (s20 x≈225–280, y≈75–245; cushion x≈215–280, y≈215–245); the tanpura stands alone (x≈320–370,
-   y≈70–245). s21 cuts her head at the top edge (x≈100–200, y=0) and shows only a tanpura neck slice (x≈350–375,
-   y≈0–270). In the overview the tanpura neck crosses her face (x≈215–225, y≈100–165) and Coco's head hides her feet
-   (x≈160–215, y≈185–225) (−1.25, low–medium). Fix: reframe s21 (cam z 0.9, lens 35, target between face and gourd)
-   now; then a cross-legged sit pose on the cushion (hips 0.12 m) with the tanpura upright at her right shoulder and a
-   tala hand on the knee; Coco 0.4 m left of the mat.
-6. Character/Look (music room pets, new): Luna in s22 is cropped at the ears (x≈165–260, y=0), her body has blotchy
-   dark-grey shade patches (x≈190–300, y≈80–230), and the shot gives her no line on top; Coco in s23 stands on stilt
-   legs (x≈180–245, y≈150–265) with no sit pose; pink wall smudges (s20 x≈385–440, y≈135–200; s23 x≈420–450,
-   y≈110–200) (−0.75, low). Fix: s22 lens 50 and 0.6 m back; lift the cat's shadow floor; coco_sit; GI clamp or
-   probe offset as in old #10.
-7. Character (dance hall hands, old #3 mostly paid; acceptance 3 passes): pataka hands now have fingers, thumb and a
-   70.4° wrist break, but at 480 px they read as brown boxes darker than the arm (s16 x≈150–168, y≈95–125 and
-   x≈300–318, y≈100–125; s17 x≈20–45, y≈165–195); Harika's right hand covers the boy's face behind her (s16 x≈300–318,
-   y≈100–125). The teacher's clap is palms together at the chin and reads as a namaste; palm_gap_m 0.039 (−0.5, low).
-   Fix: let the mitten ink the finger splits (crease on, intersection off), match mitten shade to the forearm; move
-   that classmate 0.4 m left; teacher clap at chest height, 0.03 m apart on the off-beat.
-8. Story (dance hall, old #4): teacher still at (−1.1, 1.3), 1.1 m from her block; the mat, block and stick sit empty in
-   the mirror-corner view (x≈385–460, y≈176–211) (−0.25, very low). Fix: stand her on the mat edge with the stick in
-   her right hand for s15–s18.
-9. Staging (classroom, old #5): no one seated; Harika's draw_reach hand ends at chin height in s13 (x≈315–320,
-   y≈120–128), ~25 px above the sketchbook (x≈325–362, y≈150–156); in s11 the near arm hangs with no hand
-   (x≈295–340, y≈130–265) (−1, low–medium). Fix: target from a page anchor, report hand-to-page cm, then the sit pose
-   from #5 (chair height variant, knees 90°).
-10. Character (classroom s13, old #6): classmate_1's raised arm still reads as a second head (x≈362–378, y≈107–140)
-    (−0.5, low). Fix: target x≈0.45, y≈−0.2, slight elbow bend, pataka hand above the hair line.
-11. Staging (s15, old #7): two foreground heads cropped by the bottom edge (x≈130–165, y≈205–270; x≈235–280,
-    y≈240–270), the two left children merge (x≈20–55, y≈150–250), Harika's head overlaps the teacher's skirt
-    (x≈198–228, y≈145–185), and the mat's red bar crosses her waist (x≈185–245, y≈163–172) (−0.5, low). Fix: camera
-    z≈2.7, y≈−3.4; back row 1.3 m apart with y stagger; #8 moves the teacher off Harika's line.
-12. Character (aramandi framing, old #8): feet cut by the bottom edge (s16 y≈255–270); from the mirror corner the stance
-    reads as a kneel (x≈255–290, y≈160–205); toe-out 48.8° (aramandi wants ~80–90°) (−0.25, low). Fix: s16 cam z 0.45
-    and 0.3 m back; toe_out_deg 80.
-13. Look (s19, old #9): foreground still a featureless black disc (x≈0–155, y≈160–270); the mirror image is soft and
-    uninked (36 strokes); left window panes grey (x≈0–40, y≈0–150) (−1, medium). Fix: cam ≈(0.55, −0.4, 1.45), ear +
-    ponytail + ribbon in the left third, hair rim light, full-res probe, soft glass grade.
-14. Look (dance hall, old #10): pink window-wall blotch still there (s15 x≈150–162, y≈110–127) (−0.25, low).
-    Fix: ray-trace denoise / GI clamp or probe 0.05 m off the glass; same fix as #6's smudges.
-15. Look (G3 watch, old #11): school_exterior inks door, gate_pillar, porch_roof (yard view, sheet x≈595–632 and
-    805–835, y≈368–530) (−0.5, very low). Dance hall beat_block, beat_stick, mirror_frame, bells and music room
-    tanpura/sruti/breakfast items accepted. Fix: keep only sign_rim and bike_hoop at school.
-16. Look/Character (old #12): jaw shadow-beard band under side/top light (street kerb sheet x≈535–553, y≈105–112;
-    lineup guard, classmate_1, teacher) (−0.75, low). Fix: lift the skin shadow floor under the chin in toon.py.
-17. Look (classroom s11, old #13): mint blob below the ponytail (x≈390–410, y≈125–160), castle-stepped bib back
-    (x≈355–465, y≈155–186) (−0.5, low).
-18. Character (old #14): classmate faces are clones (dance hall s16 girls x≈10–80 and x≈345–390, y≈85–235)
-    (−1, low–medium). Fix: seeded face widths, two more hair styles, one accessory each.
-19. Character (teacher, old #15): red T-shirt over a tube skirt, no pallu or pleats (s17 x≈315–390, y≈40–270)
-    (−1, medium). Fix: pallu from the left shoulder with border trim, 3–4 front pleats.
-20. Look (classroom, old #16): door is a flat slab (art corner x≈98–168, y≈34–188), easel legs poke into the back view,
-    cubby fills the art-corner right third (−0.5, low). Fix: reuse dance_hall's door frame + knob code.
-21. Look (classroom s10, old #17): chart triangle pale yellow on cream (x≈244–258, y≈127–145) (−0.25, very low).
-    Fix: #E9B25A.
-22. Look (street, old #18): "!" pictogram, dashes through the zebra, bollards in the gutter (−0.75, very low).
-23. Character (guard, old #19): plate over his face in 3/4, pole through him in side view (−0.5, low).
-24. Staging (old #20): bike upright with no kickstand; no straddle_stop pose (−0.5, low). Fix: add it to poses.json.
-25. Look (bedroom, old #21): lamp rings cut at the sill, Coco's head sinks into the floor, no front wall, flat sun
+Acceptance (loop 23): 1 pass (door top inside at y≈16, no edge gap, bench bells visible but cropped; floor strap in
+s16 bells-up and gold, x≈165–265, y≈242–262). 2 pass. 3 pass, weak (residuals now taken from posed bone tails after
+the update, elbow/knee bend and reach reported, but every limb still reports 0.0: see #6). 4 pass (dog_sit.json; Coco
+sits in s20/s23/overview; unreachable 0, paw_ground_err_cm 0.0, hips_z 0.163 in music_room_report). 5 pass (garden.py
++ garden.json, golden_hour, 6 views s25–s30, text_objects [], 58,552 tris, determinism identical, preview ≈ 109 s sets
++ 226 s s06 ≈ 5.6 min, G1 pass). Look problems in the new set are ranked below.
+
+1. Look (garden lighting, new): no cast or contact shadows anywhere at golden hour, though garden.json says long
+   shadows run left. Harika, Coco, tree, wall and pots cast nothing (s25 lawn x≈0–480, y≈150–270; s30 tree base
+   x≈410–425, y≈160–175). With no contact shadow Harika's aramandi reads as a hover (s27 feet x≈265–315, y≈195–212;
+   s26 x≈215–255, y≈210–235). The lawn is one flat olive tone. This drifts toward the flat picture-book look that Part D
+   rules out (−0.75, low). Fix: give the golden-hour sun shadows (soft angle 2–3°, elevation 8–12° from +x), turn on
+   contact shadows, and use a warm mauve-amber shadow floor (not grey) on the lawn ramp; add a light lawn value gradient
+   toward the wall.
+2. Look/Story (s28 Luna on the wall, new): the shot reads as a small cat standing in a green field. The lower half is
+   the foreshortened pink wall face (x≈0–480, y≈150–270), the wall cap is a thin band, and Luna is tiny at the centre
+   (x≈225–255, y≈110–172) with a stick tail (x≈250–270, y≈165). "Walks the wall like a stage" does not read (−0.5,
+   low). Fix: camera low beside the wall looking along its top (≈(−0.6, 3.6, 1.0) toward +x, lens 50) so the cap
+   recedes like a stage with Luna in the left third against the sky; or put the camera below the cap looking up.
+3. Look/Story (dance hall door view, old #1 remainder): the door top is now inside and there is no edge gap, but the
+   door is seen edge-on with no frame (x≈240–270, y≈16–207), the left half is bare wall (x≈0–235, y≈0–270), and the
+   bench bells are cropped by the bottom edge (x≈160–240, y≈215–270). Last loop's bells read better. The floor strap
+   still reads as a dark stick from s15 (x≈255–280, y≈200–208) and the mirror corner (x≈296–322, y≈218–228) (−0.5,
+   low). Fix: camera 0.8 m further along the wall so the door sits at 3/4 in the right third, target z 0.7, bench and
+   both straps whole in the lower third; add the door frame from the classroom fix (#20).
+4. Staging (garden, new): Coco's head and body overlap Harika's legs in s29 (x≈180–230, y≈195–240); Luna sits on
+   Harika's raised right hand in s27 (x≈330–345, y≈85–105); the tree canopy is a cut blob in the s27 top right
+   (x≈370–480, y≈0–35); in s26 the house corner is a flat pink slab filling the left fifth (x≈0–100, y≈0–165) (−0.5,
+   low). Fix: Coco to x≈−1.25; Luna 1.2 m further along the wall for s27, or s27 cam 0.3 m left; s26 cam 0.4 m right.
+5. Story (garden beats, new): the sketchbook (the garden's only inked key prop) is a grey plank on the wall top
+   (s25 x≈205–217, y≈115–119; s29 x≈40–65, y≈124–127) and Harika never holds it. s29 has no floating drawings
+   (shots.json: pencil Coco, Luna, butterflies, stars). Harika dances the finale in her home kurta, so the evening
+   outfit is still missing (−1, medium). Fix: an open, cover-coloured sketchbook propped at 30° on the wall cap facing
+   camera; 4–6 Grease Pencil drawing cards orbiting her in s29/s30; the evening outfit (old unranked item).
+6. Code (acceptance 3 remainder + old #3): hand_ik_cm and foot_ik_cm are now measured from posed tails, but against
+   the solver's own targets, so all 12 limbs report 0.0 and toe_floor_cm −0.0. Nothing yet measures contact with the
+   world (hand to page, palm to palm, foot to floor). Old list still open: bedroom determinism_note, school_exterior
+   determinism null, "colours match style" False for classmate_2/4, guard, teacher; s06 builds the off-camera
+   crossing; lineup render_s missing (−1, low). Fix: add contact residuals (hand_to_prop_cm against a named prop
+   anchor, foot_floor_cm in world z for every pose); then clear the old list.
+7. Story/Staging (music room, old #5): unchanged. Harika on the cushion clapping with palms at her chin still reads as
+   praying (s20 x≈225–280, y≈75–245); s21 cuts her head at the top (x≈100–200, y=0) and shows only a tanpura neck
+   slice (x≈350–375, y≈0–270); in the overview Coco's head now touches her feet (x≈190–225, y≈185–205) (−1.25,
+   low–medium). Fix: s21 cam z 0.9, lens 35, target between face and gourd; cross-legged sit on the cushion (hips
+   0.12 m), tanpura upright at her right shoulder, tala hand on the knee; Coco 0.4 m left of the mat.
+8. Look (s04 breakfast, old #4): unchanged. Flat cool-grey wall (x≈0–250, y≈0–200), grey shadow wedges on the floor
+   (x≈270–480, y≈130–270), uninked table and chairs beside inked plate and glass, cut foreground chair (x≈0–150,
+   y≈175–270) (−0.75, low). Fix: sun patch or warm wall fill for bright_morning, cream shadow floor, consistent ink,
+   cam 0.4 m right.
+9. Character/Look (music room pets, old #6 partly paid): Coco now sits (stilt legs gone), but the sit reads blobby:
+   crumpled ink at the hip (s23 x≈180–200, y≈180–230) and dark shade patches on the body (x≈195–285, y≈155–250). Luna
+   in s22 is still cropped at the ears (x≈165–260, y=0) with blotchy shading (x≈190–300, y≈80–230). Pink wall smudges
+   remain (s20 x≈385–440, y≈130–200; s23 x≈425–455, y≈75–130) (−0.75, low). Fix: s22 lens 50 and 0.6 m back; lift the
+   pets' shadow floor; crease off on the haunch; GI clamp or probe offset (#15).
+10. Character (hands, old #7): pataka hands still read as brown boxes darker than the arm, now in the garden too (s26
+    x≈185–200, y≈113–135 and x≈285–300, y≈115–135; dance hall s16 x≈150–168, y≈62–92). Harika's right hand still
+    covers the boy's face behind her (s16 x≈300–318, y≈65–90); a cut hand intrudes at the s16 top-right edge
+    (x≈465–480, y≈0–35). The teacher's chin clap still reads as namaste (−0.75, low). Fix: ink the finger splits and
+    match mitten shade to the forearm; move that classmate 0.4 m left; teacher clap at chest height.
+11. Story (dance hall, old #8): teacher still 1.1 m from her block; mat, block and stick sit empty (mirror corner
+    x≈385–460, y≈176–211) (−0.25, very low). Fix: stand her on the mat edge with the stick in her right hand.
+12. Staging (classroom, old #9): no one seated; draw_reach hand ~25 px above the sketchbook (s13 x≈315–362,
+    y≈120–156); s11 near arm with no hand (x≈295–340, y≈130–265) (−1, low–medium). Fix: page-anchor target, report
+    hand-to-page cm (#6), sit pose.
+13. Character (classroom s13, old #10): classmate_1's raised arm reads as a second head (x≈362–378, y≈107–140) (−0.5,
+    low).
+14. Staging (s15, old #11): two foreground heads cropped (x≈130–165, y≈205–270; x≈235–280, y≈240–270), the left
+    children merge (x≈20–55, y≈150–250), Harika's head overlaps the teacher's skirt (x≈198–228, y≈145–185) (−0.5, low).
+    Fix: cam z≈2.7, y≈−3.4; back row 1.3 m apart.
+15. Character (aramandi, old #12 partly paid): s16 feet are now in frame; toe-out still 48.8° (aramandi wants 80–90°)
+    and the stance reads as a kneel from the mirror corner (x≈255–290, y≈160–205) and as a hover in the garden (#1)
+    (−0.25, low). Fix: toe_out_deg 80.
+16. Look (s19, old #13): foreground black disc (x≈0–155, y≈160–270), soft uninked mirror image, grey left panes (−1,
+    medium). Fix: cam ≈(0.55, −0.4, 1.45), ear + ponytail + ribbon in the left third, rim light.
+17. Look (dance hall, old #14): pink window-wall blotch (s15 x≈150–162, y≈110–127) (−0.25, low). Fix with #9.
+18. Look (G3 watch, old #15): school_exterior inks door, gate_pillar, porch_roof (−0.5, very low).
+19. Look/Character (old #16): jaw shadow-beard band under side/top light (street, lineup) (−0.75, low).
+20. Look (classroom, old #17 + #20): mint blob below the ponytail, stepped bib back (s11); flat slab door, easel legs,
+    cubby in the art corner (−1, low). Fix: reuse the dance hall door frame.
+21. Character (old #18): classmate faces are clones (s16 girls x≈10–80 and x≈345–390, y≈85–235) (−1, low–medium).
+22. Character (teacher, old #19): T-shirt over a tube skirt, no pallu or pleats (s17 x≈315–390, y≈40–270) (−1,
+    medium).
+23. Look (small, old #21–#23): classroom chart triangle pale on cream; street "!" pictogram, zebra dashes, bollards in
+    the gutter; guard plate over his face, pole through him (−1.5, very low–low).
+24. Staging (old #24): bike upright with no kickstand; no straddle_stop pose (−0.5, low).
+25. Look (bedroom, old #25): lamp rings cut at the sill, Coco's head sinks into the floor, no front wall, flat sun
     patch (−1.25, low).
-26. Look (outfits, old #22): Line Art clutter on outfit shells; the dance top hem is a hard bar (s16 x≈205–275,
-    y≈212–220) and the waist sash line (x≈205–270, y≈176–180) (−1, low–medium). Fix: crease off on shells.
-27. Look (school yard, old #23): gate leaf crosses classmate_1's face; yard classmates in rest pose (−0.25, low).
-28. Animation (s06, old #24): rigid ponytail, static backpack (−1.5, medium).
-29. Look/Story (s01, old #25): roofscape a thin band, no disc or moon (−0.5, low–medium).
-30. Character (Luna, old #26): sliver eye, stick tail, flat tail-wave panels (−1.5, low). The s22 close-up eyes now
-    read as green ovals; tail still a flat tube on the sill (s22 x≈280–385, y≈205–225).
-31. Look (s06, old #27): skirt seam notch and Z-step (−0.5, low).
-32. Animation (s06, old #28): Coco's trot skittery (−0.5, medium).
+26. Look (outfits, old #26): Line Art clutter on outfit shells; dance top hem a hard bar (s16 x≈205–275, y≈212–220);
+    garden kurta hem bar (s27 x≈265–315, y≈168–176) (−1, low–medium). Fix: crease off on shells.
+27. Look (school yard, old #27): gate leaf crosses classmate_1's face; yard classmates in rest pose (−0.25, low).
+28. Animation (s06, old #28): rigid ponytail, static backpack (−1.5, medium).
+29. Look/Story (s01, old #29): roofscape a thin band, no disc or moon (−0.5, low–medium).
+30. Character (Luna, old #30): sliver eye, stick tail, flat tail-wave panels; garden tail is a stick again (s28
+    x≈250–270, y≈165) (−1.5, low).
+31. Look (s06, old #31): skirt seam notch and Z-step (−0.5, low).
+32. Animation (s06, old #32): Coco's trot skittery (−0.5, medium).
 33. Small carry-overs, each −0.25, low: Coco's tag and ear ring, grey tights outline, strap stub, fringe wedge, skirt
-    hem tabs, pale spokes, U viseme dot, missing brow panels, Luna's stilt legs and chest patch.
+    hem tabs, pale spokes, U viseme dot, missing brow panels, Luna's chest patch.
 
-Not ranked: front hair reads as a cap bob (s16 x≈210–265, y≈77–110; s21 x≈105–210, y≈0–75) (−1). Only s06 is
-rendered; s01–s04, s08–s23, s31–s32 exist only as sheets (~−15). Garden not built. No sit pose for any character
-(music practice, classroom). Evening outfit missing (−1). Poses static, so no beat-grid evidence. Temp sound silent,
-P5 (−9). n070 at max_dur. Pets' deform_check_m null. No expression sheet.
+Not ranked: front hair reads as a cap bob (s16 x≈210–265, y≈77–110; garden s27 x≈265–310, y≈50–80) (−1). Only s06 is
+rendered; s01–s04, s08–s30 exist only as sheets (~−15). The dog_sit clip is a 2-key stand-to-sit, not yet rendered as
+motion. Poses static, so no beat-grid evidence. Temp sound silent, P5 (−9). n070 at max_dur. No expression sheet.
 
-Resolved this loop (versus loop 21):
-- Code (old #1 a, b), acceptance 1: chars/poses.json holds all 8 poses; poses.py has no POSES dict and loads the JSON;
-  README has rows for dance_hall, poses.py + poses.json and music_room; palm_gap_m reported for clap (0.039 teacher,
-  0.021 Harika) and clap_open (0.252).
-- Bells (old #2), acceptance 2: bell, bell_slit, bell_strap, bell_tie in key_props_line_art; r = 0.02 m, 2×5 per strap,
-  torus tie loop; door view shows inked gold bells; one strap on the floor 0.65 m from Harika. Framing in #1.
-- Hands (old #3), acceptance 3: pataka mesh has square fingertips, four fingers with splits, a thumb; adavu_stance
-  wrist_break_deg 70.4°. Readability in #7.
-- Music room (new set), acceptance 4: six views (s20, s21, s22 sill, s23, overview, s04 breakfast); tanpura, mat,
-  cushion, sill, breakfast table; text_objects []; 38,864 tris; determinism identical at both times of day.
-- Budget (acceptance 5): dance hall 61.7 s + music room 32.8 s + s06 226.2 s ≈ 5.3 min; G1 pass.
+Resolved this loop (versus loop 22):
+- Flag-like frame (old #2), acceptance 2: sun over a hill on pale-blue paper; no white sheet holds a centred red disc.
+- Floor bells (old #1 part), acceptance 1: strap of gold bells, bells up, inside s16 (x≈165–265, y≈242–262); door top
+  inside the door view; no white sliver at the door edge. Composition remainder in #3.
+- Coco sit (old #3c, #6 part), acceptance 4: motion/clips/dog_sit.json; Coco sits in s20, s23 and the overview;
+  music_room_report and garden_report carry her pose (unreachable 0, paw error 0.0 cm).
+- IK measure (old #3b), acceptance 3: limb_residuals() measures from posed tails after the final update and reports
+  elbow/knee bend, reach and toe_floor_cm. Remaining gap in #6.
+- Garden (unranked "Garden not built"), acceptance 5: golden-hour set with six views s25–s30. Problems in #1, #2, #4,
+  #5.
 
-Watch (G3): dance hall per-view render 8.7–11.9 s, music room 4.0–6.1 s; render keys only for animated s19. Watch (G4):
-PUBLIC_CUT true before any public upload; classroom clock to 10:08 with unequal hands; no flag-like frame art; keep the
-hall free of statues and lettering; dance top mid-thigh, drape ankle-length; bike, crossing and night rules unchanged.
+Watch (G3): garden per-view render 3.5–5.4 s, dance hall 7.7–9.8 s, music room 3.2–4.9 s; key_props_line_art for the
+garden is only the sketchbook (keep house, wall and tree uninked). Watch (G4): PUBLIC_CUT true before any public upload;
+classroom clock to 10:08 with unequal hands; keep frame art non-flag; no statues or lettering in the hall; nothing
+religious in the garden (marigolds stay a flower bed, no lamps or garlands on the wall); Luna stays calm on the wall,
+no jump from height in s28 without a soft landing beat; dance top mid-thigh, drape ankle-length.

@@ -17,8 +17,8 @@
       ],
       "lens_mm": 24,
       "tris": 111904,
-      "line_art_strokes": 291,
-      "render_s": 8.7,
+      "line_art_strokes": 285,
+      "render_s": 9.2,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -26,19 +26,19 @@
       "label": "s16 Harika low, mirror behind the camera",
       "tod": "warm_afternoon",
       "cam": [
-        0.9,
-        2.9,
-        0.55
+        0.95,
+        3.1,
+        0.5
       ],
       "target": [
-        0.1,
-        0.3,
-        0.75
+        0.15,
+        0.4,
+        0.5
       ],
       "lens_mm": 35,
       "tris": 111904,
-      "line_art_strokes": 282,
-      "render_s": 10.7,
+      "line_art_strokes": 316,
+      "render_s": 8.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -58,7 +58,7 @@
       "lens_mm": 50,
       "tris": 111904,
       "line_art_strokes": 199,
-      "render_s": 10.6,
+      "render_s": 8.6,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -78,7 +78,7 @@
       "lens_mm": 50,
       "tris": 111904,
       "line_art_strokes": 36,
-      "render_s": 11.9,
+      "render_s": 9.8,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -97,8 +97,8 @@
       ],
       "lens_mm": 24,
       "tris": 111904,
-      "line_art_strokes": 340,
-      "render_s": 10.6,
+      "line_art_strokes": 343,
+      "render_s": 8.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -106,19 +106,19 @@
       "label": "door and bench with the ankle bells",
       "tod": "warm_afternoon",
       "cam": [
-        3.3,
-        1.0,
-        0.95
+        3.85,
+        1.3,
+        1.1
       ],
       "target": [
-        4.7,
-        -0.95,
-        0.6
+        4.8,
+        -1.1,
+        1.0
       ],
-      "lens_mm": 28,
+      "lens_mm": 22,
       "tris": 111904,
-      "line_art_strokes": 110,
-      "render_s": 9.2,
+      "line_art_strokes": 118,
+      "render_s": 7.7,
       "lamp_on": false,
       "sun_patch": null
     }
@@ -133,6 +133,10 @@
     "bell_slit",
     "bell_strap",
     "bell_tie",
+    "floor_bell",
+    "floor_bell_slit",
+    "floor_bell_strap",
+    "floor_bell_tie",
     "mirror_frame"
   ],
   "text_objects": [],
@@ -148,7 +152,6 @@
       ],
       "pose_report": {
         "pose": "clap",
-        "hand_ik_cm": 0.0,
         "mittens": {
           "L": {
             "centre": [
@@ -188,6 +191,18 @@
             43.2
           ],
           "palm_gap_m": 0.039
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 106.2,
+            "R": 106.2
+          },
+          "reach": {
+            "hand_L": 0.605,
+            "hand_R": 0.605
+          },
+          "limits_ok": true
         }
       }
     },
@@ -202,9 +217,7 @@
       ],
       "pose_report": {
         "pose": "adavu_stance",
-        "foot_ik_cm": 0.0,
         "drop_m": 0.135,
-        "hand_ik_cm": 0.0,
         "mittens": {
           "L": {
             "centre": [
@@ -253,6 +266,29 @@
             70.4,
             70.4
           ]
+        },
+        "hand_ik_cm": 0.0,
+        "foot_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 22.9,
+            "R": 22.9
+          },
+          "knee_bend_deg": {
+            "L": 90.2,
+            "R": 90.2
+          },
+          "reach": {
+            "hand_L": 0.98,
+            "hand_R": 0.98,
+            "foot_L": 0.706,
+            "foot_R": 0.706
+          },
+          "toe_floor_cm": {
+            "L": -0.0,
+            "R": -0.0
+          },
+          "limits_ok": true
         }
       }
     },
@@ -267,7 +303,6 @@
       ],
       "pose_report": {
         "pose": "hands_behind",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.146,
@@ -278,6 +313,18 @@
             0.0,
             0.0
           ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 55.1,
+            "R": 55.1
+          },
+          "reach": {
+            "hand_L": 0.887,
+            "hand_R": 0.887
+          },
+          "limits_ok": true
         }
       }
     },
@@ -292,7 +339,6 @@
       ],
       "pose_report": {
         "pose": "arms_down",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.217,
@@ -303,6 +349,18 @@
             0.0,
             0.0
           ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 42.7,
+            "R": 42.7
+          },
+          "reach": {
+            "hand_L": 0.932,
+            "hand_R": 0.932
+          },
+          "limits_ok": true
         }
       }
     },
@@ -317,7 +375,6 @@
       ],
       "pose_report": {
         "pose": "hands_on_hips",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.168,
@@ -328,6 +385,18 @@
             0.0,
             0.0
           ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 101.4,
+            "R": 101.4
+          },
+          "reach": {
+            "hand_L": 0.637,
+            "hand_R": 0.637
+          },
+          "limits_ok": true
         }
       }
     },
@@ -342,7 +411,6 @@
       ],
       "pose_report": {
         "pose": "clap_open",
-        "hand_ik_cm": 0.0,
         "mittens": {
           "L": {
             "centre": [
@@ -382,11 +450,23 @@
             52.3
           ],
           "palm_gap_m": 0.252
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 112.0,
+            "R": 112.0
+          },
+          "reach": {
+            "hand_L": 0.563,
+            "hand_R": 0.563
+          },
+          "limits_ok": true
         }
       }
     }
   },
-  "render_s_total": 61.7,
+  "render_s_total": 53.2,
   "note": "invented dance hall; mirror wall, plank floor, beating block + stick; no words, numbers or statues",
   "determinism": {
     "by_tod": {

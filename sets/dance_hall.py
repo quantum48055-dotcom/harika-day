@@ -85,12 +85,14 @@ def build_room(sp, coll, m):
     obs += walls
     # door with a frame and a knob
     dy0, dy1, dh = dr["y0"], dr["y1"], dr["h"]
-    obs.append(geo.box("door", (0.05, dy1 - dy0, dh), (w / 2 + 0.03, (dy0 + dy1) / 2, dh / 2), m["door"], coll))
+    # loop 23: door face flush with the frame's inner face, so no pale reveal shows along its edge
+    obs.append(geo.box("door", (0.07, dy1 - dy0 + 0.02, dh + 0.01), (w / 2, (dy0 + dy1) / 2, dh / 2),
+                       m["door"], coll))
     for name, size, loc in (("door_frame", (0.06, 0.07, dh + 0.07), (w / 2 - 0.01, dy0 - 0.035, (dh + 0.07) / 2)),
                             ("door_frame", (0.06, 0.07, dh + 0.07), (w / 2 - 0.01, dy1 + 0.035, (dh + 0.07) / 2)),
                             ("door_frame", (0.06, dy1 - dy0 + 0.14, 0.07), (w / 2 - 0.01, (dy0 + dy1) / 2, dh + 0.035))):
         obs.append(geo.box(name, size, loc, m["skirting"], coll))
-    obs.append(geo.sphere("door_knob", 0.035, (w / 2 - 0.0, dy1 - 0.12, 1.0), m["door_knob"], coll, seg=10, rings=6))
+    obs.append(geo.sphere("door_knob", 0.035, (w / 2 - 0.055, dy1 - 0.12, 1.0), m["door_knob"], coll, seg=10, rings=6))
     # wainscot + skirting on the back and right walls (the mirror wall has its own frame)
     wh = rm["wainscot_h"]
     obs.append(geo.box("wainscot_back", (w, 0.01, wh), (0, -d / 2 + 0.006, wh / 2), m["wall_low"], coll))
@@ -138,7 +140,7 @@ def build_mirror(sp, coll, props_coll, m, mirror_mat):
     return obs, y
 
 
-def bell_strap(bl, at, turn_deg, m, coll):
+def bell_strap(bl, at, turn_deg, m, coll, prefix=""):
     """Practice ankle bells (loop 22): a red pad, rows of gold bells (r = bl["r"]) each with a dark
     mouth slit, and a tie cord looped at one end. Shapes only; all inked as key props."""
     x0, y0, z0 = at
@@ -148,16 +150,16 @@ def bell_strap(bl, at, turn_deg, m, coll):
     def p(u, v, z):   # strap-local (u across, v along) -> room
         return (x0 + u * c - v * s_, y0 + u * s_ + v * c, z0 + z)
     pw, pl, r = bl["pad"][0], bl["pad"][1], bl["r"]
-    obs = [geo.box("bell_strap", (pw, pl, 0.014), p(0, 0, 0.007), m["bell_strap"], coll, rot=(0, 0, t))]
+    obs = [geo.box(prefix + "bell_strap", (pw, pl, 0.014), p(0, 0, 0.007), m["bell_strap"], coll, rot=(0, 0, t))]
     rows, cols = bl["rows"], bl["cols"]
     for i in range(rows):
         for j in range(cols):
             u = (i - (rows - 1) / 2) * r * 2.3
             v = (j - (cols - 1) / 2) * r * 2.4 - pl * 0.08
-            obs.append(geo.sphere("bell", r, p(u, v, 0.014 + r * 0.85), m["bells"], coll, seg=10, rings=6))
-            obs.append(geo.box("bell_slit", (r * 1.3, r * 0.22, r * 0.3), p(u, v, 0.014 + r * 1.62),
+            obs.append(geo.sphere(prefix + "bell", r, p(u, v, 0.014 + r * 0.85), m["bells"], coll, seg=10, rings=6))
+            obs.append(geo.box(prefix + "bell_slit", (r * 1.3, r * 0.22, r * 0.3), p(u, v, 0.014 + r * 1.62),
                                m["bell_slit"], coll, rot=(0, 0, t)))
-    obs.append(geo.torus("bell_tie", 0.045, 0.006, p(0, pl / 2 + 0.04, 0.008), m["bell_tie"], coll, segments=16,
+    obs.append(geo.torus(prefix + "bell_tie", 0.045, 0.006, p(0, pl / 2 + 0.04, 0.008), m["bell_tie"], coll, segments=16,
                          ring=6))
     return obs
 
@@ -176,7 +178,7 @@ def build_furniture(sp, coll, props_coll, m, rng):
     for k, yb in enumerate(bl["bench_ys"]):   # a pair of bell straps on the bench (key props, inked)
         obs += bell_strap(bl, (b["x"], yb, b["h"] + 0.025), bl["bench_turn_deg"][k], m, props_coll)
     for x, y, turn in bl.get("floor", []):    # one pair set down on the floor by Harika (s16)
-        obs += bell_strap(bl, (x, y, 0.0), turn, m, props_coll)
+        obs += bell_strap(bl, (x, y, 0.0), turn, m, props_coll, prefix="floor_")
     # shoe rack on the back wall with a few small pairs of sandals
     sr = sp["shoe_rack"]
     ys = -d / 2 + sr["d"] / 2 + 0.02

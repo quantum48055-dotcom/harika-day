@@ -37,7 +37,7 @@ def mirror(v, sg):
 
 def pose_arms(arm, arms):
     pb = arm.pose.bones
-    worst = 0.0
+    worst, targets = 0.0, {}
     for s, sg in SIDES:
         if s not in arms:
             continue
@@ -53,7 +53,8 @@ def pose_arms(arm, arms):
         hdir = mirror(arms[s]["hand_dir"], sg) if arms[s].get("hand_dir") else target - fo.head
         _aim(hd, fo.tail.copy(), hdir)
         worst = max(worst, (fo.tail - target).length * 100.0)
-    return round(worst, 2)
+        targets[s] = (root.copy(), target.copy(), l1 + l2)
+    return round(worst, 2), targets
 
 
 def half_sit(arm, drop, out_m, knee_pole, heel_x=None, toe_out_deg=0.0):
@@ -61,9 +62,10 @@ def half_sit(arm, drop, out_m, knee_pole, heel_x=None, toe_out_deg=0.0):
     drawn in to |x| = heel_x so the heels meet); the knees bend toward knee_pole, the feet turn out."""
     pb = arm.pose.bones
     rest_ankle = {s: pb[f"ankle_{s}"].tail.copy() for s, _ in SIDES}
+    rest_toe_z = {s: (arm.matrix_world @ pb[f"toe_{s}"].tail).z for s, _ in SIDES}
     arm.location.z -= drop
     bpy.context.view_layer.update()
-    worst = 0.0
+    worst, targets = 0.0, {}
     for s, sg in SIDES:
         th, sh, ft = pb[f"knee_{s}"], pb[f"ankle_{s}"], pb[f"toe_{s}"]
         target = rest_ankle[s] + Vector((sg * out_m, 0.0, drop))
@@ -77,7 +79,36 @@ def half_sit(arm, drop, out_m, knee_pole, heel_x=None, toe_out_deg=0.0):
         ft.matrix = Matrix.Translation(sh.tail.copy()) @ (turn @ ft.bone.matrix_local.to_3x3()).to_4x4()
         bpy.context.view_layer.update()
         worst = max(worst, (sh.tail - target).length * 100.0)
-    return round(worst, 2)
+        targets[s] = (root.copy(), target.copy(), th.bone.length + sh.bone.length, rest_toe_z[s])
+    return round(worst, 2), targets
+
+
+def limb_residuals(arm, arm_targets, leg_targets):
+    """Loop 23: IK error measured after the final depsgraph update from the posed bone tails, not
+    from the solver's own numbers. Per limb: max of (end-bone tail to its target, gap between the
+    upper bone's tail and the lower bone's head); bend angle at the elbow/knee (0 = straight); reach
+    = target distance / chain length (> 1 means the solver had to clamp). Feet also report how far
+    the toe tip left its rest floor height (world z, cm)."""
+    bpy.context.view_layer.update()
+    pb = arm.pose.bones
+    out = {"hand_ik_cm": 0.0, "foot_ik_cm": 0.0, "elbow_bend_deg": {}, "knee_bend_deg": {}, "reach": {},
+           "toe_floor_cm": {}}
+    for kind, tgts, names in (("hand", arm_targets, ("elbow", "wrist")), ("foot", leg_targets, ("knee", "ankle"))):
+        for s, tg in tgts.items():
+            up, lo = pb[f"{names[0]}_{s}"], pb[f"{names[1]}_{s}"]
+            root, target, length = tg[0], tg[1], tg[2]
+            err = max((lo.tail - target).length, (up.tail - lo.head).length, (up.head - root).length) * 100.0
+            out[f"{kind}_ik_cm"] = max(out[f"{kind}_ik_cm"], err)
+            bend = math.degrees((up.tail - up.head).angle(lo.tail - lo.head))
+            out["elbow_bend_deg" if kind == "hand" else "knee_bend_deg"][s] = round(bend, 1)
+            out["reach"][f"{kind}_{s}"] = round((target - root).length / length, 3)
+            if kind == "foot":
+                out["toe_floor_cm"][s] = round(((arm.matrix_world @ pb[f"toe_{s}"].tail).z - tg[3]) * 100.0, 3)
+    out["hand_ik_cm"] = round(out["hand_ik_cm"], 4)
+    out["foot_ik_cm"] = round(out["foot_ik_cm"], 4)
+    out["limits_ok"] = all(0.0 <= b <= 150.0 for b in out["elbow_bend_deg"].values()) and \
+        all(0.0 <= b <= 150.0 for b in out["knee_bend_deg"].values()) and all(r <= 1.0 for r in out["reach"].values())
+    return out
 
 
 def pataka_mesh(bm, half, thumb_x):
@@ -198,14 +229,24 @@ def pose_character(ch, name):
     for p in arm.pose.bones:
         p.rotation_mode = "QUATERNION"
     rep = {"pose": name}
+    legs = {}
     if spec.get("half_sit_m"):
-        rep["foot_ik_cm"] = half_sit(arm, spec["half_sit_m"], spec.get("feet_out_m", 0.0), spec["knee_pole"],
-                                     spec.get("heel_x_m"), spec.get("toe_out_deg", 0.0))
+        _solver, legs = half_sit(arm, spec["half_sit_m"], spec.get("feet_out_m", 0.0), spec["knee_pole"],
+                                 spec.get("heel_x_m"), spec.get("toe_out_deg", 0.0))
         rep["drop_m"] = spec["half_sit_m"]
-    rep["hand_ik_cm"] = pose_arms(arm, spec["arms"])
+    _solver, arms = pose_arms(arm, spec["arms"])
     if spec.get("mitten"):
         rep["mittens"] = add_mittens(ch, spec["mitten"])
     rep["metrics"] = pose_metrics(arm, spec)
+    res = limb_residuals(arm, arms, legs)   # loop 23: measured after the mittens and the last update
+    rep["hand_ik_cm"] = res.pop("hand_ik_cm")
+    if legs:
+        rep["foot_ik_cm"] = res.pop("foot_ik_cm")
+    else:
+        res.pop("foot_ik_cm")
+        for k in ("knee_bend_deg", "toe_floor_cm"):
+            res.pop(k)
+    rep["ik"] = res
     if spec.get("mitten") and abs(spec["mitten"]["normal"][0]) > 0.5:   # palms face each other (clap)
         rep["metrics"]["palm_gap_m"] = palm_gap_m(rep["mittens"])
     return rep

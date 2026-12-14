@@ -21,13 +21,14 @@ import bpy  # noqa: E402
 
 from chars import cast, factory, pets, poses, proxies  # noqa: E402
 from render import toon  # noqa: E402
-from sets import bedroom, classroom, dance_hall, geo, music_room, school_exterior, street  # noqa: E402
+from sets import bedroom, classroom, dance_hall, garden, geo, music_room, school_exterior, street  # noqa: E402
 from story import story_io  # noqa: E402
 
 OUT = os.path.join(ROOT, "sets", "out")
 BUILDERS = {"bedroom": bedroom.build_bedroom, "street": street.build_street,
             "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom,
-            "dance_hall": dance_hall.build_dance_hall, "music_room": music_room.build_music_room}
+            "dance_hall": dance_hall.build_dance_hall, "music_room": music_room.build_music_room,
+            "garden": garden.build_garden}
 
 CHECK_TODS = ["dawn", "bright_morning", "blue_night"]
 
@@ -97,7 +98,8 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
             ch = pets.build_pet(name, cast_coll, mat_fn)
             if pose:
                 clip = pets.load_clip(pose)
-                pets.pose_pet(ch, pets.sample_clip(clip, clip["keys"][-1]["t"]))
+                _k, pm = pets.pose_pet(ch, pets.sample_clip(clip, clip["keys"][-1]["t"]))
+                ch["report"]["pose_report"] = dict(pm, pose=pose)   # loop 23: pet pose metrics in the report
         else:
             ch = factory.build_character(name, cast_coll, mat_fn, outfit=outfit_by_cast.get(name),
                                          helmet=name in helmets)

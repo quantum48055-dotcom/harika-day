@@ -1,0 +1,58 @@
+{
+ "skill": "dog sit",
+ "name": "dog_sit",
+ "note": "loop 23: stand -> sit over 1 s for Coco: hips drop 0.16 m and the body pitches nose-up 30 deg about the hips (a dog sits more upright than the cat), back paws fold forward under the haunch, front paws stay planted a little ahead of the chest, tail rests on the ground curving to her left; values tuned so all four paws reach their ground spots (0 unreachable, 0 cm paw error)",
+ "keys": [
+  {
+   "pitch_deg": 0,
+   "root_dy": 0,
+   "root_dz": 0,
+   "front_paw": [
+    0,
+    0
+   ],
+   "back_paw": [
+    0,
+    0
+   ],
+   "head_level": 1.0,
+   "tail_elev_deg": [
+    35,
+    55,
+    70
+   ],
+   "tail_side_deg": [
+    0,
+    0,
+    0
+   ],
+   "t": 0.0
+  },
+  {
+   "pitch_deg": -30,
+   "root_dy": 0.0,
+   "root_dz": -0.16,
+   "front_paw": [
+    0.1,
+    0
+   ],
+   "back_paw": [
+    -0.09,
+    0
+   ],
+   "head_level": 0.85,
+   "tail_elev_deg": [
+    -75,
+    -15,
+    -5
+   ],
+   "tail_side_deg": [
+    0,
+    30,
+    60
+   ],
+   "t": 1.0
+  }
+ ],
+ "format": "pet-pose v1: body pitch about the hips (deg, + = nose down), root offset (m), paw ground targets as [dy, dz] offsets from the rest paw (m, parent space), head counter-pitch fraction, tail chain elevation/side angles per bone (deg, parent space; elevation 0 = straight back, side + = her left)"
+}

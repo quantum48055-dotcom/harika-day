@@ -1,0 +1,333 @@
+{
+  "set": "garden",
+  "note": "Loop 23: the back garden of Harika's invented house for the golden-hour finale (s25-s30). Lawn centred on the origin, the class of the film faces +y. The house's back wall with a veranda door and two steps on the left (-x); a low garden wall along the back (+y) that Luna walks in s28, with a marigold bed in front of it; a mango tree back right; stepping stones from the veranda to the middle of the lawn; a few pots. The golden-hour sun is low from the right (+x, style.json key_angle_deg), so shadows run long to the left. Metres. Procedural only; no words, numbers, logos or religious objects; never a real place.",
+  "lawn": {
+    "w": 16.0,
+    "d": 14.0,
+    "tufts": 90
+  },
+  "house": {
+    "x": -4.6,
+    "h": 3.2,
+    "d": 9.0,
+    "door_y": -0.6,
+    "door_w": 1.1,
+    "door_h": 2.2,
+    "window_ys": [
+      1.6,
+      -2.8
+    ],
+    "window_w": 1.0,
+    "window_z": [
+      1.0,
+      2.1
+    ],
+    "steps": 2,
+    "step_h": 0.15,
+    "step_d": 0.35,
+    "eave": 0.5
+  },
+  "wall": {
+    "y": 4.2,
+    "x0": -4.6,
+    "x1": 6.5,
+    "h": 1.05,
+    "t": 0.22,
+    "side_x": 6.5,
+    "side_y0": -3.0
+  },
+  "marigold_bed": {
+    "y": 3.55,
+    "x0": -3.4,
+    "x1": 5.6,
+    "d": 0.9,
+    "plants": 26,
+    "flowers_per": 4
+  },
+  "mango_tree": {
+    "at": [
+      3.6,
+      2.6
+    ],
+    "trunk_h": 1.9,
+    "trunk_r": 0.17,
+    "branches": [
+      [
+        -1.0,
+        0.2,
+        3.0
+      ],
+      [
+        1.1,
+        -0.1,
+        3.0
+      ],
+      [
+        0.2,
+        0.8,
+        3.3
+      ],
+      [
+        0.3,
+        -0.6,
+        3.2
+      ]
+    ],
+    "canopy": [
+      [
+        0.0,
+        0.0,
+        3.4,
+        1.7
+      ],
+      [
+        -1.1,
+        0.3,
+        3.0,
+        1.3
+      ],
+      [
+        1.2,
+        -0.2,
+        3.1,
+        1.3
+      ],
+      [
+        0.2,
+        0.9,
+        3.7,
+        1.2
+      ],
+      [
+        0.4,
+        -0.8,
+        3.6,
+        1.1
+      ],
+      [
+        -0.6,
+        -0.6,
+        2.8,
+        1.0
+      ]
+    ],
+    "mangoes": 9
+  },
+  "stones": [
+    [
+      -3.7,
+      -0.6
+    ],
+    [
+      -2.9,
+      -0.4
+    ],
+    [
+      -2.1,
+      -0.1
+    ],
+    [
+      -1.3,
+      0.15
+    ],
+    [
+      -0.55,
+      0.35
+    ]
+  ],
+  "pots": [
+    [
+      -4.0,
+      1.0,
+      0.22
+    ],
+    [
+      -4.0,
+      -2.0,
+      0.2
+    ],
+    [
+      5.9,
+      3.5,
+      0.24
+    ],
+    [
+      -3.9,
+      3.5,
+      0.2
+    ]
+  ],
+  "sketchbook": {
+    "at": [
+      -1.6,
+      4.2
+    ],
+    "size": [
+      0.3,
+      0.22,
+      0.025
+    ],
+    "turn": 12
+  },
+  "colors": {
+    "lawn": "#8DB35E",
+    "lawn_tuft": "#76A04E",
+    "house_wall": "#E9CFA0",
+    "house_trim": "#C98B5A",
+    "house_roof": "#B5654A",
+    "door": "#7A5236",
+    "door_knob": "#E2A93B",
+    "window_glass": "#9BB8C9",
+    "window_frame": "#FBF7F0",
+    "step": "#CDB48C",
+    "wall": "#E6C690",
+    "wall_cap": "#B98E5E",
+    "bed_soil": "#8A6248",
+    "bed_leaf": "#5E8F4A",
+    "marigold_a": "#F29A2E",
+    "marigold_b": "#F2C14E",
+    "marigold_core": "#C2611F",
+    "trunk": "#7A5236",
+    "leaf_a": "#4E7E45",
+    "leaf_b": "#5F9150",
+    "mango": "#E8B43A",
+    "stone": "#B5A68E",
+    "pot": "#C2683F",
+    "pot_leaf": "#6A9A55",
+    "sketchbook": "#E07A5F",
+    "sketchbook_page": "#FFF8EC"
+  },
+  "sheet": {
+    "note": "Loop 23 set sheet for s25-s30 at golden hour. Harika (home outfit) in the middle of the lawn in the adavu stance; Coco sits beside her (dog_sit); Luna sits on the garden wall (cat_sit). The sketchbook lies on the wall cap.",
+    "views": [
+      {
+        "label": "s25 garden wide, veranda left",
+        "shot": "s25",
+        "tod": "golden_hour",
+        "cam": [
+          1.2,
+          -5.8,
+          2.3
+        ],
+        "target": [
+          -0.2,
+          1.8,
+          1.0
+        ]
+      },
+      {
+        "label": "s26 Harika dancing",
+        "shot": "s26",
+        "tod": "golden_hour",
+        "cam": [
+          1.5,
+          -2.7,
+          1.05
+        ],
+        "target": [
+          0.05,
+          0.6,
+          0.75
+        ]
+      },
+      {
+        "label": "s27 Coco low angle",
+        "shot": "s27",
+        "tod": "golden_hour",
+        "cam": [
+          -0.2,
+          -2.1,
+          0.45
+        ],
+        "target": [
+          -0.3,
+          0.6,
+          0.55
+        ]
+      },
+      {
+        "label": "s28 Luna on the wall",
+        "shot": "s28",
+        "tod": "golden_hour",
+        "cam": [
+          0.3,
+          1.3,
+          1.75
+        ],
+        "target": [
+          1.2,
+          4.2,
+          1.35
+        ]
+      },
+      {
+        "label": "s29 wide orbit with the tree",
+        "shot": "s29",
+        "tod": "golden_hour",
+        "cam": [
+          -3.0,
+          -3.6,
+          1.8
+        ],
+        "target": [
+          0.6,
+          1.2,
+          1.1
+        ]
+      },
+      {
+        "label": "s30 finale wide",
+        "shot": "s30",
+        "tod": "golden_hour",
+        "cam": [
+          0.4,
+          -6.4,
+          3.0
+        ],
+        "target": [
+          0.3,
+          1.4,
+          1.1
+        ]
+      }
+    ],
+    "places": {
+      "harika": {
+        "at": [
+          0.05,
+          0.6,
+          0.0
+        ],
+        "turn": 0,
+        "pose": "adavu_stance"
+      },
+      "coco": {
+        "at": [
+          -0.75,
+          0.25,
+          0.0
+        ],
+        "turn": 20,
+        "pose": "dog_sit"
+      },
+      "luna": {
+        "at": [
+          1.2,
+          4.2,
+          1.11
+        ],
+        "turn": -25,
+        "pose": "cat_sit"
+      }
+    },
+    "outfits": {
+      "harika": "home"
+    },
+    "helmets": [],
+    "props": {},
+    "scale_ref": "harika",
+    "check_tods": [
+      "golden_hour"
+    ]
+  }
+}

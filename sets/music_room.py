@@ -180,6 +180,16 @@ def build_living(sp, coll, m, rng):
     yw = d / 2 - 0.02
     for k, (fx, fz, shape) in enumerate(sp["frames"]):   # framed shape drawings, no words
         obs.append(geo.box("frame", (0.46, 0.03, 0.36), (fx, yw, fz), m["frame"], coll))
+        if shape == "sun_hill":   # loop 23: small sun over rolling hills on sky-tinted paper (not a lone disc)
+            obs.append(geo.box("frame_paper", (0.38, 0.01, 0.28), (fx, yw - 0.02, fz), m["frame_paper_sky"], coll))
+            obs.append(geo.cylinder("frame_sun", 0.042, 0.006, (fx + 0.095, yw - 0.028, fz + 0.06), m["frame_sun"],
+                                    coll, rot=(math.pi / 2, 0, 0), segments=16))
+            for hx, hw, hh, hm in ((-0.06, 0.13, 0.05, "frame_hill_a"), (0.08, 0.11, 0.04, "frame_hill_b")):
+                obs.append(geo.sphere("frame_hill", 1.0, (fx + hx, yw - 0.027, fz - 0.135 + hh), m[hm], coll,
+                                      scale=(hw, 0.004, hh), seg=16, rings=8))
+            obs.append(geo.box("frame_ground", (0.38, 0.006, 0.05), (fx, yw - 0.029, fz - 0.115), m["frame_hill_a"],
+                               coll))
+            continue
         obs.append(geo.box("frame_paper", (0.38, 0.01, 0.28), (fx, yw - 0.02, fz), m["frame_paper"], coll))
         seg = {"circle": 20, "triangle": 3, "square": 4}[shape]
         rot = (math.pi / 2, 0, 0) if shape != "square" else (math.pi / 2, math.pi / 4, 0)

@@ -106,7 +106,7 @@
     [
       -1.0,
       1.75,
-      "circle"
+      "sun_hill"
     ],
     [
       0.0,
@@ -177,10 +177,14 @@
     "rug": "#E9A66B",
     "rug_edge": "#C9473F",
     "pot": "#C96F3F",
-    "leaf": "#5E9E4E"
+    "leaf": "#5E9E4E",
+    "frame_paper_sky": "#DCEBF5",
+    "frame_sun": "#F2C14E",
+    "frame_hill_a": "#7CB37A",
+    "frame_hill_b": "#5E9A63"
   },
   "sheet": {
-    "note": "Loop 22 set sheet for s04 and s20-s24. Harika (home outfit) stands on the mat beside the tanpura clapping the tala (there is no sit pose yet, P4); Coco sits on the floor by the mat; Luna sits on the window sill.",
+    "note": "Loop 22 set sheet for s04 and s20-s24. Harika (home outfit) stands on the mat beside the tanpura clapping the tala (there is no sit pose yet, P4); Coco sits on the floor by the mat (dog_sit clip, loop 23); Luna sits on the window sill.",
     "views": [
       {
         "label": "s20 music corner wide",
@@ -289,7 +293,8 @@
           0.55,
           0.0
         ],
-        "turn": 35
+        "turn": 35,
+        "pose": "dog_sit"
       },
       "luna": {
         "at": [
@@ -311,5 +316,6 @@
       "warm_afternoon",
       "bright_morning"
     ]
-  }
+  },
+  "frames_note": "loop 23: the left frame is a small sun over two green hills on sky-blue paper (a lone red disc on white read as a national flag)"
 }
