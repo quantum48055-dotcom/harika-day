@@ -1,16 +1,13 @@
 {
   "film": "Harika's Day",
-  "loop": 17,
+  "loop": 18,
   "loop_budget": 50,
-  "phase": "P1",
-  "lock": {
-    "loop": 17,
-    "started": "2026-12-14T02:54:58Z"
-  },
+  "phase": "P2",
+  "lock": null,
   "last_kept": {
-    "loop": 15,
+    "loop": 17,
     "score": 65,
-    "commit": "92c2a89bc17512d1b5fb2dc1c162425000d71e58"
+    "commit": "e64b38332f756595a8a34c8199da81adbb0a7f74"
   },
   "best": {
     "loop": 15,
@@ -82,6 +79,11 @@
       "loop": 15,
       "score": 65,
       "commit": "92c2a89bc17512d1b5fb2dc1c162425000d71e58"
+    },
+    {
+      "loop": 17,
+      "score": 65,
+      "commit": "e64b38332f756595a8a34c8199da81adbb0a7f74"
     }
   ],
   "needs_you_loops": [
@@ -90,6 +92,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 17: loop 16 REVERTED (64, acceptance 2: side-view STOP sign overlaps the guard's face). Re-apply state/patches/loop16_rejected.diff (cast alias map, run_eval report fixes, lineup spacing + leaning sign, bedroom set + sets/render_set.py; regenerate PNGs), then fix: sign plate clear of the face in side view; night views bluer with Harika darker and the lamp wall pool kept off the window glass. Score once. Then continue P2 per SPEC Part E (17 street crossing + school exterior) in loop 18 if time is short.",
+  "next_hint": "Loop 18: P2 per SPEC Part E: street crossing + school exterior (SCHOOL_SIGN 'Monte Video'; guard on the kerb with the STOP plate to traffic). First, if quick: run_eval G2 calls story_io.resolve_cast; render_set views/places into bedroom.json with lenses from shots.json; determinism check with cast at all tods; README: night grade, --with-check, guard profile check. See PENALTIES.md (jaw band, sill-line on lamp rings, Coco dark at night).",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
