@@ -1,16 +1,13 @@
 {
   "film": "Harika's Day",
-  "loop": 23,
+  "loop": 24,
   "loop_budget": 50,
-  "phase": "P2",
-  "lock": {
-    "loop": 23,
-    "started": "2026-12-14T06:22:29Z"
-  },
+  "phase": "P3",
+  "lock": null,
   "last_kept": {
-    "loop": 22,
-    "score": 70,
-    "commit": "d7bdde86fc483555fe01fe4cc2aedf55ea3eec9a"
+    "loop": 23,
+    "score": 69,
+    "commit": "a84d7166f7fe7ff46deffe05960a94dc90e0692f"
   },
   "best": {
     "loop": 22,
@@ -107,6 +104,11 @@
       "loop": 22,
       "score": 70,
       "commit": "d7bdde86fc483555fe01fe4cc2aedf55ea3eec9a"
+    },
+    {
+      "loop": 23,
+      "score": 69,
+      "commit": "a84d7166f7fe7ff46deffe05960a94dc90e0692f"
     }
   ],
   "needs_you_loops": [
@@ -115,6 +117,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 23: PENALTIES #1 door/bell framing (door view lens 24, floor strap in s16 frame), #2 replace the flag-like red-disc frame, #3 code leftovers (IK residuals from bone tails, coco_sit clip). Then the garden set (s25-s30) at golden hour. Check-in at loop 25.",
+  "next_hint": "Loop 24: PENALTIES #1 garden contact/cast shadows (Harika hovers in s27), #2 s28 reframe so Luna walks the wall, #3 door view composition (door face-on, bells uncropped); IK residuals against an independent target. Then full-film layout/animatic timing pass. Check-in at loop 25.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
