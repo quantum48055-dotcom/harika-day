@@ -1,0 +1,290 @@
+{
+ "_doc": "Standing poses for factory characters (chars/poses.py). Arm target / pole: [x, y, z] in units of the arm length from the shoulder, x towards the character's own side (mirrored for R); forward = -Y, up = +Z. 'mid': x measured from the body midline. 'hand_dir': aims the hand bone (wrist break). 'mitten': pataka hand, flat side facing 'normal'. Legs: half_sit_m drop, heel_x_m, knee_pole, toe_out_deg.",
+ "arms_down": {
+  "arms": {
+   "L": {
+    "target": [
+     0.24,
+     0.02,
+     -0.9
+    ],
+    "pole": [
+     0.2,
+     1.0,
+     0.0
+    ]
+   },
+   "R": {
+    "target": [
+     0.24,
+     0.02,
+     -0.9
+    ],
+    "pole": [
+     0.2,
+     1.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "hands_behind": {
+  "arms": {
+   "L": {
+    "target": [
+     0.05,
+     0.42,
+     -0.78
+    ],
+    "pole": [
+     0.8,
+     0.4,
+     0.0
+    ]
+   },
+   "R": {
+    "target": [
+     0.05,
+     0.42,
+     -0.78
+    ],
+    "pole": [
+     0.8,
+     0.4,
+     0.0
+    ]
+   }
+  }
+ },
+ "hand_raised": {
+  "arms": {
+   "L": {
+    "target": [
+     0.24,
+     0.02,
+     -0.9
+    ],
+    "pole": [
+     0.2,
+     1.0,
+     0.0
+    ]
+   },
+   "R": {
+    "target": [
+     0.22,
+     -0.12,
+     0.92
+    ],
+    "pole": [
+     1.0,
+     0.3,
+     0.0
+    ]
+   }
+  }
+ },
+ "hands_on_hips": {
+  "arms": {
+   "L": {
+    "target": [
+     0.12,
+     0.08,
+     -0.62
+    ],
+    "pole": [
+     1.0,
+     0.3,
+     0.0
+    ]
+   },
+   "R": {
+    "target": [
+     0.12,
+     0.08,
+     -0.62
+    ],
+    "pole": [
+     1.0,
+     0.3,
+     0.0
+    ]
+   }
+  }
+ },
+ "clap": {
+  "arms": {
+   "L": {
+    "target": [
+     0.15,
+     -0.55,
+     -0.15
+    ],
+    "mid": true,
+    "pole": [
+     1.0,
+     0.2,
+     -0.6
+    ],
+    "hand_dir": [
+     -0.25,
+     -0.55,
+     0.8
+    ]
+   },
+   "R": {
+    "target": [
+     0.15,
+     -0.55,
+     -0.15
+    ],
+    "mid": true,
+    "pole": [
+     1.0,
+     0.2,
+     -0.6
+    ],
+    "hand_dir": [
+     -0.25,
+     -0.55,
+     0.8
+    ]
+   }
+  },
+  "mitten": {
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "clap_open": {
+  "arms": {
+   "L": {
+    "target": [
+     0.45,
+     -0.55,
+     -0.12
+    ],
+    "mid": true,
+    "pole": [
+     1.0,
+     0.2,
+     -0.6
+    ],
+    "hand_dir": [
+     0.0,
+     -0.55,
+     0.85
+    ]
+   },
+   "R": {
+    "target": [
+     0.45,
+     -0.55,
+     -0.12
+    ],
+    "mid": true,
+    "pole": [
+     1.0,
+     0.2,
+     -0.6
+    ],
+    "hand_dir": [
+     0.0,
+     -0.55,
+     0.85
+    ]
+   }
+  },
+  "mitten": {
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "draw_reach": {
+  "arms": {
+   "L": {
+    "target": [
+     0.24,
+     0.02,
+     -0.9
+    ],
+    "pole": [
+     0.2,
+     1.0,
+     0.0
+    ]
+   },
+   "R": {
+    "target": [
+     0.02,
+     -0.72,
+     -0.55
+    ],
+    "pole": [
+     0.6,
+     0.5,
+     -0.4
+    ]
+   }
+  }
+ },
+ "adavu_stance": {
+  "arms": {
+   "L": {
+    "target": [
+     0.98,
+     -0.02,
+     0.0
+    ],
+    "pole": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "hand_dir": [
+     0.34,
+     -0.02,
+     0.94
+    ]
+   },
+   "R": {
+    "target": [
+     0.98,
+     -0.02,
+     0.0
+    ],
+    "pole": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "hand_dir": [
+     0.34,
+     -0.02,
+     0.94
+    ]
+   }
+  },
+  "mitten": {
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "half_sit_m": 0.135,
+  "heel_x_m": 0.055,
+  "knee_pole": [
+   1.0,
+   -0.3,
+   0.0
+  ],
+  "toe_out_deg": 48
+ }
+}

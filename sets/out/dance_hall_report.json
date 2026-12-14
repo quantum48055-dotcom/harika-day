@@ -16,9 +16,9 @@
         1.0
       ],
       "lens_mm": 24,
-      "tris": 103444,
-      "line_art_strokes": 226,
-      "render_s": 12.4,
+      "tris": 111904,
+      "line_art_strokes": 291,
+      "render_s": 8.7,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -36,9 +36,9 @@
         0.75
       ],
       "lens_mm": 35,
-      "tris": 103444,
-      "line_art_strokes": 244,
-      "render_s": 12.2,
+      "tris": 111904,
+      "line_art_strokes": 282,
+      "render_s": 10.7,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -56,9 +56,9 @@
         1.05
       ],
       "lens_mm": 50,
-      "tris": 103444,
-      "line_art_strokes": 180,
-      "render_s": 11.4,
+      "tris": 111904,
+      "line_art_strokes": 199,
+      "render_s": 10.6,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -76,9 +76,9 @@
         0.95
       ],
       "lens_mm": 50,
-      "tris": 103444,
+      "tris": 111904,
       "line_art_strokes": 36,
-      "render_s": 13.0,
+      "render_s": 11.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -96,9 +96,9 @@
         0.8
       ],
       "lens_mm": 24,
-      "tris": 103444,
-      "line_art_strokes": 271,
-      "render_s": 11.5,
+      "tris": 111904,
+      "line_art_strokes": 340,
+      "render_s": 10.6,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -106,29 +106,33 @@
       "label": "door and bench with the ankle bells",
       "tod": "warm_afternoon",
       "cam": [
+        3.3,
         1.0,
-        0.9,
-        1.5
+        0.95
       ],
       "target": [
-        4.8,
-        -0.8,
-        1.0
+        4.7,
+        -0.95,
+        0.6
       ],
-      "lens_mm": 35,
-      "tris": 103444,
-      "line_art_strokes": 9,
-      "render_s": 9.7,
+      "lens_mm": 28,
+      "tris": 111904,
+      "line_art_strokes": 110,
+      "render_s": 9.2,
       "lamp_on": false,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 103444,
+  "tris_max_with_cast": 111904,
   "tris_budget": 1500000,
-  "set_objects": 175,
+  "set_objects": 209,
   "key_props_line_art": [
     "beat_block",
     "beat_stick",
+    "bell",
+    "bell_slit",
+    "bell_strap",
+    "bell_tie",
     "mirror_frame"
   ],
   "text_objects": [],
@@ -146,23 +150,44 @@
         "pose": "clap",
         "hand_ik_cm": 0.0,
         "mittens": {
-          "L": [
-            0.034,
-            -0.277,
-            1.195
-          ],
-          "R": [
-            -0.034,
-            -0.277,
-            1.195
-          ]
+          "L": {
+            "centre": [
+              0.034,
+              -0.277,
+              1.195
+            ],
+            "normal": [
+              -0.968,
+              0.141,
+              -0.205
+            ],
+            "half_t": 0.0135
+          },
+          "R": {
+            "centre": [
+              -0.034,
+              -0.277,
+              1.195
+            ],
+            "normal": [
+              0.968,
+              0.141,
+              -0.205
+            ],
+            "half_t": 0.0135
+          }
         },
         "metrics": {
           "wrist_x_m": [
             0.06,
             -0.06
           ],
-          "hand_tip_gap_m": 0.085
+          "hand_tip_gap_m": 0.085,
+          "wrist_break_deg": [
+            43.2,
+            43.2
+          ],
+          "palm_gap_m": 0.039
         }
       }
     },
@@ -181,16 +206,32 @@
         "drop_m": 0.135,
         "hand_ik_cm": 0.0,
         "mittens": {
-          "L": [
-            0.526,
-            -0.027,
-            0.864
-          ],
-          "R": [
-            -0.526,
-            -0.027,
-            0.864
-          ]
+          "L": {
+            "centre": [
+              0.469,
+              -0.008,
+              0.949
+            ],
+            "normal": [
+              -0.007,
+              -1.0,
+              -0.019
+            ],
+            "half_t": 0.0139
+          },
+          "R": {
+            "centre": [
+              -0.469,
+              -0.008,
+              0.949
+            ],
+            "normal": [
+              0.007,
+              -1.0,
+              -0.019
+            ],
+            "half_t": 0.0139
+          }
         },
         "metrics": {
           "thigh_yaw_out_deg": [
@@ -207,7 +248,11 @@
             0.439,
             -0.439
           ],
-          "hand_tip_gap_m": 0.985
+          "hand_tip_gap_m": 0.915,
+          "wrist_break_deg": [
+            70.4,
+            70.4
+          ]
         }
       }
     },
@@ -228,7 +273,11 @@
             0.146,
             -0.146
           ],
-          "hand_tip_gap_m": 0.245
+          "hand_tip_gap_m": 0.245,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
         }
       }
     },
@@ -249,7 +298,11 @@
             0.217,
             -0.217
           ],
-          "hand_tip_gap_m": 0.454
+          "hand_tip_gap_m": 0.454,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
         }
       }
     },
@@ -270,7 +323,11 @@
             0.168,
             -0.168
           ],
-          "hand_tip_gap_m": 0.261
+          "hand_tip_gap_m": 0.261,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
         }
       }
     },
@@ -287,40 +344,61 @@
         "pose": "clap_open",
         "hand_ik_cm": 0.0,
         "mittens": {
-          "L": [
-            0.14,
-            -0.221,
-            0.866
-          ],
-          "R": [
-            -0.14,
-            -0.221,
-            0.866
-          ]
+          "L": {
+            "centre": [
+              0.14,
+              -0.221,
+              0.866
+            ],
+            "normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "half_t": 0.014
+          },
+          "R": {
+            "centre": [
+              -0.14,
+              -0.221,
+              0.866
+            ],
+            "normal": [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            "half_t": 0.014
+          }
         },
         "metrics": {
           "wrist_x_m": [
             0.14,
             -0.14
           ],
-          "hand_tip_gap_m": 0.281
+          "hand_tip_gap_m": 0.281,
+          "wrist_break_deg": [
+            52.3,
+            52.3
+          ],
+          "palm_gap_m": 0.252
         }
       }
     }
   },
-  "render_s_total": 70.3,
+  "render_s_total": 61.7,
   "note": "invented dance hall; mirror wall, plank floor, beating block + stick; no words, numbers or statues",
   "determinism": {
     "by_tod": {
       "warm_afternoon": {
         "runs": [
           [
-            344,
-            103444
+            378,
+            111904
           ],
           [
-            344,
-            103444
+            378,
+            111904
           ]
         ],
         "identical": true

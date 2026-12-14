@@ -1,0 +1,255 @@
+{
+  "set": "music_room",
+  "sheet": "sets/out/music_room_sheet.png",
+  "views": [
+    {
+      "label": "s20 music corner wide",
+      "tod": "warm_afternoon",
+      "cam": [
+        1.6,
+        -2.1,
+        1.5
+      ],
+      "target": [
+        -0.1,
+        1.2,
+        0.8
+      ],
+      "lens_mm": 35,
+      "tris": 38864,
+      "line_art_strokes": 152,
+      "render_s": 4.0,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s21 Harika and the tanpura",
+      "tod": "warm_afternoon",
+      "cam": [
+        0.9,
+        -0.9,
+        1.1
+      ],
+      "target": [
+        0.35,
+        1.2,
+        0.85
+      ],
+      "lens_mm": 50,
+      "tris": 38864,
+      "line_art_strokes": 118,
+      "render_s": 5.8,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s22 Luna on the sill",
+      "tod": "warm_afternoon",
+      "cam": [
+        -1.6,
+        -0.6,
+        1.25
+      ],
+      "target": [
+        -2.98,
+        0.5,
+        1.05
+      ],
+      "lens_mm": 85,
+      "tris": 38864,
+      "line_art_strokes": 32,
+      "render_s": 5.5,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s23 Coco joins in",
+      "tod": "warm_afternoon",
+      "cam": [
+        0.2,
+        -1.2,
+        0.7
+      ],
+      "target": [
+        -0.75,
+        0.6,
+        0.35
+      ],
+      "lens_mm": 50,
+      "tris": 38864,
+      "line_art_strokes": 38,
+      "render_s": 5.5,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "room from the window corner",
+      "tod": "warm_afternoon",
+      "cam": [
+        -2.7,
+        -2.3,
+        2.1
+      ],
+      "target": [
+        1.2,
+        1.4,
+        0.7
+      ],
+      "lens_mm": 22,
+      "tris": 38864,
+      "line_art_strokes": 128,
+      "render_s": 6.1,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s04 breakfast table by the window",
+      "tod": "bright_morning",
+      "cam": [
+        -0.6,
+        -2.4,
+        1.6
+      ],
+      "target": [
+        -2.3,
+        -0.8,
+        0.75
+      ],
+      "lens_mm": 35,
+      "tris": 38864,
+      "line_art_strokes": 37,
+      "render_s": 5.8,
+      "lamp_on": false,
+      "sun_patch": null
+    }
+  ],
+  "tris_max_with_cast": 38864,
+  "tris_budget": 1500000,
+  "set_objects": 134,
+  "key_props_line_art": [
+    "idli",
+    "milk_glass",
+    "plate",
+    "sruti_box",
+    "tanpura_bridge",
+    "tanpura_gourd",
+    "tanpura_head",
+    "tanpura_neck",
+    "tanpura_peg",
+    "tanpura_stand",
+    "tanpura_string",
+    "tanpura_top"
+  ],
+  "text_objects": [],
+  "cast": {
+    "harika": {
+      "tris": 4976,
+      "height_m": 1.28,
+      "pose": "clap",
+      "at": [
+        0.15,
+        1.0,
+        0.0
+      ],
+      "pose_report": {
+        "pose": "clap",
+        "hand_ik_cm": 0.0,
+        "mittens": {
+          "L": {
+            "centre": [
+              0.025,
+              -0.223,
+              0.889
+            ],
+            "normal": [
+              -0.968,
+              0.141,
+              -0.205
+            ],
+            "half_t": 0.0139
+          },
+          "R": {
+            "centre": [
+              -0.025,
+              -0.223,
+              0.889
+            ],
+            "normal": [
+              0.968,
+              0.141,
+              -0.205
+            ],
+            "half_t": 0.0139
+          }
+        },
+        "metrics": {
+          "wrist_x_m": [
+            0.047,
+            -0.047
+          ],
+          "hand_tip_gap_m": 0.067,
+          "wrist_break_deg": [
+            43.8,
+            43.8
+          ],
+          "palm_gap_m": 0.021
+        }
+      }
+    },
+    "coco": {
+      "tris": 5296,
+      "height_m": 0.6,
+      "pose": null,
+      "at": [
+        -0.75,
+        0.55,
+        0.0
+      ],
+      "pose_report": null
+    },
+    "luna": {
+      "tris": 5760,
+      "height_m": 0.42,
+      "pose": "cat_sit",
+      "at": [
+        -2.98,
+        0.5,
+        0.91
+      ],
+      "pose_report": null
+    }
+  },
+  "render_s_total": 32.8,
+  "note": "invented living room with a music corner; tanpura, sruti box, breakfast table; no words or numbers",
+  "determinism": {
+    "by_tod": {
+      "warm_afternoon": {
+        "runs": [
+          [
+            197,
+            38864
+          ],
+          [
+            197,
+            38864
+          ]
+        ],
+        "identical": true
+      },
+      "bright_morning": {
+        "runs": [
+          [
+            197,
+            38864
+          ],
+          [
+            197,
+            38864
+          ]
+        ],
+        "identical": true
+      }
+    },
+    "identical": true
+  }
+}

@@ -138,6 +138,30 @@ def build_mirror(sp, coll, props_coll, m, mirror_mat):
     return obs, y
 
 
+def bell_strap(bl, at, turn_deg, m, coll):
+    """Practice ankle bells (loop 22): a red pad, rows of gold bells (r = bl["r"]) each with a dark
+    mouth slit, and a tie cord looped at one end. Shapes only; all inked as key props."""
+    x0, y0, z0 = at
+    t = math.radians(turn_deg)
+    c, s_ = math.cos(t), math.sin(t)
+
+    def p(u, v, z):   # strap-local (u across, v along) -> room
+        return (x0 + u * c - v * s_, y0 + u * s_ + v * c, z0 + z)
+    pw, pl, r = bl["pad"][0], bl["pad"][1], bl["r"]
+    obs = [geo.box("bell_strap", (pw, pl, 0.014), p(0, 0, 0.007), m["bell_strap"], coll, rot=(0, 0, t))]
+    rows, cols = bl["rows"], bl["cols"]
+    for i in range(rows):
+        for j in range(cols):
+            u = (i - (rows - 1) / 2) * r * 2.3
+            v = (j - (cols - 1) / 2) * r * 2.4 - pl * 0.08
+            obs.append(geo.sphere("bell", r, p(u, v, 0.014 + r * 0.85), m["bells"], coll, seg=10, rings=6))
+            obs.append(geo.box("bell_slit", (r * 1.3, r * 0.22, r * 0.3), p(u, v, 0.014 + r * 1.62),
+                               m["bell_slit"], coll, rot=(0, 0, t)))
+    obs.append(geo.torus("bell_tie", 0.045, 0.006, p(0, pl / 2 + 0.04, 0.008), m["bell_tie"], coll, segments=16,
+                         ring=6))
+    return obs
+
+
 def build_furniture(sp, coll, props_coll, m, rng):
     rm = sp["room"]
     w, d = rm["w"], rm["d"]
@@ -148,13 +172,11 @@ def build_furniture(sp, coll, props_coll, m, rng):
                        m["bench"], coll))
     for yy in (b["y0"] + 0.1, b["y1"] - 0.1):
         obs.append(geo.box("bench_leg", (b["d"] - 0.06, 0.05, b["h"]), (b["x"], yy, b["h"] / 2), m["bench"], coll))
-    for k in range(2):   # a pair of bell straps (pads with rows of small bells), shapes only
-        yb = b["y0"] + 0.6 + k * 0.32
-        obs.append(geo.box("bell_strap", (0.12, 0.24, 0.015), (b["x"], yb, b["h"] + 0.033), m["bell_strap"], coll))
-        for r in range(3):
-            for c in range(5):
-                obs.append(geo.sphere("bell", 0.015, (b["x"] - 0.04 + r * 0.04, yb - 0.09 + c * 0.045, b["h"] + 0.05),
-                                      m["bells"], coll, seg=6, rings=4))
+    bl = sp["bells"]
+    for k, yb in enumerate(bl["bench_ys"]):   # a pair of bell straps on the bench (key props, inked)
+        obs += bell_strap(bl, (b["x"], yb, b["h"] + 0.025), bl["bench_turn_deg"][k], m, props_coll)
+    for x, y, turn in bl.get("floor", []):    # one pair set down on the floor by Harika (s16)
+        obs += bell_strap(bl, (x, y, 0.0), turn, m, props_coll)
     # shoe rack on the back wall with a few small pairs of sandals
     sr = sp["shoe_rack"]
     ys = -d / 2 + sr["d"] / 2 + 0.02

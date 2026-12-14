@@ -1,4 +1,4 @@
-"""Standing poses for factory characters (loop 20). Functions only, data in POSES.
+"""Standing poses for factory characters (loop 20). Functions only, data in chars/poses.json.
 
 A set sheet names a pose in its places ("pose": "clap"); add_cast calls pose_character after the
 build. Arms: each wrist goes to a target given in units of the arm's length (upper + forearm),
@@ -10,7 +10,9 @@ Loop 21: "mid": true measures the wrist target's x from the body midline (not th
 the clap keeps each wrist on its own side; "hand_dir" aims the hand bone on its own; "mitten" adds a
 flat pataka palm (fingers together, thumb tucked) bone-parented to each hand, its flat side facing
 "normal"; the half-sit turns the knees out (knee_pole), draws the heels in and turns the toes out."""
+import json
 import math
+import os
 
 import bmesh
 import bpy
@@ -20,30 +22,13 @@ from chars.rider import _aim, _rest_at, _two_bone
 
 SIDES = (("L", 1.0), ("R", -1.0))
 
-# target / pole: [x, y, z] with x towards the character's own side (mirrored for R)
-ARMS_DOWN = {"target": [0.24, 0.02, -0.9], "pole": [0.2, 1.0, 0.0]}
-POSES = {
-    "arms_down": {"arms": {"L": ARMS_DOWN, "R": ARMS_DOWN}},
-    "hands_behind": {"arms": {"L": {"target": [0.05, 0.42, -0.78], "pole": [0.8, 0.4, 0.0]},
-                              "R": {"target": [0.05, 0.42, -0.78], "pole": [0.8, 0.4, 0.0]}}},
-    "hand_raised": {"arms": {"L": ARMS_DOWN, "R": {"target": [0.22, -0.12, 0.92], "pole": [1.0, 0.3, 0.0]}}},
-    "hands_on_hips": {"arms": {"L": {"target": [0.12, 0.08, -0.62], "pole": [1.0, 0.3, 0.0]},
-                               "R": {"target": [0.12, 0.08, -0.62], "pole": [1.0, 0.3, 0.0]}}},
-    # loop 21: wrists in front of the chest, each on its own side; palms meet at the midline
-    "clap": {"arms": {s: {"target": [0.15, -0.55, -0.15], "mid": True, "pole": [1.0, 0.2, -0.6],
-                          "hand_dir": [-0.25, -0.55, 0.8]} for s in ("L", "R")},
-             "mitten": {"normal": [-1.0, 0.0, 0.0]}},
-    "clap_open": {"arms": {s: {"target": [0.45, -0.55, -0.12], "mid": True, "pole": [1.0, 0.2, -0.6],
-                               "hand_dir": [0.0, -0.55, 0.85]} for s in ("L", "R")},
-                  "mitten": {"normal": [-1.0, 0.0, 0.0]}},
-    "draw_reach": {"arms": {"L": ARMS_DOWN, "R": {"target": [0.02, -0.72, -0.55], "pole": [0.6, 0.5, -0.4]}}},
-    # adavu half-sit (aramandi): arms out in one straight line at shoulder height, flat pataka hands
-    # facing front; knees turned out to the sides, heels together, toes out, torso upright (loop 21)
-    "adavu_stance": {"arms": {"L": {"target": [0.98, -0.02, 0.0], "pole": [0.0, 1.0, 0.0]},
-                              "R": {"target": [0.98, -0.02, 0.0], "pole": [0.0, 1.0, 0.0]}},
-                     "mitten": {"normal": [0.0, -1.0, 0.0]},
-                     "half_sit_m": 0.135, "heel_x_m": 0.055, "knee_pole": [1.0, -0.3, 0.0], "toe_out_deg": 48},
-}
+POSES_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "poses.json")
+
+
+def load_poses():
+    """Pose data lives in chars/poses.json (loop 22); keys starting with "_" are notes."""
+    with open(POSES_JSON) as fh:
+        return {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
 
 
 def mirror(v, sg):
@@ -95,14 +80,53 @@ def half_sit(arm, drop, out_m, knee_pole, heel_x=None, toe_out_deg=0.0):
     return round(worst, 2)
 
 
+def pataka_mesh(bm, half, thumb_x):
+    """Pataka hand in local space (loop 22): x across the hand, y along the fingers (centre at 0),
+    z through the palm. A palm block, four straight fingers side by side with hairline splits and
+    square, slightly rounded tips (middle finger longest), and a thumb laid along the palm edge on
+    the thumb_x side (-1 / +1), so the hand reads as a hand, not a paddle."""
+    hw, hl, ht = half
+    palm_l = hl * 1.05
+    y0 = -hl
+    pieces = [((2 * hw, palm_l, 2 * ht), (0.0, y0 + palm_l / 2, 0.0), 0.0)]
+    gap = hw * 0.05
+    fw = (2 * hw - 3 * gap) / 4
+    finger_l = 2 * hl - palm_l
+    for i, frac in enumerate((0.84, 1.0, 0.95, 0.78)):   # index (thumb side) .. little finger
+        x = thumb_x * (hw - fw / 2 - i * (fw + gap))
+        fl = finger_l * frac + ht
+        pieces.append(((fw, fl, 2 * ht * 0.86), (x, y0 + palm_l - ht + fl / 2, 0.0), 0.0))
+    tl = palm_l * 0.62
+    pieces.append(((hw * 0.5, tl, 2 * ht * 0.8), (thumb_x * hw * 1.02, y0 + palm_l * 0.42, ht * 0.25),
+                   thumb_x * -0.22))
+    for size, loc, rz in pieces:
+        res = bmesh.ops.create_cube(bm, size=1.0)
+        vs = res["verts"]
+        bmesh.ops.scale(bm, vec=Vector(size), verts=vs)
+        edges = list({e for v in vs for e in v.link_edges})
+        try:
+            bmesh.ops.bevel(bm, geom=vs + edges, offset=min(size) * 0.4, offset_type="OFFSET", segments=3,
+                            profile=0.5, affect="EDGES")
+        except (TypeError, ValueError):
+            pass
+        vs = [v for v in bm.verts if not v.tag]
+        for v in vs:
+            v.tag = True
+        bmesh.ops.rotate(bm, cent=Vector((0, 0, 0)), matrix=Matrix.Rotation(rz, 3, "Z"), verts=vs)
+        bmesh.ops.translate(bm, vec=Vector(loc), verts=vs)
+    for v in bm.verts:
+        v.tag = False
+
+
 def add_mittens(ch, spec):
-    """Flat pataka palm on each hand: an ellipsoid long along the hand bone, thin along `normal`
-    (character space, mirrored for R), in the body's skin material, bone-parented to hand_X."""
+    """Pataka hand on each hand bone (loop 21 flat palm, loop 22 fingers + thumb): long along the
+    hand bone, thin along `normal` (character space, mirrored for R), in the body's skin material,
+    bone-parented to hand_X. Returns centre (armature space), unit normal and half thickness."""
     from chars.faces import parent_to_bone
     arm, body = ch["rig"], ch["body"]
     pb = arm.pose.bones
     k = ch["report"].get("scale_applied", 1.0)
-    half = spec.get("half_m", [0.04, 0.068, 0.016])   # width, length, thickness
+    half = spec.get("half_m", [0.038, 0.056, 0.014])   # width, length, thickness (loop 22: shorter)
     coll = body.users_collection[0]
     mat = body.data.materials[0] if body.data.materials else None
     out = {}
@@ -116,20 +140,30 @@ def add_mittens(ch, spec):
         centre = hd.tail + yax * spec.get("ahead_m", 0.035) * k
         me = bpy.data.meshes.new(f"mitten_{s}")
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=8, radius=1.0)
-        bmesh.ops.scale(bm, vec=Vector(half) * k, verts=bm.verts)
+        pataka_mesh(bm, [h * k for h in half], -sg)   # thumb on the -x side for L, +x for R
         bm.to_mesh(me)
         bm.free()
-        for p in me.polygons:
-            p.use_smooth = True
+        for poly in me.polygons:
+            poly.use_smooth = True
         ob = bpy.data.objects.new(f"{body.name}_mitten_{s}", me)
+        if hasattr(ob, "lineart"):   # outline only: no ink where fingers meet the palm
+            ob.lineart.usage = "NO_INTERSECTION"
         coll.objects.link(ob)
         if mat:
             ob.data.materials.append(mat)
         world = arm.matrix_world @ Matrix.Translation(centre) @ rot.to_4x4()
         parent_to_bone(ob, arm, f"hand_{s}", world)
-        out[s] = [round(v, 3) for v in centre]
+        out[s] = {"centre": [round(v, 3) for v in centre], "normal": [round(v, 3) for v in zax],
+                  "half_t": round(half[2] * k, 4)}
     return out
+
+
+def palm_gap_m(mittens):
+    """Surface-to-surface gap between the two palms along the L palm normal (0 when touching)."""
+    cl, cr = Vector(mittens["L"]["centre"]), Vector(mittens["R"]["centre"])
+    n = Vector(mittens["L"]["normal"])
+    along = abs((cr - cl).dot(n))
+    return round(max(0.0, along - mittens["L"]["half_t"] - mittens["R"]["half_t"]), 3)
 
 
 def pose_metrics(arm, spec):
@@ -152,12 +186,14 @@ def pose_metrics(arm, spec):
     wl, wr = pb["wrist_L"].tail, pb["wrist_R"].tail
     m["wrist_x_m"] = [round(wl.x, 3), round(wr.x, 3)]
     m["hand_tip_gap_m"] = round((pb["hand_L"].tail - pb["hand_R"].tail).length, 3)
+    m["wrist_break_deg"] = [round(math.degrees((pb[f"wrist_{s}"].tail - pb[f"wrist_{s}"].head).angle(
+        pb[f"hand_{s}"].tail - pb[f"hand_{s}"].head)), 1) for s, _ in SIDES]
     return m
 
 
 def pose_character(ch, name):
     """Apply a named pose to a factory character dict (rig in ch["rig"]). Returns a small report."""
-    spec = POSES[name]
+    spec = load_poses()[name]
     arm = ch["rig"]
     for p in arm.pose.bones:
         p.rotation_mode = "QUATERNION"
@@ -170,4 +206,6 @@ def pose_character(ch, name):
     if spec.get("mitten"):
         rep["mittens"] = add_mittens(ch, spec["mitten"])
     rep["metrics"] = pose_metrics(arm, spec)
+    if spec.get("mitten") and abs(spec["mitten"]["normal"][0]) > 0.5:   # palms face each other (clap)
+        rep["metrics"]["palm_gap_m"] = palm_gap_m(rep["mittens"])
     return rep

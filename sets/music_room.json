@@ -1,0 +1,315 @@
+{
+  "set": "music_room",
+  "note": "Loop 22: the living room of Harika's invented house, with its music corner, for s04 (breakfast, bright morning) and s20-s24 (music practice, warm afternoon). Room centred on the origin, facing +y. A window with a deep sill in the left (-x) wall (Luna sits there in s22), the breakfast table by it, the music corner front right: a striped floor mat with a cushion, the tanpura upright on its own little ring stand, a sruti box, a low shelf, a sofa on the right wall and framed shape drawings. Metres. Procedural only; no words, numbers, logos or religious objects.",
+  "room": {
+    "w": 6.4,
+    "d": 5.2,
+    "h": 3.0,
+    "wall_t": 0.12,
+    "tile": 0.5
+  },
+  "window": {
+    "y": 0.9,
+    "w": 1.5,
+    "z0": 0.85,
+    "z1": 2.3,
+    "frame": 0.07,
+    "sill_d": 0.42,
+    "sill_t": 0.06
+  },
+  "table": {
+    "at": [
+      -2.2,
+      -1.1
+    ],
+    "size": [
+      1.0,
+      0.7
+    ],
+    "h": 0.7
+  },
+  "chairs": [
+    [
+      -2.2,
+      -1.75,
+      0
+    ],
+    [
+      -2.2,
+      -0.45,
+      180
+    ]
+  ],
+  "mat": {
+    "at": [
+      0.2,
+      1.1
+    ],
+    "size": [
+      1.7,
+      1.2
+    ],
+    "stripes": 6
+  },
+  "cushion": {
+    "at": [
+      0.05,
+      1.05
+    ],
+    "r": 0.26
+  },
+  "tanpura": {
+    "at": [
+      0.75,
+      1.35
+    ],
+    "gourd_r": 0.19,
+    "neck_l": 0.95,
+    "neck_r": 0.03,
+    "lean_deg": 8,
+    "strings": 4
+  },
+  "sruti_box": {
+    "at": [
+      -0.45,
+      1.45
+    ],
+    "size": [
+      0.26,
+      0.14,
+      0.12
+    ]
+  },
+  "shelf": {
+    "at": [
+      1.9,
+      2.35
+    ],
+    "size": [
+      1.2,
+      0.32,
+      0.75
+    ]
+  },
+  "sofa": {
+    "at": [
+      2.75,
+      -0.6
+    ],
+    "size": [
+      0.85,
+      2.0,
+      0.42
+    ]
+  },
+  "frames": [
+    [
+      -1.0,
+      1.75,
+      "circle"
+    ],
+    [
+      0.0,
+      1.85,
+      "triangle"
+    ],
+    [
+      1.0,
+      1.75,
+      "square"
+    ]
+  ],
+  "rug": {
+    "at": [
+      1.3,
+      -0.7
+    ],
+    "size": [
+      2.0,
+      1.4
+    ]
+  },
+  "plant": {
+    "at": [
+      -2.75,
+      2.2
+    ]
+  },
+  "colors": {
+    "floor": "#E7C9A0",
+    "floor_seam": "#CFAE85",
+    "wall": "#F4DDC0",
+    "wall_low": "#E6C29A",
+    "skirting": "#A8714A",
+    "ceiling": "#FBF2E3",
+    "window_frame": "#FBF7F0",
+    "sill": "#C68B57",
+    "glass_sky": "#BFE0F2",
+    "outside_green": "#8FBF6A",
+    "table": "#A86F44",
+    "chair": "#8E5A36",
+    "plate": "#F7F3EA",
+    "idli": "#FFFDF5",
+    "glass": "#FFFFFF",
+    "milk": "#FBF8F0",
+    "mat": "#3F7F86",
+    "mat_stripe": "#F2CC8F",
+    "cushion": "#D9534F",
+    "tanpura_gourd": "#9A5A2E",
+    "tanpura_neck": "#7A4426",
+    "tanpura_top": "#E2B27A",
+    "tanpura_peg": "#4E2E1A",
+    "tanpura_string": "#F2E6C9",
+    "tanpura_stand": "#5C3A22",
+    "sruti": "#7A4A2C",
+    "sruti_grille": "#E2B27A",
+    "shelf": "#A86F44",
+    "book_a": "#5B8FC9",
+    "book_b": "#E07A5F",
+    "book_c": "#7CB37A",
+    "sofa": "#C7B8E0",
+    "sofa_cushion": "#B5A3D6",
+    "frame": "#8A5A36",
+    "frame_paper": "#FFF8EC",
+    "shape_a": "#E07A5F",
+    "shape_b": "#5B8FC9",
+    "shape_c": "#7CB37A",
+    "rug": "#E9A66B",
+    "rug_edge": "#C9473F",
+    "pot": "#C96F3F",
+    "leaf": "#5E9E4E"
+  },
+  "sheet": {
+    "note": "Loop 22 set sheet for s04 and s20-s24. Harika (home outfit) stands on the mat beside the tanpura clapping the tala (there is no sit pose yet, P4); Coco sits on the floor by the mat; Luna sits on the window sill.",
+    "views": [
+      {
+        "label": "s20 music corner wide",
+        "shot": "s20",
+        "tod": "warm_afternoon",
+        "cam": [
+          1.6,
+          -2.1,
+          1.5
+        ],
+        "target": [
+          -0.1,
+          1.2,
+          0.8
+        ]
+      },
+      {
+        "label": "s21 Harika and the tanpura",
+        "shot": "s21",
+        "tod": "warm_afternoon",
+        "cam": [
+          0.9,
+          -0.9,
+          1.1
+        ],
+        "target": [
+          0.35,
+          1.2,
+          0.85
+        ]
+      },
+      {
+        "label": "s22 Luna on the sill",
+        "shot": "s22",
+        "tod": "warm_afternoon",
+        "cam": [
+          -1.6,
+          -0.6,
+          1.25
+        ],
+        "target": [
+          -2.98,
+          0.5,
+          1.05
+        ]
+      },
+      {
+        "label": "s23 Coco joins in",
+        "shot": "s23",
+        "tod": "warm_afternoon",
+        "cam": [
+          0.2,
+          -1.2,
+          0.7
+        ],
+        "target": [
+          -0.75,
+          0.6,
+          0.35
+        ]
+      },
+      {
+        "label": "s04 breakfast table by the window",
+        "shot": "s04",
+        "tod": "bright_morning",
+        "cam": [
+          -0.6,
+          -2.4,
+          1.6
+        ],
+        "target": [
+          -2.3,
+          -0.8,
+          0.75
+        ]
+      },
+      {
+        "label": "room from the window corner",
+        "tod": "warm_afternoon",
+        "cam": [
+          -2.7,
+          -2.3,
+          2.1
+        ],
+        "target": [
+          1.2,
+          1.4,
+          0.7
+        ],
+        "lens_mm": 22
+      }
+    ],
+    "places": {
+      "harika": {
+        "at": [
+          0.15,
+          1.0,
+          0.0
+        ],
+        "turn": 0,
+        "pose": "clap"
+      },
+      "coco": {
+        "at": [
+          -0.75,
+          0.55,
+          0.0
+        ],
+        "turn": 35
+      },
+      "luna": {
+        "at": [
+          -2.98,
+          0.5,
+          0.91
+        ],
+        "turn": 30,
+        "pose": "cat_sit"
+      }
+    },
+    "outfits": {
+      "harika": "home"
+    },
+    "helmets": [],
+    "props": {},
+    "scale_ref": "harika",
+    "check_tods": [
+      "warm_afternoon",
+      "bright_morning"
+    ]
+  }
+}
