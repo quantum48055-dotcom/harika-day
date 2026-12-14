@@ -1,0 +1,139 @@
+{
+  "set": "school_exterior",
+  "sheet": "sets/out/school_exterior_sheet.png",
+  "views": [
+    {
+      "label": "s09 school front wide",
+      "tod": "bright_morning",
+      "cam": [
+        -7.5,
+        -6.5,
+        1.7
+      ],
+      "target": [
+        0.5,
+        4.5,
+        2.0
+      ],
+      "lens_mm": 28,
+      "tris": 63736,
+      "line_art_strokes": 155,
+      "render_s": 7.9,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s09 push to the sign",
+      "tod": "bright_morning",
+      "cam": [
+        -1.6,
+        -2.6,
+        1.6
+      ],
+      "target": [
+        0.0,
+        4.1,
+        2.75
+      ],
+      "lens_mm": 35,
+      "tris": 63736,
+      "line_art_strokes": 126,
+      "render_s": 9.6,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "3/4 along the road",
+      "tod": "bright_morning",
+      "cam": [
+        11.0,
+        -4.5,
+        2.2
+      ],
+      "target": [
+        -1.0,
+        5.0,
+        2.0
+      ],
+      "lens_mm": 28,
+      "tris": 63736,
+      "line_art_strokes": 143,
+      "render_s": 8.9,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "yard side, back to the gate",
+      "tod": "bright_morning",
+      "cam": [
+        3.0,
+        10.5,
+        1.6
+      ],
+      "target": [
+        -0.5,
+        3.0,
+        1.4
+      ],
+      "lens_mm": 24,
+      "tris": 63736,
+      "line_art_strokes": 190,
+      "render_s": 9.1,
+      "lamp_on": false,
+      "sun_patch": null
+    }
+  ],
+  "tris_max_with_cast": 63736,
+  "tris_budget": 1500000,
+  "set_objects": 135,
+  "key_props_line_art": [
+    "bike_hoop",
+    "door",
+    "gate_pillar",
+    "porch_roof",
+    "sign_rim"
+  ],
+  "text_objects": [
+    "school_sign_text"
+  ],
+  "cast": {
+    "harika": {
+      "tris": 4976,
+      "height_m": 1.28,
+      "pose": null,
+      "at": [
+        -1.9,
+        2.15,
+        0.12
+      ]
+    },
+    "classmate_1": {
+      "tris": 4976,
+      "height_m": 1.329,
+      "pose": null,
+      "at": [
+        0.3,
+        4.4,
+        0.0
+      ]
+    },
+    "classmate_3": {
+      "tris": 4976,
+      "height_m": 1.271,
+      "pose": null,
+      "at": [
+        1.2,
+        4.9,
+        0.0
+      ]
+    },
+    "bike": [
+      -2.6,
+      1.75,
+      0.12
+    ]
+  },
+  "render_s_total": 35.6,
+  "note": "invented school front; the only words are the gate sign (config school_sign); even toon set",
+  "determinism": null
+}

@@ -1,0 +1,44 @@
+{
+  "set": "school_exterior",
+  "note": "Loop 18: front of Harika's school (invented). Road along +X at y = 0, school compound on the +y side: wall, open gate under a sign board, two-storey block with a porch. The sign reads config.json school_sign (public_cut_school_sign when public_cut is true); no other words or logos anywhere. Procedural only, never a real place.",
+  "road_width_m": 5.0,
+  "footpath_width_m": 2.0,
+  "kerb_h": 0.12,
+  "length_m": 44.0,
+  "wall": {"h": 1.3, "t": 0.25, "gap_w": 4.2},
+  "pillar": {"w": 0.5, "h": 2.6},
+  "sign": {"w": 4.6, "h": 0.8, "t": 0.12, "z": 2.9, "text_size": 0.42, "text_depth": 0.015},
+  "gate_leaf": {"w": 1.9, "h": 1.15, "open_deg": 70},
+  "block": {"w": 22.0, "d": 7.0, "h": 7.4, "setback": 9.0, "floors": 2, "bays": 9, "parapet": 0.5},
+  "porch": {"w": 4.0, "d": 2.2, "h": 3.2, "steps": 3},
+  "bike_stand": {"x": -4.2, "hoops": 4, "pitch": 0.7},
+  "trees": [[-9.0, 6.2], [8.5, 6.6], [-15.0, 7.5], [15.5, 7.0]],
+  "beds": [[-5.5, 7.6, 3.2], [5.5, 7.6, 3.2]],
+  "colors": {
+    "road": "#9B958C", "road_line": "#EDE6D6", "footpath": "#D9CBB4", "kerb": "#C4B8A4", "grass": "#8DBA6A",
+    "wall": "#F3E3B5", "wall_cap": "#E3CFAF", "pillar": "#E9C9A0", "gate": "#3FA7A0",
+    "sign_board": "#FBF5E8", "sign_rim": "#3FA7A0", "sign_text": "#3B5A8C",
+    "block": "#F6D7C3", "block_band": "#E8B79A", "window": "#7FA8C9", "window_frame": "#FBF5E8",
+    "door": "#7A5236", "porch": "#E9C9A0", "step": "#D9CBB4", "roof_parapet": "#C46A4A",
+    "yard": "#E6D6B8", "leaf": "#5E9B4E", "trunk": "#7A5236", "flower": "#F4A93B", "hoop": "#8C8F94"
+  },
+  "sheet": {
+    "note": "Loop 18 set sheet: s09 arrival. Harika rides up to the open gate (helmet on), two classmates walk in under the sign.",
+    "views": [
+      {"label": "s09 school front wide", "shot": "s09", "tod": "bright_morning", "cam": [-7.5, -6.5, 1.7], "target": [0.5, 4.5, 2.0]},
+      {"label": "s09 push to the sign", "tod": "bright_morning", "cam": [-1.6, -2.6, 1.6], "target": [0.0, 4.1, 2.75], "lens_mm": 35},
+      {"label": "3/4 along the road", "tod": "bright_morning", "cam": [11.0, -4.5, 2.2], "target": [-1.0, 5.0, 2.0], "lens_mm": 28},
+      {"label": "yard side, back to the gate", "tod": "bright_morning", "cam": [3.0, 10.5, 1.6], "target": [-0.5, 3.0, 1.4], "lens_mm": 24}
+    ],
+    "places": {
+      "harika": {"at": [-1.9, 2.15, 0.12], "turn": 25},
+      "classmate_1": {"at": [0.3, 4.4, 0.0], "turn": 160},
+      "classmate_3": {"at": [1.2, 4.9, 0.0], "turn": 150}
+    },
+    "outfits": {"harika": "school"},
+    "helmets": ["harika"],
+    "props": {"bike": {"at": [-2.6, 1.75, 0.12], "turn": 25}},
+    "scale_ref": "harika",
+    "check_tods": ["bright_morning"]
+  }
+}

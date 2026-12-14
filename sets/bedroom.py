@@ -456,4 +456,5 @@ def build_bedroom(coll, material_fn, seed, props_coll=None, tod="dawn", seg=None
     texts = [o.name for o in obs if o.type == "FONT"]
     return {"objects": obs, "spec": sp, "lamp_light": light, "sun_patch": patch.name if patch else None,
             "key_props": sorted({o.name.split(".")[0] for o in obs if props_coll in o.users_collection}),
-            "text_objects": texts, "exposure_offset": sp.get("exposure_offset", {}).get(tod, 0.0)}
+            "text_objects": texts, "exposure_offset": sp.get("exposure_offset", {}).get(tod, 0.0),
+            "note": "walls cast no shadows (even toon set); window light painted as a flat sun patch from the key direction"}

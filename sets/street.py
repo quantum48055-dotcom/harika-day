@@ -2,6 +2,7 @@
 Road runs along +X, centred on y = 0; footpaths, low walls, painted gates, houses, pots, trees
 on both sides. Seeded so every build is identical."""
 import json
+import math
 import os
 import random
 
@@ -17,8 +18,52 @@ def load_spec():
         return json.load(fh)
 
 
-def build_street(coll, material_fn, seed):
-    """material_fn(name, hex) -> material. Returns {"objects": [...], "spec": spec}."""
+def build_crossing(sp, coll, props_coll, material_fn):
+    """Loop 18: zebra crossing across the road at crossing.x with stop lines, pictogram crossing
+    signs (blue plate, white triangle, walking-figure shapes; no words) on both kerbs and striped
+    bollards. Uses no rng, so the seeded street around it is unchanged. Signs are key props."""
+    cr = sp["crossing"]
+    m = {k: material_fn("cr_" + k, v) for k, v in cr["colors"].items()}
+    rw, fw, kh = sp["road_width_m"], sp["footpath_width_m"], sp["kerb_h"]
+    x0, obs = cr["x"], []
+    step = cr["stripe_w"] + cr["stripe_gap"]
+    for i in range(cr["stripe_n"]):
+        x = x0 + (i - (cr["stripe_n"] - 1) / 2) * step
+        obs.append(geo.box("zebra", (cr["stripe_w"], rw - 0.3, 0.012), (x, 0, 0.004), m["stripe"], coll))
+    half = cr["stripe_n"] * step / 2 + cr["stop_line_back_m"]
+    for side in (1, -1):
+        # stop line across the lane that approaches the crossing (traffic keeps left)
+        obs.append(geo.box("stop_line", (cr["stop_line_w"], rw / 2 - 0.2, 0.012),
+                           (x0 - side * half, side * (rw / 4), 0.004), m["stripe"], coll))
+        y = side * (rw / 2 + 0.35)
+        xs = x0 + side * (cr["stripe_n"] * step / 2 + 0.4)
+        ph, pt = cr["post_h"], cr["plate"]
+        obs.append(geo.cylinder("cross_sign_post", 0.04, ph, (xs, y, kh + ph / 2), m["sign_post"], props_coll,
+                                segments=10))
+        zc = kh + ph - pt / 2
+        obs.append(geo.box("cross_sign_plate", (0.03, pt, pt), (xs, y, zc), m["sign_plate"], props_coll))
+        for face in (1, -1):
+            xf = xs + face * 0.02
+            obs.append(geo.cylinder("cross_sign_tri", pt * 0.42, 0.006, (xf, y, zc - pt * 0.04), m["sign_tri"],
+                                    props_coll, rot=(math.pi / 2, 0, math.pi / 2), segments=3))
+            obs.append(geo.sphere("cross_sign_head", pt * 0.055, (xf + face * 0.006, y, zc + pt * 0.09),
+                                  m["sign_figure"], coll, seg=10, rings=6))
+            obs.append(geo.box("cross_sign_body", (0.004, pt * 0.07, pt * 0.2),
+                               (xf + face * 0.006, y, zc - pt * 0.06), m["sign_figure"], coll))
+        for j in range(cr["bollards"]):
+            xb = x0 + (j - (cr["bollards"] - 1) / 2) * 1.1 - side * 3.4
+            hb = cr["bollard_h"]
+            yb = side * (rw / 2 + 0.2)
+            obs.append(geo.cylinder("bollard", cr["bollard_r"], hb, (xb, yb, kh + hb / 2), m["bollard"], coll,
+                                    segments=10))
+            obs.append(geo.cylinder("bollard_band", cr["bollard_r"] + 0.005, 0.1, (xb, yb, kh + hb - 0.12),
+                                    m["bollard_band"], coll, segments=10))
+    return obs
+
+
+def build_street(coll, material_fn, seed, props_coll=None, tod=None, seg=None):
+    """material_fn(name, hex) -> material. props_coll (Line Art key props) and tod/seg match the
+    other set builders (loop 18). Returns {"objects", "spec", "key_props", "text_objects", ...}."""
     sp = load_spec()
     rng = random.Random(seed)
     c = sp["colors"]
@@ -80,4 +125,9 @@ def build_street(coll, material_fn, seed):
             obs.append(geo.sphere("canopy", rng.uniform(1.2, 1.7), (x, yt, th + 0.9), m["leaf"], coll,
                                   scale=(1, 1, 0.85), seg=12, rings=8))
             x += sp["tree_every_m"] * rng.uniform(0.7, 1.3)
-    return {"objects": obs, "spec": sp}
+    if sp.get("crossing"):
+        obs += build_crossing(sp, coll, props_coll or coll, material_fn)
+    return {"objects": obs, "spec": sp, "text_objects": [o.name for o in obs if o.type == "FONT"],
+            "key_props": sorted({o.name.split(".")[0] for o in obs if props_coll and props_coll in o.users_collection}),
+            "exposure_offset": 0.0,
+            "note": "invented leafy lane; zebra crossing with pictogram signs only (no words); even toon set"}

@@ -4,7 +4,9 @@ scale, one view per shot time of day, toon-shaded with Line Art on cast + key pr
 Usage (headless):
   xvfb-run -a python3 sets/render_set.py bedroom            # sets/out/bedroom_sheet.png + bedroom_report.json
   xvfb-run -a python3 sets/render_set.py bedroom --check    # build twice, compare object count + tris (no render)
-Views come from sets/<set>.json "views" (falls back to VIEWS below). Functions only, seeded."""
+  ... --with-check                                          # sheet, then the determinism check
+Views, cast places and outfits come from sets/<set>.json "sheet" (loop 18); a view naming a shot
+takes its lens from story/shots.json. Functions only, seeded."""
 import json
 import math
 import os
@@ -17,31 +19,30 @@ if ROOT not in sys.path:
 
 import bpy  # noqa: E402
 
-from chars import factory, pets  # noqa: E402
+from chars import cast, factory, pets, proxies  # noqa: E402
 from render import toon  # noqa: E402
-from sets import bedroom, geo  # noqa: E402
+from sets import bedroom, geo, school_exterior, street  # noqa: E402
 from story import story_io  # noqa: E402
 
 OUT = os.path.join(ROOT, "sets", "out")
-BUILDERS = {"bedroom": bedroom.build_bedroom}
+BUILDERS = {"bedroom": bedroom.build_bedroom, "street": street.build_street,
+            "school_exterior": school_exterior.build_school_exterior}
 
-# label, time of day, camera location, look-at target, lens (mm). One per bedroom shot beat.
-VIEWS = {
-    "bedroom": [
-        ["s01 dawn wide", "dawn", [1.3, -1.7, 1.6], [-1.2, 1.1, 0.75], 20],
-        ["s02 dawn bed", "dawn", [0.1, -0.55, 1.05], [-1.35, 1.25, 0.6], 24],
-        ["s03 bright morning", "bright_morning", [1.25, -1.6, 1.35], [-1.0, 0.9, 0.8], 20],
-        ["reverse: door, wardrobe, desk", "bright_morning", [-1.7, 1.2, 1.5], [1.2, -0.4, 0.8], 20],
-        ["s31 night, lamp on", "blue_night", [0.25, -0.75, 1.15], [-1.4, 1.0, 0.65], 24],
-        ["s32 night wide", "blue_night", [1.3, -1.7, 1.6], [-1.2, 1.1, 0.75], 20],
-    ]
-}
+CHECK_TODS = ["dawn", "bright_morning", "blue_night"]
 
-# where the cast stands for scale: name -> (x, y, z, turn_deg, pose)
-PLACES = {
-    "bedroom": {"harika": (0.55, 0.35, 0.0, 30, None), "coco": (-0.05, 0.85, 0.0, -70, None),
-                "luna": (-0.95, 1.38, 0.505, 80, "cat_sit")},
-}
+
+def sheet_spec(set_name):
+    """Views + cast places from sets/<set>.json "sheet" (loop 18). A view naming a shot takes the
+    lens from story/shots.json so the sheet frames like the film; others carry lens_mm."""
+    with open(os.path.join(ROOT, "sets", f"{set_name}.json")) as fh:
+        sh = json.load(fh)["sheet"]
+    lens = {s["id"]: s["camera"]["lens_mm"] for s in story_io.shots()}
+    views = [[v["label"], v["tod"], v["cam"], v["target"], lens[v["shot"]] if v.get("shot") else v["lens_mm"]]
+             for v in sh["views"]]
+    places = {n: (*p["at"], p.get("turn", 0), p.get("pose")) for n, p in sh["places"].items()}
+    return {"views": views, "places": places, "outfits": sh.get("outfits", {}), "helmets": sh.get("helmets", []),
+            "props": sh.get("props", {}),
+            "scale_ref": sh.get("scale_ref", "harika"), "check_tods": sh.get("check_tods", CHECK_TODS)}
 
 
 def reset():
@@ -73,9 +74,23 @@ def place(new_objects, loc, turn_deg, name):
     return root
 
 
-def add_cast(set_name, cast_coll, mat_fn, outfit_by_cast):
+def add_props(props, cast_coll, mat_fn, palette):
+    """Sheet props placed for scale (loop 18): the bike, fitted like s06 (shots/layout.json)."""
+    out = {}
+    if "bike" in props:
+        with open(os.path.join(ROOT, "shots", "layout.json")) as fh:
+            lay = json.load(fh)["s06"]
+        b = proxies.bike(cast_coll, mat_fn, palette, seat=tuple(lay["bike_seat"]), bar=tuple(lay["bike_bar"]),
+                         crank_len=lay.get("crank_len", 0.12))
+        b["root"].location = props["bike"]["at"]
+        b["root"].rotation_euler.z = math.radians(props["bike"].get("turn", 0))
+        out["bike"] = props["bike"]["at"]
+    return out
+
+
+def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
     reports = {}
-    for name, (x, y, z, turn, pose) in PLACES[set_name].items():
+    for name, (x, y, z, turn, pose) in places.items():
         before = set(bpy.data.objects)
         if name in ("coco", "luna"):
             ch = pets.build_pet(name, cast_coll, mat_fn)
@@ -83,7 +98,11 @@ def add_cast(set_name, cast_coll, mat_fn, outfit_by_cast):
                 clip = pets.load_clip(pose)
                 pets.pose_pet(ch, pets.sample_clip(clip, clip["keys"][-1]["t"]))
         else:
-            ch = factory.build_character(name, cast_coll, mat_fn, outfit=outfit_by_cast.get(name))
+            ch = factory.build_character(name, cast_coll, mat_fn, outfit=outfit_by_cast.get(name),
+                                         helmet=name in helmets)
+            props = factory.load_skeleton(name).get("props", {})
+            if props.get("stop_sign"):  # the crossing guard carries the STOP plate (chars/cast.py)
+                ch["report"]["stop_sign"] = cast.build_stop_sign(ch, props["stop_sign"], mat_fn, cast_coll)
         new = [o for o in bpy.data.objects if o not in before]
         place(new, (x, y, z), turn, name)
         reports[name] = {"tris": ch["report"].get("tris"), "height_m": ch["report"].get("height_m"),
@@ -109,10 +128,13 @@ def build(set_name, tod, with_cast=True):
     mat_fn = mat_factory(style, seg)
     info = BUILDERS[set_name](set_coll, mat_fn, cfg["seed"], props_coll=cast_coll, tod=tod, seg=seg)
     scene.view_settings.exposure += info.get("exposure_offset", 0.0)
-    cast = add_cast(set_name, cast_coll, mat_fn, {"harika": "home"}) if with_cast else {}
+    spec = sheet_spec(set_name)
+    placed = add_cast(spec["places"], cast_coll, mat_fn, spec["outfits"], spec["helmets"]) if with_cast else {}
+    if with_cast:
+        placed.update(add_props(spec["props"], cast_coll, mat_fn, style["palette"]))
     toon.sky_world(scene, seg)
     toon.key_light(scene, scene.collection, seg)
-    return scene, set_coll, cast_coll, info, cast
+    return scene, set_coll, cast_coll, info, placed
 
 
 def aim_camera(scene, loc, target, lens):
@@ -126,34 +148,39 @@ def aim_camera(scene, loc, target, lens):
 
 
 def check(set_name):
-    """Seeded build twice (set only): identical object count and tris."""
-    out = []
-    for _ in range(2):
-        scene, set_coll, _cc, info, _c = build(set_name, "dawn", with_cast=False)
-        dg = bpy.context.evaluated_depsgraph_get()
-        out.append((len(info["objects"]), geo.tri_count(list(scene.objects), dg)))
-    return {"runs": out, "identical": out[0] == out[1]}
+    """Seeded build twice per checked time of day, set + cast (loop 18: was dawn, set only):
+    identical scene object count and tris."""
+    by_tod = {}
+    for tod in sheet_spec(set_name)["check_tods"]:
+        out = []
+        for _ in range(2):
+            scene, _sc, _cc, info, _c = build(set_name, tod, with_cast=True)
+            dg = bpy.context.evaluated_depsgraph_get()
+            out.append((len(scene.objects), geo.tri_count(list(scene.objects), dg)))
+        by_tod[tod] = {"runs": out, "identical": out[0] == out[1]}
+    return {"by_tod": by_tod, "identical": all(v["identical"] for v in by_tod.values())}
 
 
 def sheet(set_name):
     from PIL import Image, ImageDraw
     os.makedirs(OUT, exist_ok=True)
     style = story_io.load("style.json")
-    views = VIEWS[set_name]
+    spec = sheet_spec(set_name)
+    views = spec["views"]
     by_tod = {}
     for v in views:
         by_tod.setdefault(v[1], []).append(v)
     frames, rep_views, tris_max, info_last, cast_last = {}, [], 0, None, None
     t_render = 0.0
     for tod, vs in by_tod.items():
-        scene, set_coll, cast_coll, info, cast = build(set_name, tod)
+        scene, set_coll, cast_coll, info, placed = build(set_name, tod)
         dg = bpy.context.evaluated_depsgraph_get()
         tris = geo.tri_count(list(scene.objects), dg)
         tris_max = max(tris_max, tris)
-        info_last, cast_last = info, cast
+        info_last, cast_last = info, placed
         for label, _tod, loc, target, lens in vs:
             cam = aim_camera(scene, loc, target, lens)
-            dist = math.dist(loc, PLACES[set_name]["harika"][:3])
+            dist = math.dist(loc, spec["places"][spec["scale_ref"]][:3])
             la = toon.line_art(scene, cast_coll, cam, style, style["render"]["preview_res"][1] / 1080, dist)
             path = os.path.join(OUT, f"_{set_name}_{len(frames)}.png")
             scene.render.filepath = path
@@ -165,7 +192,7 @@ def sheet(set_name):
             frames[label] = path
             rep_views.append({"label": label, "tod": tod, "cam": loc, "target": target, "lens_mm": lens,
                               "tris": tris, "line_art_strokes": strokes, "render_s": round(secs, 1),
-                              "lamp_on": info["lamp_light"] is not None, "sun_patch": info["sun_patch"]})
+                              "lamp_on": info.get("lamp_light") is not None, "sun_patch": info.get("sun_patch")})
             bpy.data.objects.remove(la)
             bpy.data.objects.remove(cam)
     w, h = style["render"]["preview_res"]
@@ -184,7 +211,7 @@ def sheet(set_name):
            "tris_max_with_cast": tris_max, "tris_budget": 1500000, "set_objects": len(info_last["objects"]),
            "key_props_line_art": info_last["key_props"], "text_objects": info_last["text_objects"],
            "cast": cast_last, "render_s_total": round(t_render, 1),
-           "note": "walls cast no shadows (even toon set); window light painted as a flat sun patch from the key direction"}
+           "note": info_last.get("note", "")}
     return rep
 
 

@@ -15,10 +15,10 @@
         1.1,
         0.75
       ],
-      "lens_mm": 20,
+      "lens_mm": 24,
       "tris": 38106,
-      "line_art_strokes": 110,
-      "render_s": 4.1,
+      "line_art_strokes": 104,
+      "render_s": 4.6,
       "lamp_on": false,
       "sun_patch": "sunpatch_wall"
     },
@@ -26,19 +26,19 @@
       "label": "s02 dawn bed",
       "tod": "dawn",
       "cam": [
-        0.1,
-        -0.55,
-        1.05
+        1.0,
+        -1.6,
+        1.15
       ],
       "target": [
-        -1.35,
+        -1.25,
         1.25,
         0.6
       ],
-      "lens_mm": 24,
+      "lens_mm": 50,
       "tris": 38106,
-      "line_art_strokes": 50,
-      "render_s": 5.9,
+      "line_art_strokes": 69,
+      "render_s": 8.2,
       "lamp_on": false,
       "sun_patch": "sunpatch_wall"
     },
@@ -51,14 +51,14 @@
         1.35
       ],
       "target": [
-        -1.0,
+        -0.7,
         0.9,
         0.8
       ],
-      "lens_mm": 20,
+      "lens_mm": 35,
       "tris": 38106,
-      "line_art_strokes": 133,
-      "render_s": 6.4,
+      "line_art_strokes": 125,
+      "render_s": 8.4,
       "lamp_on": false,
       "sun_patch": "sunpatch_floor"
     },
@@ -78,7 +78,7 @@
       "lens_mm": 20,
       "tris": 38106,
       "line_art_strokes": 70,
-      "render_s": 6.0,
+      "render_s": 8.0,
       "lamp_on": false,
       "sun_patch": "sunpatch_floor"
     },
@@ -86,19 +86,19 @@
       "label": "s31 night, lamp on",
       "tod": "blue_night",
       "cam": [
-        0.25,
-        -0.75,
-        1.15
+        1.0,
+        -1.6,
+        1.25
       ],
       "target": [
-        -1.4,
-        1.0,
-        0.65
+        -1.2,
+        1.1,
+        0.6
       ],
-      "lens_mm": 24,
+      "lens_mm": 50,
       "tris": 38284,
-      "line_art_strokes": 51,
-      "render_s": 6.1,
+      "line_art_strokes": 69,
+      "render_s": 8.6,
       "lamp_on": true,
       "sun_patch": null
     },
@@ -111,14 +111,14 @@
         1.6
       ],
       "target": [
-        -1.2,
-        1.1,
+        -1.0,
+        1.0,
         0.75
       ],
-      "lens_mm": 20,
+      "lens_mm": 35,
       "tris": 38284,
-      "line_art_strokes": 110,
-      "render_s": 6.5,
+      "line_art_strokes": 103,
+      "render_s": 9.0,
       "lamp_on": true,
       "sun_patch": null
     }
@@ -169,19 +169,51 @@
       ]
     }
   },
-  "render_s_total": 35.2,
+  "render_s_total": 46.8,
   "note": "walls cast no shadows (even toon set); window light painted as a flat sun patch from the key direction",
   "determinism": {
-    "runs": [
-      [
-        179,
-        5766
-      ],
-      [
-        179,
-        5766
-      ]
-    ],
+    "by_tod": {
+      "dawn": {
+        "runs": [
+          [
+            240,
+            38106
+          ],
+          [
+            240,
+            38106
+          ]
+        ],
+        "identical": true
+      },
+      "bright_morning": {
+        "runs": [
+          [
+            240,
+            38106
+          ],
+          [
+            240,
+            38106
+          ]
+        ],
+        "identical": true
+      },
+      "blue_night": {
+        "runs": [
+          [
+            246,
+            38284
+          ],
+          [
+            246,
+            38284
+          ]
+        ],
+        "identical": true
+      }
+    },
     "identical": true
-  }
+  },
+  "determinism_note": "from the --with-check run this loop (views changed after, set + cast unchanged)"
 }

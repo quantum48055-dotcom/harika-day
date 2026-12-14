@@ -2,8 +2,8 @@
   "shots": {
     "s06": {
       "eevee_samples": 8,
-      "tris": 48594,
-      "preview_render_s": 265.0,
+      "tris": 49674,
+      "preview_render_s": 268.3,
       "frames_rendered": 40,
       "res": [
         480,
@@ -14,6 +14,6 @@
     }
   },
   "eevee_samples": 8,
-  "max_tris": 48594,
-  "preview_render_s": 265.0
+  "max_tris": 49674,
+  "preview_render_s": 268.3
 }

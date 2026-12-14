@@ -12,6 +12,10 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from story import story_io  # noqa: E402  (loop 18: shared cast-name lookup)
 FILM_S = 300.0
 FILM_TOL_S = 2.0
 MAX_SAMPLES = 32
@@ -117,6 +121,7 @@ def gate_g2():
     ok = abs(total - FILM_S) <= FILM_TOL_S
     notes.append(f"film {total:.1f}s, {len(shots)} shots")
     t = 0.0
+    alias = story_io.cast_alias()
     for s in shots:
         missing = [k for k in REQUIRED_SHOT_KEYS if s.get(k) in (None, "", [], {})]
         if missing:
@@ -129,13 +134,11 @@ def gate_g2():
         if s.get("set") not in KNOWN_SETS:
             ok = False
             notes.append(f"{s.get('id', '?')} unknown set {s.get('set')}")
-        # loop 16: every cast name resolves (cast_alias in shots.json) to a factory skeleton
-        alias = {k: v for k, v in load_json("story/shots.json").get("cast_alias", {}).items() if k != "note"}
-        for c in s.get("cast", []):
-            for m in alias.get(c, [c]):
-                if not os.path.exists(rel(f"chars/skeletons/{m}.json")):
-                    ok = False
-                    notes.append(f"{s.get('id', '?')} cast {c} -> {m} has no skeleton")
+        # every cast name resolves (story_io.resolve_cast, cast_alias read once) to a factory skeleton
+        for m in story_io.resolve_cast(s.get("cast", []), alias):
+            if not os.path.exists(rel(f"chars/skeletons/{m}.json")):
+                ok = False
+                notes.append(f"{s.get('id', '?')} cast {m} has no skeleton")
     if os.path.exists(rel("story/narration.json")):
         doc = narration_doc()
         lines = doc["lines"]

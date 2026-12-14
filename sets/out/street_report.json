@@ -1,0 +1,135 @@
+{
+  "set": "street",
+  "sheet": "sets/out/street_sheet.png",
+  "views": [
+    {
+      "label": "s08 crossing wide",
+      "tod": "bright_morning",
+      "cam": [
+        38.2,
+        4.6,
+        1.5
+      ],
+      "target": [
+        45.0,
+        0.3,
+        0.8
+      ],
+      "lens_mm": 35,
+      "tris": 67772,
+      "line_art_strokes": 202,
+      "render_s": 4.6,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s08 Harika at the kerb",
+      "tod": "bright_morning",
+      "cam": [
+        42.0,
+        -1.2,
+        1.25
+      ],
+      "target": [
+        45.2,
+        1.9,
+        0.75
+      ],
+      "lens_mm": 35,
+      "tris": 67772,
+      "line_art_strokes": 137,
+      "render_s": 7.5,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "crossing from across the road",
+      "tod": "bright_morning",
+      "cam": [
+        51.5,
+        -4.8,
+        1.7
+      ],
+      "target": [
+        45.0,
+        0.6,
+        0.7
+      ],
+      "lens_mm": 28,
+      "tris": 67772,
+      "line_art_strokes": 183,
+      "render_s": 8.8,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s06 street (unchanged ride)",
+      "tod": "bright_morning",
+      "cam": [
+        10.0,
+        -2.0,
+        1.4
+      ],
+      "target": [
+        13.0,
+        2.0,
+        0.8
+      ],
+      "lens_mm": 28,
+      "tris": 67772,
+      "line_art_strokes": 0,
+      "render_s": 10.2,
+      "lamp_on": false,
+      "sun_patch": null
+    }
+  ],
+  "tris_max_with_cast": 67772,
+  "tris_budget": 1500000,
+  "set_objects": 377,
+  "key_props_line_art": [
+    "cross_sign_plate",
+    "cross_sign_post",
+    "cross_sign_tri"
+  ],
+  "text_objects": [],
+  "cast": {
+    "harika": {
+      "tris": 4976,
+      "height_m": 1.28,
+      "pose": null,
+      "at": [
+        44.25,
+        3.55,
+        0.12
+      ]
+    },
+    "coco": {
+      "tris": 5296,
+      "height_m": 0.6,
+      "pose": null,
+      "at": [
+        42.9,
+        3.9,
+        0.12
+      ]
+    },
+    "guard": {
+      "tris": 5232,
+      "height_m": 1.7,
+      "pose": null,
+      "at": [
+        45.6,
+        -2.95,
+        0.12
+      ]
+    },
+    "bike": [
+      44.0,
+      3.0,
+      0.12
+    ]
+  },
+  "render_s_total": 31.1,
+  "note": "invented leafy lane; zebra crossing with pictogram signs only (no words); even toon set",
+  "determinism": null
+}

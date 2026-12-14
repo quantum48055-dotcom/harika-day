@@ -6,10 +6,18 @@
   "road_width_m": 5.0,
   "footpath_width_m": 2.0,
   "kerb_h": 0.12,
-  "wall": {"h": 0.9, "t": 0.22},
+  "wall": {
+    "h": 0.9,
+    "t": 0.22
+  },
   "plot_m": 7.5,
   "gate_w": 1.5,
-  "house": {"depth": 6.0, "h_min": 3.2, "h_max": 5.4, "setback": 4.0},
+  "house": {
+    "depth": 6.0,
+    "h_min": 3.2,
+    "h_max": 5.4,
+    "setback": 4.0
+  },
   "pot_every_m": 2.5,
   "tree_every_m": 10.0,
   "colors": {
@@ -19,13 +27,159 @@
     "kerb": "#C4B8A4",
     "wall": "#F4E6D0",
     "wall_cap": "#E3CFAF",
-    "gate_choices": ["#3FA7A0", "#E07A5F", "#7F95D1", "#F2CC8F", "#81B29A"],
-    "house_choices": ["#F4E6D0", "#F6D7C3", "#E8EFE4", "#F3E3B5", "#DDE7F0"],
+    "gate_choices": [
+      "#3FA7A0",
+      "#E07A5F",
+      "#7F95D1",
+      "#F2CC8F",
+      "#81B29A"
+    ],
+    "house_choices": [
+      "#F4E6D0",
+      "#F6D7C3",
+      "#E8EFE4",
+      "#F3E3B5",
+      "#DDE7F0"
+    ],
     "roof": "#C46A4A",
     "pot": "#C97B4A",
     "flower": "#F4A93B",
     "leaf": "#5E9B4E",
     "trunk": "#7A5236",
     "grass": "#8DBA6A"
+  },
+  "crossing": {
+    "note": "Loop 18: zebra crossing for s08 (well past s06's ride, x 0-25, so s06 is unchanged). Signs are pictograms only, no words.",
+    "x": 45.0,
+    "stripe_w": 0.5,
+    "stripe_gap": 0.5,
+    "stripe_n": 4,
+    "stop_line_back_m": 1.6,
+    "stop_line_w": 0.3,
+    "post_h": 2.2,
+    "plate": 0.55,
+    "bollards": 3,
+    "bollard_h": 0.7,
+    "bollard_r": 0.08,
+    "colors": {
+      "stripe": "#F7F2E6",
+      "sign_post": "#8C8F94",
+      "sign_plate": "#3E7CC0",
+      "sign_tri": "#F7F2E6",
+      "sign_figure": "#3B2F2A",
+      "bollard": "#F2CC8F",
+      "bollard_band": "#E07A5F"
+    }
+  },
+  "sheet": {
+    "note": "Loop 18 set sheet: the crossing (s05-s08 street shots). Harika in school uniform + helmet waits on the footpath with her bike at the kerb, the guard on the opposite kerb holds the plate to traffic, Coco sits back on the footpath.",
+    "views": [
+      {
+        "label": "s08 crossing wide",
+        "shot": "s08",
+        "tod": "bright_morning",
+        "cam": [
+          38.2,
+          4.6,
+          1.5
+        ],
+        "target": [
+          45.0,
+          0.3,
+          0.8
+        ]
+      },
+      {
+        "label": "s08 Harika at the kerb",
+        "tod": "bright_morning",
+        "cam": [
+          42.0,
+          -1.2,
+          1.25
+        ],
+        "target": [
+          45.2,
+          1.9,
+          0.75
+        ],
+        "lens_mm": 35
+      },
+      {
+        "label": "crossing from across the road",
+        "tod": "bright_morning",
+        "cam": [
+          51.5,
+          -4.8,
+          1.7
+        ],
+        "target": [
+          45.0,
+          0.6,
+          0.7
+        ],
+        "lens_mm": 28
+      },
+      {
+        "label": "s06 street (unchanged ride)",
+        "shot": "s06",
+        "tod": "bright_morning",
+        "cam": [
+          10.0,
+          -2.0,
+          1.4
+        ],
+        "target": [
+          13.0,
+          2.0,
+          0.8
+        ]
+      }
+    ],
+    "places": {
+      "harika": {
+        "at": [
+          44.25,
+          3.55,
+          0.12
+        ],
+        "turn": -15
+      },
+      "coco": {
+        "at": [
+          42.9,
+          3.9,
+          0.12
+        ],
+        "turn": -20
+      },
+      "guard": {
+        "at": [
+          45.6,
+          -2.95,
+          0.12
+        ],
+        "turn": 120
+      }
+    },
+    "outfits": {
+      "harika": "school"
+    },
+    "helmets": [
+      "harika"
+    ],
+    "props": {
+      "bike": {
+        "at": [
+          44.0,
+          3.0,
+          0.12
+        ],
+        "turn": 0
+      }
+    },
+    "scale_ref": "harika",
+    "check_tods": [
+      "bright_morning"
+    ]
   }
 }
