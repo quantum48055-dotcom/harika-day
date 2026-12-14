@@ -46,5 +46,5 @@ Full list: state/PENALTIES.md.
 
 ## Decide
 Gates pass, 66 > last_kept 65 and all acceptance checks pass → **KEEP**. New best (loop 18).
-Next: loop 19 per SPEC Part E is the dance hall + mirror (classroom was loop 18's slot in Part E but sets
-moved one loop; classroom first if the Teacher prefers story order).
+Next: loop 19 = classroom (SPEC Part E sets run one loop late: 19 classroom, 20 dance hall + mirror, 21 music
+room + garden, 22 props + lighting), with the two quick crossing fixes (sign plate, drop Coco from s08) first.

@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 18,
+  "loop": 19,
   "loop_budget": 50,
   "phase": "P2",
-  "lock": {
-    "loop": 18,
-    "set_at": "2026-12-14T03:10:31Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 17,
-    "score": 65,
-    "commit": "e64b38332f756595a8a34c8199da81adbb0a7f74"
+    "loop": 18,
+    "score": 66,
+    "commit": "94f2cfcfaa06598a77fd89a2cf89671c7c62c734"
   },
   "best": {
-    "loop": 15,
-    "score": 65,
-    "commit": "92c2a89bc17512d1b5fb2dc1c162425000d71e58"
+    "loop": 18,
+    "score": 66,
+    "commit": "94f2cfcfaa06598a77fd89a2cf89671c7c62c734"
   },
   "kept_commits": [
     {
@@ -87,6 +84,11 @@
       "loop": 17,
       "score": 65,
       "commit": "e64b38332f756595a8a34c8199da81adbb0a7f74"
+    },
+    {
+      "loop": 18,
+      "score": 66,
+      "commit": "94f2cfcfaa06598a77fd89a2cf89671c7c62c734"
     }
   ],
   "needs_you_loops": [
@@ -95,6 +97,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 18: P2 per SPEC Part E: street crossing + school exterior (SCHOOL_SIGN 'Monte Video'; guard on the kerb with the STOP plate to traffic). First, if quick: run_eval G2 calls story_io.resolve_cast; render_set views/places into bedroom.json with lenses from shots.json; determinism check with cast at all tods; README: night grade, --with-check, guard profile check. See PENALTIES.md (jaw band, sill-line on lamp rings, Coco dark at night).",
+  "next_hint": "Loop 19: P2 classroom (s10-s14: desks, board with a shapes chart, art corner; teacher + classmates for scale) as a sheet via render_set.py (add a 'sheet' block). First, quick: crossing sign plate in front of the post (figure visible), drop Coco from the street sheet (s08 cast is Harika + guard), determinism note written by code. See PENALTIES.md.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
