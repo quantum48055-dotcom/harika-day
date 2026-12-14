@@ -49,7 +49,7 @@
     "grass": "#8DBA6A"
   },
   "crossing": {
-    "note": "Loop 18: zebra crossing for s08 (well past s06's ride, x 0-25, so s06 is unchanged). Signs are pictograms only, no words.",
+    "note": "Loop 18: zebra crossing for s08 (well past s06's ride, x 0-25, so s06 is unchanged). Signs are pictograms only, no words. Loop 19: plate 0.1 m thick (post 0.08 m across) and the post ends 0.02 m under the plate top, so the triangle and figure sit clear of the post on both faces.",
     "x": 45.0,
     "stripe_w": 0.5,
     "stripe_gap": 0.5,
@@ -58,6 +58,9 @@
     "stop_line_w": 0.3,
     "post_h": 2.2,
     "plate": 0.55,
+    "plate_t": 0.1,
+    "post_r": 0.04,
+    "post_top_below_m": 0.02,
     "bollards": 3,
     "bollard_h": 0.7,
     "bollard_r": 0.08,
@@ -72,7 +75,7 @@
     }
   },
   "sheet": {
-    "note": "Loop 18 set sheet: the crossing (s05-s08 street shots). Harika in school uniform + helmet waits on the footpath with her bike at the kerb, the guard on the opposite kerb holds the plate to traffic, Coco sits back on the footpath.",
+    "note": "Loop 18 set sheet: the crossing (s05-s08 street shots). Harika in school uniform + helmet waits on the footpath with her bike at the kerb, the guard on the opposite kerb holds the plate to traffic. Loop 19: Coco left out, since s07 sends him home and the s08 cast is harika + crossing_guard.",
     "views": [
       {
         "label": "s08 crossing wide",
@@ -143,14 +146,6 @@
           0.12
         ],
         "turn": -15
-      },
-      "coco": {
-        "at": [
-          42.9,
-          3.9,
-          0.12
-        ],
-        "turn": -20
       },
       "guard": {
         "at": [

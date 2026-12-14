@@ -1,0 +1,53 @@
+{
+  "set": "classroom",
+  "note": "Loop 19: Harika's classroom at the invented school (s10-s14). Room centred on the origin: the board wall is at +y (the class faces +y), windows in the left (-x) wall, door in the right (+x) wall, art corner at the back right. Metres. Procedural only; no words, numbers or logos anywhere (the shape chart and board carry shapes only).",
+  "room": {"w": 9.0, "d": 8.0, "h": 3.2, "wall_t": 0.12, "wainscot_h": 1.0},
+  "windows": {"ys": [-2.5, 0.0, 2.5], "w": 1.6, "z0": 0.9, "z1": 2.4, "frame": 0.07},
+  "door": {"y0": -1.5, "y1": -0.55, "h": 2.15},
+  "board": {"x": -0.7, "w": 3.0, "h": 1.15, "z": 1.6, "frame": 0.06},
+  "chart": {"x": 1.85, "w": 0.95, "h": 1.15, "z": 1.6},
+  "desks": {"cols": [-2.4, -0.4, 1.6], "rows": [1.0, -0.6, -2.2], "w": 1.1, "d": 0.55, "top_z": 0.6,
+            "chair_seat_z": 0.34, "harika_desk": [1, 1]},
+  "teacher_desk": {"x": 3.25, "y": 2.55, "w": 1.4, "d": 0.7, "top_z": 0.76},
+  "art_corner": {"table": [3.0, -2.9, 1.5, 0.8, 0.58], "easel": [3.95, -1.75, -75], "shelf": [0.8, 4.3, 0.85],
+                 "bins": 6},
+  "pinned": [{"x": -3.4, "z": 1.7, "d": "sun"}, {"x": -2.6, "z": 1.55, "d": "house"},
+             {"x": -1.8, "z": 1.75, "d": "flower"}, {"x": -1.0, "z": 1.55, "d": "sun"},
+             {"x": -0.2, "z": 1.72, "d": "house"}],
+  "colors": {
+    "floor": "#D9C2A0", "floor_seam": "#C7AE8B", "wall": "#E8EFE4", "wall_low": "#CFE0CF", "skirting": "#B9CDB8",
+    "ceiling": "#F6F4EC", "ceiling_panel": "#FFFCF2", "window_frame": "#FBF7F0", "glass_sky": "#BFE0F2",
+    "board": "#3F6B5A", "board_frame": "#B07A52", "chalk": "#F2F0E6",
+    "chart_paper": "#FBF5E8", "chart_rim": "#3FA7A0", "shape_circle": "#E07A5F", "shape_square": "#5B8FC9",
+    "shape_triangle": "#F2CC8F", "shape_rect": "#7CB37A",
+    "desk_top": "#E9C9A0", "desk_leg": "#8C8F94", "chair": "#3FA7A0", "teacher_desk": "#B07A52",
+    "paper": "#FBF7F0", "sketch_cover": "#E8B7A8", "pencil_cup": "#F4A93B",
+    "pencil_a": "#E07A5F", "pencil_b": "#5B8FC9", "pencil_c": "#7CB37A", "pencil_d": "#F2CC8F",
+    "easel": "#B07A52", "bin_a": "#E07A5F", "bin_b": "#F2CC8F", "bin_c": "#7CB37A", "bin_d": "#5B8FC9",
+    "plant_pot": "#C46A4A", "leaf": "#5E9B4E", "door": "#7A5236", "clock_rim": "#3FA7A0", "clock_hand": "#3B2F2A",
+    "doodle": "#3B5A8C", "outside_grass": "#8DBA6A"
+  },
+  "sheet": {
+    "note": "Loop 19 set sheet: classroom for s10-s14. Teacher by the shape chart; Harika (school uniform) standing at her desk in the middle of the class with her sketchbook open; four classmates at other desks for scale. The cast has no seated pose yet (P4), so the children stand in the aisles.",
+    "views": [
+      {"label": "s10 teacher at the shape chart", "shot": "s10", "tod": "classroom", "cam": [-1.2, -2.7, 1.35], "target": [1.3, 3.6, 1.35]},
+      {"label": "s13 class from the front corner", "shot": "s13", "tod": "classroom", "cam": [3.7, 3.5, 1.9], "target": [-0.6, -1.3, 0.75]},
+      {"label": "s11 over Harika's shoulder", "shot": "s11", "tod": "classroom", "cam": [0.75, -2.15, 1.4], "target": [-0.35, -0.6, 0.65]},
+      {"label": "art corner", "tod": "classroom", "cam": [-0.6, -2.75, 1.5], "target": [4.0, -2.5, 0.85], "lens_mm": 28},
+      {"label": "room from the back, windows left", "tod": "classroom", "cam": [3.9, -3.7, 2.3], "target": [-1.2, 2.6, 1.1], "lens_mm": 24}
+    ],
+    "places": {
+      "teacher": {"at": [1.05, 3.3, 0.0], "turn": -15},
+      "harika": {"at": [0.28, -0.85, 0.0], "turn": 195},
+      "classmate_1": {"at": [-1.45, 0.75, 0.0], "turn": 180},
+      "classmate_2": {"at": [-1.45, -2.45, 0.0], "turn": 170},
+      "classmate_3": {"at": [2.6, -0.85, 0.0], "turn": 185},
+      "classmate_4": {"at": [0.6, 0.75, 0.0], "turn": 175}
+    },
+    "outfits": {"harika": "school"},
+    "helmets": [],
+    "props": {},
+    "scale_ref": "harika",
+    "check_tods": ["classroom"]
+  }
+}

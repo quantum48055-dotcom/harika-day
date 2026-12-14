@@ -1,5 +1,5 @@
 {
-  "loop": 18,
+  "loop": 19,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 49674, preview 268.3s"
+        "samples 8, max tris 49674, preview 226.2s"
       ]
     },
     "G4": {
@@ -120,6 +120,6 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 268.3
+    "preview_render_s": 226.2
   }
 }

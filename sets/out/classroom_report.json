@@ -1,0 +1,213 @@
+{
+  "set": "classroom",
+  "sheet": "sets/out/classroom_sheet.png",
+  "views": [
+    {
+      "label": "s10 teacher at the shape chart",
+      "tod": "classroom",
+      "cam": [
+        -1.2,
+        -2.7,
+        1.35
+      ],
+      "target": [
+        1.3,
+        3.6,
+        1.35
+      ],
+      "lens_mm": 35,
+      "tris": 105846,
+      "line_art_strokes": 179,
+      "render_s": 3.6,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s13 class from the front corner",
+      "tod": "classroom",
+      "cam": [
+        3.7,
+        3.5,
+        1.9
+      ],
+      "target": [
+        -0.6,
+        -1.3,
+        0.75
+      ],
+      "lens_mm": 28,
+      "tris": 105846,
+      "line_art_strokes": 231,
+      "render_s": 5.6,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "s11 over Harika's shoulder",
+      "tod": "classroom",
+      "cam": [
+        0.75,
+        -2.15,
+        1.4
+      ],
+      "target": [
+        -0.35,
+        -0.6,
+        0.65
+      ],
+      "lens_mm": 50,
+      "tris": 105846,
+      "line_art_strokes": 86,
+      "render_s": 5.0,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "art corner",
+      "tod": "classroom",
+      "cam": [
+        -0.6,
+        -2.75,
+        1.5
+      ],
+      "target": [
+        4.0,
+        -2.5,
+        0.85
+      ],
+      "lens_mm": 28,
+      "tris": 105846,
+      "line_art_strokes": 89,
+      "render_s": 5.5,
+      "lamp_on": false,
+      "sun_patch": null
+    },
+    {
+      "label": "room from the back, windows left",
+      "tod": "classroom",
+      "cam": [
+        3.9,
+        -3.7,
+        2.3
+      ],
+      "target": [
+        -1.2,
+        2.6,
+        1.1
+      ],
+      "lens_mm": 24,
+      "tris": 105846,
+      "line_art_strokes": 226,
+      "render_s": 5.9,
+      "lamp_on": false,
+      "sun_patch": null
+    }
+  ],
+  "tris_max_with_cast": 105846,
+  "tris_budget": 1500000,
+  "set_objects": 303,
+  "key_props_line_art": [
+    "art_sketchbook_cover",
+    "art_sketchbook_doodle",
+    "art_sketchbook_page",
+    "board_frame",
+    "chart_circle",
+    "chart_paper",
+    "chart_rect",
+    "chart_rim",
+    "chart_square",
+    "chart_triangle",
+    "easel_ledge",
+    "easel_leg",
+    "easel_paper",
+    "easel_sun",
+    "harika_sketchbook_cover",
+    "harika_sketchbook_doodle",
+    "harika_sketchbook_page",
+    "pencil",
+    "pencil_cup"
+  ],
+  "text_objects": [],
+  "cast": {
+    "teacher": {
+      "tris": 5232,
+      "height_m": 1.62,
+      "pose": null,
+      "at": [
+        1.05,
+        3.3,
+        0.0
+      ]
+    },
+    "harika": {
+      "tris": 4976,
+      "height_m": 1.28,
+      "pose": null,
+      "at": [
+        0.28,
+        -0.85,
+        0.0
+      ]
+    },
+    "classmate_1": {
+      "tris": 4976,
+      "height_m": 1.329,
+      "pose": null,
+      "at": [
+        -1.45,
+        0.75,
+        0.0
+      ]
+    },
+    "classmate_2": {
+      "tris": 4976,
+      "height_m": 1.321,
+      "pose": null,
+      "at": [
+        -1.45,
+        -2.45,
+        0.0
+      ]
+    },
+    "classmate_3": {
+      "tris": 4976,
+      "height_m": 1.271,
+      "pose": null,
+      "at": [
+        2.6,
+        -0.85,
+        0.0
+      ]
+    },
+    "classmate_4": {
+      "tris": 5056,
+      "height_m": 1.24,
+      "pose": null,
+      "at": [
+        0.6,
+        0.75,
+        0.0
+      ]
+    }
+  },
+  "render_s_total": 25.7,
+  "note": "invented classroom; shapes only on the chart, board and pinned drawings; no words or numbers",
+  "determinism": {
+    "by_tod": {
+      "classroom": {
+        "runs": [
+          [
+            466,
+            105846
+          ],
+          [
+            466,
+            105846
+          ]
+        ],
+        "identical": true
+      }
+    },
+    "identical": true
+  }
+}

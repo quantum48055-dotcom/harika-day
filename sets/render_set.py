@@ -21,12 +21,12 @@ import bpy  # noqa: E402
 
 from chars import cast, factory, pets, proxies  # noqa: E402
 from render import toon  # noqa: E402
-from sets import bedroom, geo, school_exterior, street  # noqa: E402
+from sets import bedroom, classroom, geo, school_exterior, street  # noqa: E402
 from story import story_io  # noqa: E402
 
 OUT = os.path.join(ROOT, "sets", "out")
 BUILDERS = {"bedroom": bedroom.build_bedroom, "street": street.build_street,
-            "school_exterior": school_exterior.build_school_exterior}
+            "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom}
 
 CHECK_TODS = ["dawn", "bright_morning", "blue_night"]
 

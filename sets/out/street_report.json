@@ -16,9 +16,9 @@
         0.8
       ],
       "lens_mm": 35,
-      "tris": 67772,
-      "line_art_strokes": 202,
-      "render_s": 4.6,
+      "tris": 59804,
+      "line_art_strokes": 173,
+      "render_s": 3.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -36,9 +36,9 @@
         0.75
       ],
       "lens_mm": 35,
-      "tris": 67772,
-      "line_art_strokes": 137,
-      "render_s": 7.5,
+      "tris": 59804,
+      "line_art_strokes": 133,
+      "render_s": 6.5,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -56,9 +56,9 @@
         0.7
       ],
       "lens_mm": 28,
-      "tris": 67772,
-      "line_art_strokes": 183,
-      "render_s": 8.8,
+      "tris": 59804,
+      "line_art_strokes": 146,
+      "render_s": 6.2,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -76,14 +76,14 @@
         0.8
       ],
       "lens_mm": 28,
-      "tris": 67772,
+      "tris": 59804,
       "line_art_strokes": 0,
-      "render_s": 10.2,
+      "render_s": 6.0,
       "lamp_on": false,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 67772,
+  "tris_max_with_cast": 59804,
   "tris_budget": 1500000,
   "set_objects": 377,
   "key_props_line_art": [
@@ -103,16 +103,6 @@
         0.12
       ]
     },
-    "coco": {
-      "tris": 5296,
-      "height_m": 0.6,
-      "pose": null,
-      "at": [
-        42.9,
-        3.9,
-        0.12
-      ]
-    },
     "guard": {
       "tris": 5232,
       "height_m": 1.7,
@@ -129,7 +119,24 @@
       0.12
     ]
   },
-  "render_s_total": 31.1,
+  "render_s_total": 22.6,
   "note": "invented leafy lane; zebra crossing with pictogram signs only (no words); even toon set",
-  "determinism": null
+  "determinism": {
+    "by_tod": {
+      "bright_morning": {
+        "runs": [
+          [
+            473,
+            59804
+          ],
+          [
+            473,
+            59804
+          ]
+        ],
+        "identical": true
+      }
+    },
+    "identical": true
+  }
 }

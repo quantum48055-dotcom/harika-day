@@ -37,13 +37,15 @@ def build_crossing(sp, coll, props_coll, material_fn):
                            (x0 - side * half, side * (rw / 4), 0.004), m["stripe"], coll))
         y = side * (rw / 2 + 0.35)
         xs = x0 + side * (cr["stripe_n"] * step / 2 + 0.4)
-        ph, pt = cr["post_h"], cr["plate"]
-        obs.append(geo.cylinder("cross_sign_post", 0.04, ph, (xs, y, kh + ph / 2), m["sign_post"], props_coll,
-                                segments=10))
+        ph, pt, pr = cr["post_h"], cr["plate"], cr["post_r"]
+        tt = cr["plate_t"]  # loop 19: plate thicker than the post, so the post never crosses its faces
         zc = kh + ph - pt / 2
-        obs.append(geo.box("cross_sign_plate", (0.03, pt, pt), (xs, y, zc), m["sign_plate"], props_coll))
+        post_top = kh + ph - cr["post_top_below_m"]
+        obs.append(geo.cylinder("cross_sign_post", pr, post_top - kh, (xs, y, (kh + post_top) / 2), m["sign_post"],
+                                props_coll, segments=10))
+        obs.append(geo.box("cross_sign_plate", (tt, pt, pt), (xs, y, zc), m["sign_plate"], props_coll))
         for face in (1, -1):
-            xf = xs + face * 0.02
+            xf = xs + face * (tt / 2 + 0.003)
             obs.append(geo.cylinder("cross_sign_tri", pt * 0.42, 0.006, (xf, y, zc - pt * 0.04), m["sign_tri"],
                                     props_coll, rot=(math.pi / 2, 0, math.pi / 2), segments=3))
             obs.append(geo.sphere("cross_sign_head", pt * 0.055, (xf + face * 0.006, y, zc + pt * 0.09),
