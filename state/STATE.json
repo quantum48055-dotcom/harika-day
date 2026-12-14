@@ -1,12 +1,9 @@
 {
   "film": "Harika's Day",
-  "loop": 20,
+  "loop": 21,
   "loop_budget": 50,
   "phase": "P2",
-  "lock": {
-    "loop": 20,
-    "started": "2026-12-14T03:43:11Z"
-  },
+  "lock": null,
   "last_kept": {
     "loop": 19,
     "score": 66,
@@ -105,6 +102,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 20: P2 dance hall + mirror (s15-s18) as a sheet via render_set.py. First, quick: Line Art on small props (sketchbooks, pencils) goes black at distance in the classroom s13 view; thin or drop it beyond a distance. Then the code leftovers in PENALTIES.md #2 if time. See PENALTIES.md.",
+  "next_hint": "Loop 21: re-apply state/patches/loop20_rejected.diff (git apply; classroom small-prop ink fix, chars/poses.py standing poses, Harika's dance outfit, dance hall + mirror), then fix PENALTIES #1 clap pose crosses the forearms (target x ~ +0.02), #2 add a sheet view of the door + bench with ankle bells, #3 adavu half-sit knees/toes out + flat hands. Re-render classroom and dance_hall with --with-check. Score once.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }

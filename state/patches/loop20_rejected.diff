@@ -1,0 +1,881 @@
+diff --git a/chars/poses.py b/chars/poses.py
+new file mode 100644
+index 0000000..e9357de
+--- /dev/null
++++ b/chars/poses.py
+@@ -0,0 +1,86 @@
++"""Standing poses for factory characters (loop 20). Functions only, data in POSES.
++
++A set sheet names a pose in its places ("pose": "clap"); add_cast calls pose_character after the
++build. Arms: each wrist goes to a target given in units of the arm's length (upper + forearm),
++relative to the shoulder, and the elbow bends toward a pole; the hand follows the forearm.
++Legs (half_sit): the rig drops by half_sit_m and each ankle keeps its floor spot (moved out by
++feet_out_m), so the knees bend out toward the pole, as in an adavu half-sit stance.
++Character rest space: forward = -Y, up = +Z, left = +X. x in the data is mirrored for R."""
++import bpy
++from mathutils import Vector
++
++from chars.rider import _aim, _rest_at, _two_bone
++
++SIDES = (("L", 1.0), ("R", -1.0))
++
++# target / pole: [x, y, z] with x towards the character's own side (mirrored for R)
++ARMS_DOWN = {"target": [0.24, 0.02, -0.9], "pole": [0.2, 1.0, 0.0]}
++POSES = {
++    "arms_down": {"arms": {"L": ARMS_DOWN, "R": ARMS_DOWN}},
++    "hands_behind": {"arms": {"L": {"target": [0.05, 0.42, -0.78], "pole": [0.8, 0.4, 0.0]},
++                              "R": {"target": [0.05, 0.42, -0.78], "pole": [0.8, 0.4, 0.0]}}},
++    "hand_raised": {"arms": {"L": ARMS_DOWN, "R": {"target": [0.22, -0.12, 0.92], "pole": [1.0, 0.3, 0.0]}}},
++    "hands_on_hips": {"arms": {"L": {"target": [0.12, 0.08, -0.62], "pole": [1.0, 0.3, 0.0]},
++                               "R": {"target": [0.12, 0.08, -0.62], "pole": [1.0, 0.3, 0.0]}}},
++    "clap": {"arms": {"L": {"target": [-0.3, -0.62, -0.28], "pole": [1.0, 0.2, -0.6]},
++                      "R": {"target": [-0.3, -0.62, -0.28], "pole": [1.0, 0.2, -0.6]}}},
++    "draw_reach": {"arms": {"L": ARMS_DOWN, "R": {"target": [0.02, -0.72, -0.55], "pole": [0.6, 0.5, -0.4]}}},
++    # adavu half-sit (aramandi): arms out in one straight line at shoulder height, knees out
++    "adavu_stance": {"arms": {"L": {"target": [0.98, -0.02, 0.0], "pole": [0.0, 1.0, 0.0]},
++                              "R": {"target": [0.98, -0.02, 0.0], "pole": [0.0, 1.0, 0.0]}},
++                     "half_sit_m": 0.09, "feet_out_m": 0.07, "knee_pole": [1.0, -0.7, 0.0]},
++}
++
++
++def mirror(v, sg):
++    return Vector((v[0] * sg, v[1], v[2]))
++
++
++def pose_arms(arm, arms):
++    pb = arm.pose.bones
++    worst = 0.0
++    for s, sg in SIDES:
++        if s not in arms:
++            continue
++        up, fo, hd = pb[f"elbow_{s}"], pb[f"wrist_{s}"], pb[f"hand_{s}"]
++        l1, l2 = up.bone.length, fo.bone.length
++        root = up.head.copy()
++        target = root + mirror(arms[s]["target"], sg) * (l1 + l2)
++        elbow, _ok = _two_bone(root, target, l1, l2, mirror(arms[s]["pole"], sg))
++        _aim(up, root, elbow - root)
++        _aim(fo, fo.head.copy(), target - fo.head)
++        _aim(hd, fo.tail.copy(), target - fo.head)
++        worst = max(worst, (fo.tail - target).length * 100.0)
++    return round(worst, 2)
++
++
++def half_sit(arm, drop, out_m, knee_pole):
++    """Lower the rig by drop and bend the legs so each ankle stays on its floor spot (moved out)."""
++    pb = arm.pose.bones
++    rest_ankle = {s: pb[f"ankle_{s}"].tail.copy() for s, _ in SIDES}
++    arm.location.z -= drop
++    bpy.context.view_layer.update()
++    worst = 0.0
++    for s, sg in SIDES:
++        th, sh, ft = pb[f"knee_{s}"], pb[f"ankle_{s}"], pb[f"toe_{s}"]
++        target = rest_ankle[s] + Vector((sg * out_m, 0.0, drop))
++        root = th.head.copy()
++        knee, _ok = _two_bone(root, target, th.bone.length, sh.bone.length, mirror(knee_pole, sg))
++        _aim(th, root, knee - root)
++        _aim(sh, sh.head.copy(), target - sh.head)
++        _rest_at(ft, sh.tail.copy())
++        worst = max(worst, (sh.tail - target).length * 100.0)
++    return round(worst, 2)
++
++
++def pose_character(ch, name):
++    """Apply a named pose to a factory character dict (rig in ch["rig"]). Returns a small report."""
++    spec = POSES[name]
++    arm = ch["rig"]
++    for p in arm.pose.bones:
++        p.rotation_mode = "QUATERNION"
++    rep = {"pose": name}
++    if spec.get("half_sit_m"):
++        rep["foot_ik_cm"] = half_sit(arm, spec["half_sit_m"], spec.get("feet_out_m", 0.0), spec["knee_pole"])
++    rep["hand_ik_cm"] = pose_arms(arm, spec["arms"])
++    return rep
+diff --git a/chars/skeletons/harika.json b/chars/skeletons/harika.json
+index 5a24de3..37b7b9b 100644
+--- a/chars/skeletons/harika.json
++++ b/chars/skeletons/harika.json
+@@ -537,6 +537,176 @@
+     }
+    ]
+   },
++  "dance": {
++   "note": "Loop 20: dance practice outfit = the home kurta + leggings cut (same pieces), recoloured from story/style.json outfits.dance: plum top, mustard pants, mustard sash band at the hem. Bare feet in the dance hall.",
++   "pieces": [
++    {
++     "id": "kurta",
++     "kind": "shell",
++     "color": "top",
++     "offset_m": 0.012,
++     "bones": [
++      "pelvis",
++      "spine",
++      "chest",
++      "shoulder_L",
++      "shoulder_R",
++      "elbow_L",
++      "elbow_R",
++      "wrist_L",
++      "wrist_R",
++      "hip_L",
++      "hip_R",
++      "neck"
++     ],
++     "cuts": [
++      {
++       "co": [
++        0,
++        0,
++        0.575
++       ],
++       "no": [
++        0,
++        0,
++        -1
++       ],
++       "bones": []
++      },
++      {
++       "co": [
++        0.225,
++        0,
++        0.74
++       ],
++       "no": [
++        0.6,
++        0,
++        -0.8
++       ],
++       "bones": [
++        "elbow_L",
++        "elbow_R",
++        "wrist_L",
++        "wrist_R",
++        "hand_L",
++        "hand_R"
++       ]
++      },
++      {
++       "co": [
++        -0.225,
++        0,
++        0.74
++       ],
++       "no": [
++        -0.6,
++        0,
++        -0.8
++       ],
++       "bones": [
++        "elbow_L",
++        "elbow_R",
++        "wrist_L",
++        "wrist_R",
++        "hand_L",
++        "hand_R"
++       ]
++      },
++      {
++       "co": [
++        0,
++        0,
++        0.97
++       ],
++       "no": [
++        0,
++        0,
++        1
++       ],
++       "bones": []
++      }
++     ],
++     "neckline": {
++      "type": "ellipsoid",
++      "center": [
++       0,
++       0.0,
++       0.955
++      ],
++      "radii": [
++       0.09,
++       0.085,
++       0.075
++      ],
++      "note": "Loop 8 (G4): shallow scoop for an 8-year-old; edge split exactly on the ellipsoid (outfits.apply_scoop_neckline)."
++     }
++    },
++    {
++     "id": "leggings",
++     "kind": "shell",
++     "color": "pants",
++     "offset_m": 0.007,
++     "bones": [
++      "hip_L",
++      "hip_R",
++      "knee_L",
++      "knee_R",
++      "ankle_L",
++      "ankle_R",
++      "pelvis"
++     ],
++     "cuts": [
++      {
++       "co": [
++        0,
++        0,
++        0.5
++       ],
++       "no": [
++        0,
++        0,
++        1
++       ],
++       "bones": []
++      },
++      {
++       "co": [
++        0,
++        0,
++        0.1
++       ],
++       "no": [
++        0,
++        0,
++        -1
++       ],
++       "bones": []
++      }
++     ]
++    },
++    {
++     "id": "kurta_hem",
++     "kind": "hem",
++     "color": "top",
++     "bone": "pelvis",
++     "z_top": 0.63,
++     "z_bot": 0.4,
++     "margin_m": 0.02,
++     "flare": 1.22,
++     "trim": {
++      "height_m": 0.035,
++      "color": "sash"
++     },
++     "extent_bones": [
++      "pelvis",
++      "spine",
++      "hip_L",
++      "hip_R"
++     ]
++    }
++   ]
++  },
+   "school": {
+    "note": "Loop 7: white short-sleeved shirt (round collar), teal pinafore (sleeveless bib cut by planes + flared skirt cone to the knee), white knee socks, dark closed shoes. Colours from story/style.json outfits.school. z in skeleton metres.",
+    "pieces": [
+diff --git a/sets/classroom.json b/sets/classroom.json
+index ac229cf..8437d21 100644
+--- a/sets/classroom.json
++++ b/sets/classroom.json
+@@ -28,7 +28,7 @@
+     "doodle": "#3B5A8C", "outside_grass": "#8DBA6A"
+   },
+   "sheet": {
+-    "note": "Loop 19 set sheet: classroom for s10-s14. Teacher by the shape chart; Harika (school uniform) standing at her desk in the middle of the class with her sketchbook open; four classmates at other desks for scale. The cast has no seated pose yet (P4), so the children stand in the aisles.",
++    "note": "Loop 19 set sheet: classroom for s10-s14. Teacher by the shape chart; Harika (school uniform) standing at her desk in the middle of the class with her sketchbook open; four classmates at other desks for scale. The cast has no seated pose yet (P4), so the children stand in the aisles; loop 20: standing poses vary (one hand raised, arms down, hands behind) and Harika reaches toward her sketchbook.",
+     "views": [
+       {"label": "s10 teacher at the shape chart", "shot": "s10", "tod": "classroom", "cam": [-1.2, -2.7, 1.35], "target": [1.3, 3.6, 1.35]},
+       {"label": "s13 class from the front corner", "shot": "s13", "tod": "classroom", "cam": [3.7, 3.5, 1.9], "target": [-0.6, -1.3, 0.75]},
+@@ -38,11 +38,11 @@
+     ],
+     "places": {
+       "teacher": {"at": [1.05, 3.3, 0.0], "turn": -15},
+-      "harika": {"at": [0.28, -0.85, 0.0], "turn": 195},
+-      "classmate_1": {"at": [-1.45, 0.75, 0.0], "turn": 180},
+-      "classmate_2": {"at": [-1.45, -2.45, 0.0], "turn": 170},
+-      "classmate_3": {"at": [2.6, -0.85, 0.0], "turn": 185},
+-      "classmate_4": {"at": [0.6, 0.75, 0.0], "turn": 175}
++      "harika": {"at": [0.28, -0.85, 0.0], "turn": 195, "pose": "draw_reach"},
++      "classmate_1": {"at": [-1.45, 0.75, 0.0], "turn": 180, "pose": "hand_raised"},
++      "classmate_2": {"at": [-1.45, -2.45, 0.0], "turn": 170, "pose": "arms_down"},
++      "classmate_3": {"at": [2.6, -0.85, 0.0], "turn": 185, "pose": "hands_behind"},
++      "classmate_4": {"at": [0.6, 0.75, 0.0], "turn": 175, "pose": "arms_down"}
+     },
+     "outfits": {"harika": "school"},
+     "helmets": [],
+diff --git a/sets/classroom.py b/sets/classroom.py
+index 33f3196..f6312a6 100644
+--- a/sets/classroom.py
++++ b/sets/classroom.py
+@@ -154,27 +154,32 @@ def chair(x, y, seat_z, m, coll):
+     return obs
+ 
+ 
+-def sketchbook(name, x, y, z, m, coll, open_=True, turn=0.0):
+-    """Closed: a cover block. Open: two cream pages on a cover, with a few doodle shapes."""
++def sketchbook(name, x, y, z, m, coll, open_=True, turn=0.0, plain_coll=None):
++    """Closed: a cover block. Open: two cream pages on a cover, with a few doodle shapes.
++    Loop 20: only the cover is inked (coll); pages + doodles go to plain_coll (no Line Art), so a
++    distant sketchbook no longer turns into a black tray."""
++    plain_coll = plain_coll or coll
+     if not open_:
+         return [geo.box(name, (0.3, 0.22, 0.025), (x, y, z + 0.012), m["sketch_cover"], coll, rot=(0, 0, turn))]
+     obs = [geo.box(name + "_cover", (0.48, 0.32, 0.012), (x, y, z + 0.006), m["sketch_cover"], coll),
+-           geo.box(name + "_page", (0.22, 0.29, 0.01), (x - 0.115, y, z + 0.016), m["paper"], coll),
+-           geo.box(name + "_page", (0.22, 0.29, 0.01), (x + 0.115, y, z + 0.016), m["paper"], coll)]
+-    obs.append(geo.torus(name + "_doodle", 0.05, 0.005, (x - 0.12, y + 0.04, z + 0.023), m["doodle"], coll,
++           geo.box(name + "_page", (0.22, 0.29, 0.01), (x - 0.115, y, z + 0.016), m["paper"], plain_coll),
++           geo.box(name + "_page", (0.22, 0.29, 0.01), (x + 0.115, y, z + 0.016), m["paper"], plain_coll)]
++    obs.append(geo.torus(name + "_doodle", 0.05, 0.005, (x - 0.12, y + 0.04, z + 0.023), m["doodle"], plain_coll,
+                          segments=16, ring=3))
+-    obs.append(geo.torus(name + "_doodle", 0.035, 0.005, (x + 0.1, y - 0.03, z + 0.023), m["doodle"], coll,
++    obs.append(geo.torus(name + "_doodle", 0.035, 0.005, (x + 0.1, y - 0.03, z + 0.023), m["doodle"], plain_coll,
+                          segments=16, ring=3))
+     return obs
+ 
+ 
+-def pencil_cup(x, y, z, m, coll, rng):
++def pencil_cup(x, y, z, m, coll, rng, plain_coll=None):
++    """Loop 20: the cup is inked (coll); the thin pencils go to plain_coll (no Line Art)."""
++    plain_coll = plain_coll or coll
+     obs = [geo.cylinder("pencil_cup", 0.045, 0.1, (x, y, z + 0.05), m["pencil_cup"], coll, segments=12)]
+     for k, key in enumerate(("pencil_a", "pencil_b", "pencil_c", "pencil_d")):
+         a = 2 * math.pi * k / 4 + rng.uniform(-0.3, 0.3)
+         tilt = rng.uniform(0.08, 0.2)
+         obs.append(geo.cylinder("pencil", 0.008, 0.17, (x + 0.02 * math.cos(a), y + 0.02 * math.sin(a), z + 0.14),
+-                                m[key], coll, rot=(tilt * math.sin(a), -tilt * math.cos(a), 0), segments=6))
++                                m[key], plain_coll, rot=(tilt * math.sin(a), -tilt * math.cos(a), 0), segments=6))
+     return obs
+ 
+ 
+@@ -188,8 +193,9 @@ def build_desks(sp, coll, props_coll, m, rng):
+             for sx in (-0.27, 0.27):   # two chairs per desk, tucked in on the class side
+                 obs += chair(x + sx, y - dk["d"] / 2 - 0.12, dk["chair_seat_z"], m, coll)
+             if (ci, ri) == (hc, hr):
+-                obs += sketchbook("harika_sketchbook", x + 0.15, y - 0.05, dk["top_z"], m, props_coll, open_=True)
+-                obs += pencil_cup(x - 0.38, y + 0.12, dk["top_z"], m, props_coll, rng)
++                obs += sketchbook("harika_sketchbook", x + 0.15, y - 0.05, dk["top_z"], m, props_coll, open_=True,
++                                  plain_coll=coll)
++                obs += pencil_cup(x - 0.38, y + 0.12, dk["top_z"], m, props_coll, rng, plain_coll=coll)
+             elif rng.random() < 0.55:
+                 obs += sketchbook("sketchbook", x + rng.uniform(-0.3, 0.3), y + rng.uniform(-0.05, 0.08),
+                                   dk["top_z"], m, coll, open_=False, turn=rng.uniform(-0.4, 0.4))
+@@ -200,9 +206,9 @@ def build_art_corner(sp, coll, props_coll, m, rng):
+     ac, d = sp["art_corner"], sp["room"]["d"]
+     x, y, w, dpt, top = ac["table"]
+     obs = desk("art_table", x, y, w, dpt, top, m["desk_top"], m["desk_leg"], coll)
+-    obs += pencil_cup(x - 0.5, y + 0.15, top, m, props_coll, rng)
+-    obs += pencil_cup(x - 0.3, y - 0.2, top, m, props_coll, rng)
+-    obs += sketchbook("art_sketchbook", x + 0.3, y, top, m, props_coll, open_=True)
++    obs += pencil_cup(x - 0.5, y + 0.15, top, m, props_coll, rng, plain_coll=coll)
++    obs += pencil_cup(x - 0.3, y - 0.2, top, m, props_coll, rng, plain_coll=coll)
++    obs += sketchbook("art_sketchbook", x + 0.3, y, top, m, props_coll, open_=True, plain_coll=coll)
+     for k in range(3):   # paint pots
+         key = ("bin_a", "bin_c", "bin_d")[k]
+         obs.append(geo.cylinder("paint_pot", 0.05, 0.08, (x - 0.05 + k * 0.13, y + 0.25, top + 0.04), m[key], coll,
+diff --git a/sets/dance_hall.json b/sets/dance_hall.json
+new file mode 100644
+index 0000000..30de9db
+--- /dev/null
++++ b/sets/dance_hall.json
+@@ -0,0 +1,48 @@
++{
++  "set": "dance_hall",
++  "note": "Loop 20: the school's dance hall for s15-s19 (warm afternoon). Room centred on the origin: the long mirror wall is at +y (the class faces +y), tall windows in the left (-x) wall, door and a bench in the right (+x) wall, a shoe rack on the back wall. The teacher keeps the beat on a wooden block with a stick (her mat is front left, by the mirror). Metres. Procedural only; no words, numbers, logos or statues.",
++  "room": {"w": 10.0, "d": 7.0, "h": 3.4, "wall_t": 0.12, "wainscot_h": 0.9},
++  "floor": {"plank_w": 0.18, "tones": ["floor_a", "floor_b", "floor_c"]},
++  "mirror": {"x0": -4.2, "x1": 4.2, "z0": 0.25, "z1": 2.35, "panels": 4, "frame": 0.05, "tint": "#DDE7E6",
++             "roughness": 0.02},
++  "windows": {"ys": [-2.0, 0.6], "w": 1.5, "z0": 0.7, "z1": 2.8, "frame": 0.07},
++  "door": {"y0": -2.6, "y1": -1.65, "h": 2.15},
++  "bench": {"x": 4.6, "y0": -0.9, "y1": 1.9, "h": 0.4, "d": 0.4},
++  "shoe_rack": {"x0": -3.6, "x1": -1.2, "h": 0.55, "d": 0.32, "pairs": 6},
++  "teacher_corner": {"mat": [-1.8, 2.2, 1.4, 0.9], "block": [-1.55, 2.35], "stick_turn_deg": 35},
++  "fans": [[-2.2, 0.3], [2.2, 0.3]],
++  "colors": {
++    "floor_a": "#C98F58", "floor_b": "#BD834F", "floor_c": "#D39C63", "floor_seam": "#9E6B3E",
++    "wall": "#F6E9D6", "wall_low": "#E9D3B5", "skirting": "#B57E4E", "ceiling": "#FBF4E8", "ceiling_panel": "#FFFAF0",
++    "window_frame": "#FBF7F0", "glass_sky": "#BFE0F2", "outside_grass": "#9DC271",
++    "mirror_frame": "#8A5A36", "door": "#7A5236", "door_knob": "#E2A93B",
++    "bench": "#A86F44", "rack": "#A86F44",
++    "shoe_a": "#E07A5F", "shoe_b": "#5B8FC9", "shoe_c": "#F2CC8F", "shoe_d": "#7CB37A", "shoe_e": "#C7B8E0",
++    "shoe_f": "#8E3B5B",
++    "mat": "#C9473F", "mat_stripe": "#F2CC8F", "block": "#7A4A2C", "stick": "#5C3A22",
++    "fan": "#F4F1EA", "bells": "#E2A93B", "bell_strap": "#C9473F"
++  },
++  "sheet": {
++    "note": "Loop 20 set sheet: dance hall for s15-s19. Everyone faces the mirror (+y). Harika (dance outfit) in the middle front in the adavu half-sit with her arms out in one line; the teacher at the front left in front of her wooden block, clapping the beat and facing Harika; four classmates in a row behind, in varied standing poses so Harika stands out.",
++    "views": [
++      {"label": "s15 hall wide from the back, mirror ahead", "shot": "s15", "tod": "warm_afternoon", "cam": [3.8, -3.2, 2.3], "target": [-1.0, 2.2, 1.0]},
++      {"label": "s16 Harika low, mirror behind the camera", "shot": "s16", "tod": "warm_afternoon", "cam": [0.9, 2.9, 0.55], "target": [0.1, 0.3, 0.75]},
++      {"label": "s17 teacher and Harika", "shot": "s17", "tod": "warm_afternoon", "cam": [2.5, 3.3, 1.0], "target": [-0.48, 0.85, 1.05]},
++      {"label": "s19 over the shoulder into the mirror", "shot": "s19", "tod": "warm_afternoon", "cam": [0.75, -0.9, 1.35], "target": [-0.1, 3.5, 0.95]},
++      {"label": "hall from the mirror corner, windows right", "tod": "warm_afternoon", "cam": [4.2, 3.1, 2.0], "target": [-0.6, -0.9, 0.8], "lens_mm": 24}
++    ],
++    "places": {
++      "teacher": {"at": [-1.1, 1.3, 0.0], "turn": 55, "pose": "clap"},
++      "harika": {"at": [0.15, 0.4, 0.0], "turn": 180, "pose": "adavu_stance"},
++      "classmate_1": {"at": [-2.0, -1.6, 0.0], "turn": 172, "pose": "hands_behind"},
++      "classmate_2": {"at": [-0.7, -1.85, 0.0], "turn": 186, "pose": "arms_down"},
++      "classmate_3": {"at": [1.35, -1.7, 0.0], "turn": 176, "pose": "hands_on_hips"},
++      "classmate_4": {"at": [2.5, -1.55, 0.0], "turn": 190, "pose": "clap"}
++    },
++    "outfits": {"harika": "dance"},
++    "helmets": [],
++    "props": {},
++    "scale_ref": "harika",
++    "check_tods": ["warm_afternoon"]
++  }
++}
+diff --git a/sets/dance_hall.py b/sets/dance_hall.py
+new file mode 100644
+index 0000000..4238647
+--- /dev/null
++++ b/sets/dance_hall.py
+@@ -0,0 +1,215 @@
++"""Dance hall (P2, loop 20): the school's dance hall for s15-s19 at warm afternoon. A wooden
++plank floor, one long wall of mirror panels (+y) that the class faces, tall windows in the left
++wall, a door and a bench on the right with a pair of practice ankle bells, a shoe rack on the back
++wall, and the teacher's corner: a woven mat with the wooden beating block and stick she keeps the
++rhythm on. Data in sets/dance_hall.json. No words, numbers, logos or statues. Functions only.
++
++The mirror is a near-black-free metallic surface (not toon-shaded) with a planar light probe, and
++Eevee ray tracing is switched on for the scene, so the class shows in it (s19 over the shoulder)."""
++import json
++import math
++import os
++import random
++
++import bpy
++
++from sets import geo
++from sets.bedroom import no_shadow
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++
++
++def load_spec():
++    with open(os.path.join(HERE, "dance_hall.json")) as fh:
++        return json.load(fh)
++
++
++def hex_rgb(h):
++    h = h.lstrip("#")
++    return tuple((int(h[i:i + 2], 16) / 255.0) ** 2.2 for i in (0, 2, 4))
++
++
++def mirror_material(spec):
++    mat = bpy.data.materials.new("dh_mirror")
++    mat.use_nodes = True
++    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
++    bsdf.inputs["Base Color"].default_value = (*hex_rgb(spec["tint"]), 1.0)
++    bsdf.inputs["Metallic"].default_value = 1.0
++    bsdf.inputs["Roughness"].default_value = spec["roughness"]
++    return mat
++
++
++def enable_reflections(scene, mr, y):
++    """Eevee ray tracing + a planar probe over the mirror. Returns the probe object (or None)."""
++    ee = getattr(scene, "eevee", None)
++    if ee is not None and hasattr(ee, "use_raytracing"):
++        ee.use_raytracing = True
++    try:
++        probe = bpy.data.lightprobes.new("mirror_probe", "PLANE")
++    except (TypeError, RuntimeError):
++        return None
++    ob = bpy.data.objects.new("mirror_probe", probe)
++    scene.collection.objects.link(ob)
++    ob.location = ((mr["x0"] + mr["x1"]) / 2, y - 0.01, (mr["z0"] + mr["z1"]) / 2)
++    ob.rotation_euler = (math.pi / 2, 0.0, 0.0)   # probe normal local +z -> -y (into the room)
++    ob.scale = ((mr["x1"] - mr["x0"]) / 2, (mr["z1"] - mr["z0"]) / 2, 1.0)
++    return ob
++
++
++def build_room(sp, coll, m):
++    rm, wn, dr = sp["room"], sp["windows"], sp["door"]
++    w, d, h, t = rm["w"], rm["d"], rm["h"], rm["wall_t"]
++    obs = [geo.box("floor_base", (w, d, 0.04), (0, 0, -0.025), m["floor_seam"], coll)]
++    pw, tones = sp["floor"]["plank_w"], sp["floor"]["tones"]
++    n = int(w / pw)
++    for i in range(n):   # planks run toward the mirror; a hairline gap between them shows the seam
++        x = -w / 2 + pw * (i + 0.5)
++        obs.append(geo.box("plank", (pw - 0.008, d, 0.02), (x, 0, -0.01), m[tones[(i * 7) % 3]], coll))
++    walls = [geo.box("ceiling", (w + 0.3, d + 0.3, 0.08), (0, 0, h + 0.04), m["ceiling"], coll),
++             geo.box("wall_front", (w, t, h), (0, d / 2 + t / 2, h / 2), m["wall"], coll),
++             geo.box("wall_back", (w, t, h), (0, -d / 2 - t / 2, h / 2), m["wall"], coll)]
++    xl = -w / 2 - t / 2
++    z0, z1, hw = wn["z0"], wn["z1"], wn["w"] / 2
++    walls.append(geo.box("wall_left_low", (t, d, z0), (xl, 0, z0 / 2), m["wall"], coll))
++    walls.append(geo.box("wall_left_high", (t, d, h - z1), (xl, 0, (z1 + h) / 2), m["wall"], coll))
++    edges = [-d / 2] + [v for y in wn["ys"] for v in (y - hw, y + hw)] + [d / 2]
++    for a, b in zip(edges[0::2], edges[1::2]):
++        walls.append(geo.box("wall_left_pier", (t, b - a, z1 - z0), (xl, (a + b) / 2, (z0 + z1) / 2), m["wall"], coll))
++    xr = w / 2 + t / 2
++    for name, (a, b, za, zb) in {"front": (dr["y1"], d / 2, 0, h), "back": (-d / 2, dr["y0"], 0, h),
++                                 "above": (dr["y0"], dr["y1"], dr["h"], h)}.items():
++        walls.append(geo.box(f"wall_right_{name}", (t, b - a, zb - za), (xr, (a + b) / 2, (za + zb) / 2),
++                             m["wall"], coll))
++    for ob in walls:
++        no_shadow(ob)
++    obs += walls
++    # door with a frame and a knob
++    dy0, dy1, dh = dr["y0"], dr["y1"], dr["h"]
++    obs.append(geo.box("door", (0.05, dy1 - dy0, dh), (w / 2 + 0.03, (dy0 + dy1) / 2, dh / 2), m["door"], coll))
++    for name, size, loc in (("door_frame", (0.06, 0.07, dh + 0.07), (w / 2 - 0.01, dy0 - 0.035, (dh + 0.07) / 2)),
++                            ("door_frame", (0.06, 0.07, dh + 0.07), (w / 2 - 0.01, dy1 + 0.035, (dh + 0.07) / 2)),
++                            ("door_frame", (0.06, dy1 - dy0 + 0.14, 0.07), (w / 2 - 0.01, (dy0 + dy1) / 2, dh + 0.035))):
++        obs.append(geo.box(name, size, loc, m["skirting"], coll))
++    obs.append(geo.sphere("door_knob", 0.035, (w / 2 - 0.0, dy1 - 0.12, 1.0), m["door_knob"], coll, seg=10, rings=6))
++    # wainscot + skirting on the back and right walls (the mirror wall has its own frame)
++    wh = rm["wainscot_h"]
++    obs.append(geo.box("wainscot_back", (w, 0.01, wh), (0, -d / 2 + 0.006, wh / 2), m["wall_low"], coll))
++    obs.append(geo.box("wainscot_left", (0.01, d, min(wh, z0)), (-w / 2 + 0.006, 0, min(wh, z0) / 2),
++                       m["wall_low"], coll))
++    for name, size, loc in (("skirting_back", (w, 0.02, 0.09), (0, -d / 2 + 0.012, 0.045)),
++                            ("skirting_left", (0.02, d, 0.09), (-w / 2 + 0.012, 0, 0.045)),
++                            ("skirting_front", (w, 0.02, 0.09), (0, d / 2 - 0.012, 0.045))):
++        obs.append(geo.box(name, size, loc, m["skirting"], coll))
++    f, xf = wn["frame"], -w / 2 + 0.01
++    for y in wn["ys"]:
++        for name, size, loc in (("win_frame", (0.08, f, z1 - z0), (xf, y - hw + f / 2, (z0 + z1) / 2)),
++                                ("win_frame", (0.08, f, z1 - z0), (xf, y + hw - f / 2, (z0 + z1) / 2)),
++                                ("win_frame", (0.08, 2 * hw, f), (xf, y, z0 + f / 2)),
++                                ("win_frame", (0.08, 2 * hw, f), (xf, y, z1 - f / 2)),
++                                ("win_bar", (0.05, 0.035, z1 - z0), (xf - 0.03, y, (z0 + z1) / 2)),
++                                ("win_bar", (0.05, 2 * hw, 0.035), (xf - 0.03, y, z0 + (z1 - z0) * 0.62)),
++                                ("win_sill", (0.2, 2 * hw + 0.16, 0.04), (-w / 2 + 0.06, y, z0 - 0.02))):
++            obs.append(geo.box(name, size, loc, m["window_frame"], coll))
++    obs.append(no_shadow(geo.box("outside_grass", (8.0, d + 12, 0.05), (-w / 2 - 4.2, 0, 0.2), m["outside_grass"],
++                                 coll)))
++    obs.append(no_shadow(geo.box("outside_sky", (0.05, d + 14, 7.0), (-w / 2 - 8.0, 0, 3.5), m["glass_sky"], coll)))
++    for x in (-3.0, 0.0, 3.0):
++        for y in (-2.2, 2.0):
++            obs.append(no_shadow(geo.box("ceiling_panel", (1.2, 0.5, 0.03), (x, y, h - 0.015), m["ceiling_panel"],
++                                         coll)))
++    return obs
++
++
++def build_mirror(sp, coll, props_coll, m, mirror_mat):
++    """Mirror panels on the front wall with a wooden frame (frame inked as a key prop)."""
++    mr, d = sp["mirror"], sp["room"]["d"]
++    y = d / 2 - 0.02
++    x0, x1, z0, z1, fr = mr["x0"], mr["x1"], mr["z0"], mr["z1"], mr["frame"]
++    obs = [geo.box("mirror_glass", (x1 - x0, 0.01, z1 - z0), ((x0 + x1) / 2, y, (z0 + z1) / 2), mirror_mat, coll)]
++    for name, size, loc in (("mirror_frame", (x1 - x0 + 2 * fr, 0.04, fr), ((x0 + x1) / 2, y - 0.012, z1 + fr / 2)),
++                            ("mirror_frame", (x1 - x0 + 2 * fr, 0.04, fr), ((x0 + x1) / 2, y - 0.012, z0 - fr / 2)),
++                            ("mirror_frame", (fr, 0.04, z1 - z0), (x0 - fr / 2, y - 0.012, (z0 + z1) / 2)),
++                            ("mirror_frame", (fr, 0.04, z1 - z0), (x1 + fr / 2, y - 0.012, (z0 + z1) / 2))):
++        obs.append(geo.box(name, size, loc, m["mirror_frame"], props_coll))
++    step = (x1 - x0) / mr["panels"]
++    for k in range(1, mr["panels"]):   # thin joins between the panels (not inked)
++        obs.append(geo.box("mirror_join", (0.012, 0.02, z1 - z0), (x0 + k * step, y - 0.008, (z0 + z1) / 2),
++                           m["mirror_frame"], coll))
++    return obs, y
++
++
++def build_furniture(sp, coll, props_coll, m, rng):
++    rm = sp["room"]
++    w, d = rm["w"], rm["d"]
++    obs = []
++    # bench on the right wall, practice ankle bells on it
++    b = sp["bench"]
++    obs.append(geo.box("bench_top", (b["d"], b["y1"] - b["y0"], 0.05), (b["x"], (b["y0"] + b["y1"]) / 2, b["h"]),
++                       m["bench"], coll))
++    for yy in (b["y0"] + 0.1, b["y1"] - 0.1):
++        obs.append(geo.box("bench_leg", (b["d"] - 0.06, 0.05, b["h"]), (b["x"], yy, b["h"] / 2), m["bench"], coll))
++    for k in range(2):   # a pair of bell straps (pads with rows of small bells), shapes only
++        yb = b["y0"] + 0.6 + k * 0.32
++        obs.append(geo.box("bell_strap", (0.12, 0.24, 0.015), (b["x"], yb, b["h"] + 0.033), m["bell_strap"], coll))
++        for r in range(3):
++            for c in range(5):
++                obs.append(geo.sphere("bell", 0.012, (b["x"] - 0.04 + r * 0.04, yb - 0.09 + c * 0.045, b["h"] + 0.05),
++                                      m["bells"], coll, seg=6, rings=4))
++    # shoe rack on the back wall with a few small pairs of sandals
++    sr = sp["shoe_rack"]
++    ys = -d / 2 + sr["d"] / 2 + 0.02
++    obs.append(geo.box("shoe_rack", (sr["x1"] - sr["x0"], sr["d"], 0.04), ((sr["x0"] + sr["x1"]) / 2, ys, sr["h"]),
++                       m["rack"], coll))
++    obs.append(geo.box("shoe_rack_shelf", (sr["x1"] - sr["x0"], sr["d"], 0.03), ((sr["x0"] + sr["x1"]) / 2, ys, 0.2),
++                       m["rack"], coll))
++    for xx in (sr["x0"] + 0.03, sr["x1"] - 0.03):
++        obs.append(geo.box("shoe_rack_side", (0.04, sr["d"], sr["h"]), (xx, ys, sr["h"] / 2), m["rack"], coll))
++    step = (sr["x1"] - sr["x0"]) / sr["pairs"]
++    keys = ["shoe_a", "shoe_b", "shoe_c", "shoe_d", "shoe_e", "shoe_f"]
++    for k in range(sr["pairs"]):
++        key = keys[k % len(keys)]
++        z = sr["h"] + 0.04 if k % 2 == 0 else 0.235
++        for s in (-1, 1):
++            obs.append(geo.box("sandal", (0.07, 0.17, 0.03),
++                               (sr["x0"] + step * (k + 0.5) + s * 0.045, ys + rng.uniform(-0.03, 0.03), z),
++                               m[key], coll, rot=(0, 0, rng.uniform(-0.15, 0.15))))
++    # teacher's corner: striped woven mat, wooden beating block and its stick (key props, inked)
++    tc = sp["teacher_corner"]
++    mx, my, mw, md = tc["mat"]
++    obs.append(geo.box("mat", (mw, md, 0.012), (mx, my, 0.006), m["mat"], coll))
++    for k in range(4):
++        obs.append(geo.box("mat_stripe", (mw, 0.05, 0.002), (mx, my - md / 2 + md * (k + 0.5) / 4, 0.013),
++                           m["mat_stripe"], coll))
++    bx, by = tc["block"]
++    obs.append(geo.box("beat_block", (0.36, 0.2, 0.07), (bx, by, 0.048), m["block"], props_coll))
++    turn = math.radians(tc["stick_turn_deg"])
++    obs.append(geo.cylinder("beat_stick", 0.014, 0.32, (bx + 0.05, by - 0.17, 0.03), m["stick"], props_coll,
++                            rot=(0, math.pi / 2, turn), segments=8))
++    # two ceiling fans
++    h = rm["h"]
++    for fx, fy in sp["fans"]:
++        obs.append(geo.cylinder("fan_rod", 0.015, 0.4, (fx, fy, h - 0.2), m["fan"], coll, segments=8))
++        obs.append(geo.cylinder("fan_hub", 0.1, 0.1, (fx, fy, h - 0.42), m["fan"], coll, segments=12))
++        for k in range(3):
++            a = 2 * math.pi * k / 3 + 0.4
++            obs.append(no_shadow(geo.box("fan_blade", (0.55, 0.12, 0.012),
++                                         (fx + 0.36 * math.cos(a), fy + 0.36 * math.sin(a), h - 0.43), m["fan"], coll,
++                                         rot=(0, 0, a))))
++    return obs
++
++
++def build_dance_hall(coll, material_fn, seed, props_coll=None, tod="warm_afternoon", seg=None):
++    """material_fn(name, hex) -> material. Returns {"objects", "spec", "key_props", "text_objects", ...}."""
++    sp = load_spec()
++    rng = random.Random(seed + 20)
++    props_coll = props_coll or coll
++    m = {k: material_fn("dh_" + k, v) for k, v in sp["colors"].items()}
++    obs = build_room(sp, coll, m)
++    mirror_obs, mirror_y = build_mirror(sp, coll, props_coll, m, mirror_material(sp["mirror"]))
++    obs += mirror_obs
++    obs += build_furniture(sp, coll, props_coll, m, rng)
++    probe = enable_reflections(bpy.context.scene, sp["mirror"], mirror_y)
++    return {"objects": obs, "spec": sp, "text_objects": [o.name for o in obs if o.type == "FONT"],
++            "key_props": sorted({o.name.split(".")[0] for o in obs if props_coll in o.users_collection}),
++            "exposure_offset": 0.0, "mirror_probe": probe is not None,
++            "note": "invented dance hall; mirror wall, plank floor, beating block + stick; no words, numbers or statues"}
+diff --git a/sets/out/classroom_report.json b/sets/out/classroom_report.json
+index 494bbe3..758fc8b 100644
+--- a/sets/out/classroom_report.json
++++ b/sets/out/classroom_report.json
+@@ -17,8 +17,8 @@
+       ],
+       "lens_mm": 35,
+       "tris": 105846,
+-      "line_art_strokes": 179,
+-      "render_s": 3.6,
++      "line_art_strokes": 166,
++      "render_s": 5.3,
+       "lamp_on": false,
+       "sun_patch": null
+     },
+@@ -37,8 +37,8 @@
+       ],
+       "lens_mm": 28,
+       "tris": 105846,
+-      "line_art_strokes": 231,
+-      "render_s": 5.6,
++      "line_art_strokes": 208,
++      "render_s": 6.0,
+       "lamp_on": false,
+       "sun_patch": null
+     },
+@@ -57,8 +57,8 @@
+       ],
+       "lens_mm": 50,
+       "tris": 105846,
+-      "line_art_strokes": 86,
+-      "render_s": 5.0,
++      "line_art_strokes": 68,
++      "render_s": 5.4,
+       "lamp_on": false,
+       "sun_patch": null
+     },
+@@ -77,8 +77,8 @@
+       ],
+       "lens_mm": 28,
+       "tris": 105846,
+-      "line_art_strokes": 89,
+-      "render_s": 5.5,
++      "line_art_strokes": 75,
++      "render_s": 5.4,
+       "lamp_on": false,
+       "sun_patch": null
+     },
+@@ -97,8 +97,8 @@
+       ],
+       "lens_mm": 24,
+       "tris": 105846,
+-      "line_art_strokes": 226,
+-      "render_s": 5.9,
++      "line_art_strokes": 221,
++      "render_s": 6.6,
+       "lamp_on": false,
+       "sun_patch": null
+     }
+@@ -108,8 +108,6 @@
+   "set_objects": 303,
+   "key_props_line_art": [
+     "art_sketchbook_cover",
+-    "art_sketchbook_doodle",
+-    "art_sketchbook_page",
+     "board_frame",
+     "chart_circle",
+     "chart_paper",
+@@ -122,9 +120,6 @@
+     "easel_paper",
+     "easel_sun",
+     "harika_sketchbook_cover",
+-    "harika_sketchbook_doodle",
+-    "harika_sketchbook_page",
+-    "pencil",
+     "pencil_cup"
+   ],
+   "text_objects": [],
+@@ -137,60 +132,81 @@
+         1.05,
+         3.3,
+         0.0
+-      ]
++      ],
++      "pose_report": null
+     },
+     "harika": {
+       "tris": 4976,
+       "height_m": 1.28,
+-      "pose": null,
++      "pose": "draw_reach",
+       "at": [
+         0.28,
+         -0.85,
+         0.0
+-      ]
++      ],
++      "pose_report": {
++        "pose": "draw_reach",
++        "hand_ik_cm": 0.0
++      }
+     },
+     "classmate_1": {
+       "tris": 4976,
+       "height_m": 1.329,
+-      "pose": null,
++      "pose": "hand_raised",
+       "at": [
+         -1.45,
+         0.75,
+         0.0
+-      ]
++      ],
++      "pose_report": {
++        "pose": "hand_raised",
++        "hand_ik_cm": 0.0
++      }
+     },
+     "classmate_2": {
+       "tris": 4976,
+       "height_m": 1.321,
+-      "pose": null,
++      "pose": "arms_down",
+       "at": [
+         -1.45,
+         -2.45,
+         0.0
+-      ]
++      ],
++      "pose_report": {
++        "pose": "arms_down",
++        "hand_ik_cm": 0.0
++      }
+     },
+     "classmate_3": {
+       "tris": 4976,
+       "height_m": 1.271,
+-      "pose": null,
++      "pose": "hands_behind",
+       "at": [
+         2.6,
+         -0.85,
+         0.0
+-      ]
++      ],
++      "pose_report": {
++        "pose": "hands_behind",
++        "hand_ik_cm": 0.0
++      }
+     },
+     "classmate_4": {
+       "tris": 5056,
+       "height_m": 1.24,
+-      "pose": null,
++      "pose": "arms_down",
+       "at": [
+         0.6,
+         0.75,
+         0.0
+-      ]
++      ],
++      "pose_report": {
++        "pose": "arms_down",
++        "hand_ik_cm": 0.0
++      }
+     }
+   },
+-  "render_s_total": 25.7,
++  "render_s_total": 28.6,
+   "note": "invented classroom; shapes only on the chart, board and pinned drawings; no words or numbers",
+   "determinism": {
+     "by_tod": {
+diff --git a/sets/out/classroom_sheet.png b/sets/out/classroom_sheet.png
+index 3ab04b1..21047d9 100644
+Binary files a/sets/out/classroom_sheet.png and b/sets/out/classroom_sheet.png differ
+diff --git a/sets/render_set.py b/sets/render_set.py
+index 581777e..ce7ae45 100644
+--- a/sets/render_set.py
++++ b/sets/render_set.py
+@@ -19,14 +19,15 @@ if ROOT not in sys.path:
+ 
+ import bpy  # noqa: E402
+ 
+-from chars import cast, factory, pets, proxies  # noqa: E402
++from chars import cast, factory, pets, poses, proxies  # noqa: E402
+ from render import toon  # noqa: E402
+-from sets import bedroom, classroom, geo, school_exterior, street  # noqa: E402
++from sets import bedroom, classroom, dance_hall, geo, school_exterior, street  # noqa: E402
+ from story import story_io  # noqa: E402
+ 
+ OUT = os.path.join(ROOT, "sets", "out")
+ BUILDERS = {"bedroom": bedroom.build_bedroom, "street": street.build_street,
+-            "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom}
++            "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom,
++            "dance_hall": dance_hall.build_dance_hall}
+ 
+ CHECK_TODS = ["dawn", "bright_morning", "blue_night"]
+ 
+@@ -103,10 +104,13 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
+             props = factory.load_skeleton(name).get("props", {})
+             if props.get("stop_sign"):  # the crossing guard carries the STOP plate (chars/cast.py)
+                 ch["report"]["stop_sign"] = cast.build_stop_sign(ch, props["stop_sign"], mat_fn, cast_coll)
++            if pose:  # loop 20: named standing poses (chars/poses.py)
++                ch["report"]["pose_report"] = poses.pose_character(ch, pose)
+         new = [o for o in bpy.data.objects if o not in before]
+         place(new, (x, y, z), turn, name)
+         reports[name] = {"tris": ch["report"].get("tris"), "height_m": ch["report"].get("height_m"),
+-                         "pose": pose, "at": [x, y, z]}
++                         "pose": pose, "at": [x, y, z],
++                         "pose_report": ch["report"].get("pose_report")}
+     return reports
+ 
+ 
+diff --git a/shots/build_shot.py b/shots/build_shot.py
+index 5cb7713..aefb7b6 100644
+--- a/shots/build_shot.py
++++ b/shots/build_shot.py
+@@ -15,12 +15,13 @@ import bpy  # noqa: E402
+ 
+ from chars import proxies, rider  # noqa: E402
+ from render import toon  # noqa: E402
+-from sets import bedroom, classroom, geo, school_exterior, street  # noqa: E402
++from sets import bedroom, classroom, dance_hall, geo, school_exterior, street  # noqa: E402
+ from shots import cameras  # noqa: E402
+ from story import story_io  # noqa: E402
+ 
+ SET_BUILDERS = {"street": street.build_street, "bedroom": bedroom.build_bedroom,
+-               "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom}
++               "school_exterior": school_exterior.build_school_exterior, "classroom": classroom.build_classroom,
++               "dance_hall": dance_hall.build_dance_hall}
+ # loop 16: sets that take key props (Line Art source), the time of day and its colour segment
+ SET_KWARGS = {"bedroom"}
+ 
