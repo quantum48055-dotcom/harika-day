@@ -7,12 +7,12 @@
   "last_kept": {
     "loop": 21,
     "score": 68,
-    "commit": "PENDING"
+    "commit": "b76a373a4ad8f1fc24b38aff257f502c9dd36f19"
   },
   "best": {
-    "loop": 18,
-    "score": 66,
-    "commit": "94f2cfcfaa06598a77fd89a2cf89671c7c62c734"
+    "loop": 21,
+    "score": 68,
+    "commit": "b76a373a4ad8f1fc24b38aff257f502c9dd36f19"
   },
   "kept_commits": [
     {
@@ -94,6 +94,11 @@
       "loop": 19,
       "score": 66,
       "commit": "6e2a44df4bbee03b6dc05963d74bf99c9e21d0c0"
+    },
+    {
+      "loop": 21,
+      "score": 68,
+      "commit": "b76a373a4ad8f1fc24b38aff257f502c9dd36f19"
     }
   ],
   "needs_you_loops": [
@@ -102,6 +107,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 21: re-apply state/patches/loop20_rejected.diff (git apply; classroom small-prop ink fix, chars/poses.py standing poses, Harika's dance outfit, dance hall + mirror), then fix PENALTIES #1 clap pose crosses the forearms (target x ~ +0.02), #2 add a sheet view of the door + bench with ankle bells, #3 adavu half-sit knees/toes out + flat hands. Re-render classroom and dance_hall with --with-check. Score once.",
+  "next_hint": "Loop 22: PENALTIES #1 code health (README rows for dance_hall + poses, POSES to chars/poses.json, palm_gap_m metric), #2 door/bench view (ink bells, bigger, camera lower/closer), #3 pataka hands (square tips, thumb notch, fingers up at wrist). Then the music room set (s20-s24). Check-in at loop 25.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
