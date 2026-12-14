@@ -1,10 +1,11 @@
 {
-  "loop": 23,
+  "loop": 24,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
-        "preview engine eevee"
+        "preview engine eevee",
+        "s06: 8 keyframes"
       ]
     },
     "G2": {
@@ -17,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 49674, preview 226.2s"
+        "samples 8, max tris 49674, preview 264.6s"
       ]
     },
     "G4": {
@@ -119,6 +120,14 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 226.2
+    "preview_render_s": 264.6,
+    "floor_contact": {
+      "worst_cm": -3.05,
+      "tol_cm": 2.0,
+      "off_floor": [
+        "garden/coco -2.13 cm",
+        "garden/luna -3.05 cm"
+      ]
+    }
   }
 }

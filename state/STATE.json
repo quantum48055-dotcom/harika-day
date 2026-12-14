@@ -1,12 +1,9 @@
 {
   "film": "Harika's Day",
-  "loop": 24,
+  "loop": 25,
   "loop_budget": 50,
   "phase": "P3",
-  "lock": {
-    "loop": 24,
-    "set_at": "2026-12-14T11:09:29+00:00"
-  },
+  "lock": null,
   "last_kept": {
     "loop": 23,
     "score": 69,
@@ -120,6 +117,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 24: PENALTIES #1 garden contact/cast shadows (Harika hovers in s27), #2 s28 reframe so Luna walks the wall, #3 door view composition (door face-on, bells uncropped); IK residuals against an independent target. Then full-film layout/animatic timing pass. Check-in at loop 25.",
+  "next_hint": "Loop 25 CHECK-IN: re-apply state/patches/loop24_rejected.diff (garden sun/ramp fix, s28 wall-top camera, door view, floor_contact_cm) and fix what failed: tone the golden-hour lawn back toward loop 23's value (no brighter/more saturated), add a readable contact shadow under feet, keep the bench whole in the door view, run floor_contact on every set report and treat missing as a fail, lift Coco/Luna 2-3 cm. Then render review frames + re-plan loops 26-50 for the user.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }

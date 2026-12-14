@@ -1,0 +1,313 @@
+diff --git a/README.md b/README.md
+index 8d916f2..b7c5f12 100644
+--- a/README.md
++++ b/README.md
+@@ -111,7 +111,9 @@ children in the aisles.
+ Each set JSON has a `sheet` block: `views` (label, tod, cam, target; a view naming a `shot` takes its lens
+ from `story/shots.json`, others give `lens_mm`), `places` for the cast (at, turn, optional pet `pose`),
+ `outfits`, `helmets`, `props` (the bike, fitted as in s06) and `check_tods`. `render_set.py` has no set
+-data of its own. The determinism check builds the set with its cast twice at every `check_tods` time of
++data of its own. Loop 24: each placed character's report carries `floor_contact_cm` (lowest evaluated mesh
++point against its floor, world space, after placement; > 0 floats, < 0 sinks); `run_eval` lists everyone off by > 2 cm
++under `metrics.floor_contact`. The determinism check builds the set with its cast twice at every `check_tods` time of
+ day (bedroom: dawn, bright_morning, blue_night) and compares scene object count and tris. The guard is
+ built with his STOP plate wherever he is placed; `chars/cast.py` measures `stop_sign.profile_clear_m`
+ (plate-to-head gap in profile; the lineup check wants >= 0.1 m). His grip is tuned in the guard skeleton
+@@ -137,6 +139,10 @@ seeded tufts and stepping stones, the house's back wall (veranda door, steps, tw
+ garden wall along the back with a marigold bed in front (Luna walks it in s28), a mango tree with a clustered
+ canopy and mangoes, pots, and the sketchbook on the wall cap (inked key prop). Sheet: Harika in the adavu stance,
+ Coco sitting, Luna on the wall. No words, numbers, logos or religious objects.
++Loop 24: the golden-hour segment in `story/style.json` raises the sun to 12 deg, sharpens its shadows
++(`sun_angle_deg` 0.5, `shadow_filter_radius` 0.3) and scales the toon ramp stops (`ramp_stop_scale` 0.40), because
++a grazing sun lit the lawn below the base stop and no cast shadow could show. The sketchbook now stands open on the
++wall cap, propped back `prop_deg` from vertical and facing the lawn. s28 looks along the wall top (lens 50).
+ 
+     xvfb-run -a python3 sets/render_set.py dance_hall --with-check
+     xvfb-run -a python3 sets/render_set.py music_room --with-check
+diff --git a/eval/run_eval.py b/eval/run_eval.py
+index 694a570..d296898 100644
+--- a/eval/run_eval.py
++++ b/eval/run_eval.py
+@@ -696,10 +696,28 @@ def evaluate(args):
+         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
+         "score": raw if gates_pass else 0,
+         "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": None,
+-                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds()},
++                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds(),
++                    "floor_contact": floor_contact()},
+     }
+ 
+ 
++def floor_contact(tol_cm=2.0):
++    """Loop 24: world-space contact from the set reports (render_set.floor_contact_cm): lowest mesh
++    point of each placed character against its floor. Lists everyone off the floor by > tol_cm."""
++    out_dir, worst, off = rel("sets/out"), None, []
++    for fn in sorted(os.listdir(out_dir)) if os.path.isdir(out_dir) else []:
++        if not fn.endswith("_report.json"):
++            continue
++        for name, c in (load_json(f"sets/out/{fn}").get("cast") or {}).items():
++            v = c.get("floor_contact_cm") if isinstance(c, dict) else None
++            if v is None:
++                continue
++            worst = v if worst is None or abs(v) > abs(worst) else worst
++            if abs(v) > tol_cm:
++                off.append(f"{fn[:-12]}/{name} {v} cm")
++    return {"worst_cm": worst, "tol_cm": tol_cm, "off_floor": off}
++
++
+ def foot_slide_worst():
+     """Loop 13: worst stance-foot drift (cm) reported by any built shot (pets.foot_slide_cm)."""
+     vals = []
+diff --git a/render/toon.py b/render/toon.py
+index 1f60029..e082ba1 100644
+--- a/render/toon.py
++++ b/render/toon.py
+@@ -82,8 +82,12 @@ def toon_material(name, base_hex, style, seg):
+     stops = ramp_spec["stops"]
+     while len(els) < len(stops):
+         els.new(0.5)
++    # loop 24: a low sun (golden hour) lights flat ground at a grazing angle, so lit lawn and cast
++    # shadow both fell below the base stop and no shadow showed. A segment may scale the stops
++    # (style.json ramp_stop_scale) so the lit side reads as base and only cast shadow as shadow.
++    scale = seg.get("ramp_stop_scale", 1.0)
+     for el, (pos, key) in zip(els, stops):
+-        el.position = pos
++        el.position = pos * scale
+         el.color = (*cols[key], 1.0)
+     emit = nt.nodes.new("ShaderNodeEmission")
+     nt.links.new(dif.outputs["BSDF"], s2r.inputs["Shader"])
+@@ -134,8 +138,10 @@ def key_light(scene, coll, seg, energy_scale=0.4):
+     sun = bpy.data.lights.new("key_sun", "SUN")
+     sun.color = hex_rgb(seg["key_color"])
+     sun.energy = seg["key_energy"] * energy_scale
+-    if hasattr(sun, "angle"):
+-        sun.angle = math.radians(2.0)
++    if hasattr(sun, "angle"):   # loop 24: a segment may sharpen its cast shadows (golden hour)
++        sun.angle = math.radians(seg.get("sun_angle_deg", 2.0))
++    if "shadow_filter_radius" in seg and hasattr(sun, "shadow_filter_radius"):
++        sun.shadow_filter_radius = seg["shadow_filter_radius"]
+     ob = bpy.data.objects.new("key_sun", sun)
+     # Blender sun points down -Z; tilt it so light arrives from elevation/azimuth.
+     ob.rotation_euler = (math.pi / 2 - elev, 0.0, azim)
+diff --git a/sets/dance_hall.json b/sets/dance_hall.json
+index 2dc9119..c6cc499 100644
+--- a/sets/dance_hall.json
++++ b/sets/dance_hall.json
+@@ -194,16 +194,16 @@
+         "label": "door and bench with the ankle bells",
+         "tod": "warm_afternoon",
+         "cam": [
+-          3.85,
+-          1.3,
+-          1.1
++          1.8,
++          1.15,
++          1.15
+         ],
+         "target": [
+-          4.8,
+-          -1.1,
+-          1.0
++          4.9,
++          -0.72,
++          0.78
+         ],
+-        "lens_mm": 22
++        "lens_mm": 24
+       }
+     ],
+     "places": {
+diff --git a/sets/garden.json b/sets/garden.json
+index a04bdf1..d3af69a 100644
+--- a/sets/garden.json
++++ b/sets/garden.json
+@@ -167,7 +167,8 @@
+       0.22,
+       0.025
+     ],
+-    "turn": 12
++    "turn": 0,
++    "prop_deg": 30
+   },
+   "colors": {
+     "lawn": "#8DB35E",
+@@ -220,7 +221,7 @@
+         "shot": "s26",
+         "tod": "golden_hour",
+         "cam": [
+-          1.5,
++          1.9,
+           -2.7,
+           1.05
+         ],
+@@ -246,18 +247,18 @@
+         ]
+       },
+       {
+-        "label": "s28 Luna on the wall",
++        "label": "s28 Luna walks the wall top",
+         "shot": "s28",
+         "tod": "golden_hour",
+         "cam": [
+-          0.3,
+-          1.3,
+-          1.75
++          -0.6,
++          3.6,
++          1.0
+         ],
+         "target": [
+-          1.2,
+-          4.2,
+-          1.35
++          6.0,
++          4.3,
++          1.25
+         ]
+       },
+       {
+@@ -303,7 +304,7 @@
+       },
+       "coco": {
+         "at": [
+-          -0.75,
++          -1.25,
+           0.25,
+           0.0
+         ],
+@@ -312,7 +313,7 @@
+       },
+       "luna": {
+         "at": [
+-          1.2,
++          2.4,
+           4.2,
+           1.11
+         ],
+diff --git a/sets/garden.py b/sets/garden.py
+index 07b3baf..606ece8 100644
+--- a/sets/garden.py
++++ b/sets/garden.py
+@@ -9,6 +9,8 @@ import math
+ import os
+ import random
+ 
++from mathutils import Matrix, Vector
++
+ from sets import geo
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -142,14 +144,23 @@ def build_pots(sp, coll, m, rng):
+ 
+ 
+ def build_sketchbook(sp, coll, props_coll, m):
++    """Loop 24: the sketchbook stands open on the wall cap, propped back (sketchbook.prop_deg from
++    vertical) and facing the lawn, so it reads as her book of drawings, not a grey plank."""
+     sb, wl = sp["sketchbook"], sp["wall"]
+-    (x, y), (w, d, t) = sb["at"], sb["size"]
+-    z = wl["h"] + 0.06
+-    rot = (0, 0, math.radians(sb["turn"]))
+-    y = wl["y"] + wl["t"] / 2
+-    return [geo.box("sketchbook", (w, d, t), (x, y, z + t / 2), m["sketchbook"], props_coll, rot=rot),
+-            geo.box("sketchbook_page", (w - 0.02, d - 0.02, 0.004), (x, y, z + t + 0.001), m["sketchbook_page"], coll,
+-                    rot=rot)]
++    (x, _y), (w, d, t) = sb["at"], sb["size"]
++    tilt = math.radians(90.0 - sb.get("prop_deg", 30.0))
++    rot = (tilt, 0, math.radians(sb["turn"]))
++    up = Vector((0.0, math.cos(tilt), math.sin(tilt)))      # page height direction before the turn
++    nrm = Vector((0.0, -math.sin(tilt), math.cos(tilt)))    # page face normal before the turn
++    rz = Matrix.Rotation(math.radians(sb["turn"]), 3, "Z")
++    base = Vector((x, wl["y"] + wl["t"] / 2, wl["h"] + 0.06))
++    c = base + rz @ (up * (d / 2) + nrm * (t / 2))
++    obs = [geo.box("sketchbook", (2 * w, d, t), tuple(c), m["sketchbook"], props_coll, rot=rot)]
++    for side in (-1, 1):   # two open pages with a spine gap
++        off = rz @ (Vector((side * (w / 2 + 0.006), 0, 0)) + nrm * (t / 2 + 0.002))
++        obs.append(geo.box("sketchbook_page", (w - 0.03, d - 0.03, 0.004), tuple(c + off), m["sketchbook_page"],
++                           props_coll, rot=rot))
++    return obs
+ 
+ 
+ def build_garden(coll, material_fn, seed, props_coll=None, tod="golden_hour", seg=None):
+diff --git a/sets/render_set.py b/sets/render_set.py
+index 9375fa0..a5ea948 100644
+--- a/sets/render_set.py
++++ b/sets/render_set.py
+@@ -76,6 +76,26 @@ def place(new_objects, loc, turn_deg, name):
+     return root
+ 
+ 
++def floor_contact_cm(new_objects, floor_z):
++    """Loop 24: contact measured in the world, after placement and the final update: the lowest
++    evaluated mesh vertex of a placed character against the floor it stands on (cm). > 0 floats,
++    < 0 sinks. Independent of the IK solver, which reports 0.0 against its own targets."""
++    bpy.context.view_layer.update()
++    dg = bpy.context.evaluated_depsgraph_get()
++    low = None
++    for ob in new_objects:
++        if ob.type != "MESH" or ob.hide_render:
++            continue
++        ev = ob.evaluated_get(dg)
++        me = ev.to_mesh()
++        mw = ev.matrix_world
++        for v in me.vertices:
++            z = (mw @ v.co).z
++            low = z if low is None or z < low else low
++        ev.to_mesh_clear()
++    return None if low is None else round((low - floor_z) * 100.0, 2)
++
++
+ def add_props(props, cast_coll, mat_fn, palette):
+     """Sheet props placed for scale (loop 18): the bike, fitted like s06 (shots/layout.json)."""
+     out = {}
+@@ -111,7 +131,7 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
+         new = [o for o in bpy.data.objects if o not in before]
+         place(new, (x, y, z), turn, name)
+         reports[name] = {"tris": ch["report"].get("tris"), "height_m": ch["report"].get("height_m"),
+-                         "pose": pose, "at": [x, y, z],
++                         "pose": pose, "at": [x, y, z], "floor_contact_cm": floor_contact_cm(new, z),
+                          "pose_report": ch["report"].get("pose_report")}
+     return reports
+ 
+diff --git a/story/shots.json b/story/shots.json
+index b053ff3..9c0b1a4 100644
+--- a/story/shots.json
++++ b/story/shots.json
+@@ -912,9 +912,9 @@
+         "garden_wall"
+       ],
+       "camera": {
+-        "shot": "medium",
+-        "lens_mm": 35,
+-        "move": "pan down the wall"
++        "shot": "low, along the wall top",
++        "lens_mm": 50,
++        "move": "slow track along the wall"
+       },
+       "action": "Luna walks the garden wall like a stage, then hops down beside Harika, tail curling in a spiral to the music.",
+       "audio": [
+diff --git a/story/style.json b/story/style.json
+index 3b11087..bd005ac 100644
+--- a/story/style.json
++++ b/story/style.json
+@@ -272,7 +272,7 @@
+     "key_color": "#FFB866",
+     "key_energy": 3.2,
+     "key_angle_deg": [
+-     8,
++     12,
+      70
+     ],
+     "fill_color": "#C98FB8",
+@@ -281,7 +281,11 @@
+     "sky_bottom": "#FFE0A3",
+     "shadow_tint": "#8A5A8C",
+     "exposure": 0.1,
+-    "mood": "glowing, orange rim light, long shadows"
++    "mood": "glowing, orange rim light, long shadows",
++    "ramp_stop_scale": 0.4,
++    "ramp_note": "loop 24: sun raised 8->12 deg and ramp stops x0.40 so the lit lawn sits in the base band and cast/contact shadows read (measured Shader-to-RGB: ambient-only lawn ~0.14, sunlit lawn ~0.19); sun angle 0.5 deg + shadow filter 0.3 so the long tree/wall/character shadows have clean toon edges",
++    "sun_angle_deg": 0.5,
++    "shadow_filter_radius": 0.3
+    },
+    "blue_night": {
+     "key_color": "#9DB7FF",
