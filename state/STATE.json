@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 28,
+  "loop": 29,
   "loop_budget": 50,
   "phase": "P4",
-  "lock": {
-    "loop": 28,
-    "started": "2026-12-15T02:53:55Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 27,
-    "score": 74,
-    "commit": "2ccd3a1097830cf370c7927b3a38f1d42a8f16ee"
+    "loop": 28,
+    "score": 76,
+    "commit": "aa2b63f8ac16ed2d60d4d2b3d4a0e62a946d2ef2"
   },
   "best": {
-    "loop": 27,
-    "score": 74,
-    "commit": "2ccd3a1097830cf370c7927b3a38f1d42a8f16ee"
+    "loop": 28,
+    "score": 76,
+    "commit": "aa2b63f8ac16ed2d60d4d2b3d4a0e62a946d2ef2"
   },
   "kept_commits": [
     {
@@ -122,6 +119,11 @@
       "loop": 27,
       "score": 74,
       "commit": "2ccd3a1097830cf370c7927b3a38f1d42a8f16ee"
+    },
+    {
+      "loop": 28,
+      "score": 76,
+      "commit": "aa2b63f8ac16ed2d60d4d2b3d4a0e62a946d2ef2"
     }
   ],
   "needs_you_loops": [
@@ -130,6 +132,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 28 (P4): code fixes the Evaluator ranked first (put wheel_parts back in the s07 report, measure the gate gap instead of hard-coding it, measure Coco's paw slide through the turn and sit), then finish s07: a readable garden gate near Coco (camera or gate swing), a stepping turn instead of the pivot, a bigger wag, and soften the straddle (pinafore + right knee). Then animate s05 (helmet buckle at the gate). Still open: garden --with-check determinism, s21 head crop, dance-hall bench leg.",
+  "next_hint": "Loop 29 (P4): animate s05 (Harika buckles her helmet at the front gate, checks the strap with two fingers, waves to a parent silhouette at the doorway; Coco wags beside the bike). If time is left, s07 remainder from PENALTIES.md: gate swung away from the camera line + hinge post so the opening reads, Coco eases her stop from the trot and trots back in through the gate, tail lifted 35-45 deg for the wag, straddle with the right foot on the raised pedal. Still open: garden --with-check determinism, s21 head crop, dance-hall bench leg.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
