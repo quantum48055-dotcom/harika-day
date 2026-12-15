@@ -1,9 +1,13 @@
 {
   "film": "Harika's Day",
-  "loop": 25,
+  "loop": 26,
   "loop_budget": 50,
   "phase": "P3",
-  "lock": null,
+  "lock": {
+    "loop": 26,
+    "set_at": "2026-12-15T01:58:41Z",
+    "note": "loop 25 log/patch never reached origin; loop 26 redoes its fixes"
+  },
   "last_kept": {
     "loop": 23,
     "score": 69,
