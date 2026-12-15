@@ -44,3 +44,6 @@ edge-on sliver half behind a pot; pivot skates hind paws ~20 px; wag is a small 
 hard-coded), 5 pass. Top penalties: code (s07 report lost wheel_parts so run_eval flags a false wheel penalty;
 hard-coded gate gap; Coco slide not measured through turn/sit), rest of the s07 beat (readable gate, trot back in,
 stepping turn, bigger wag), straddle pose (pinafore fans flat, right knee splays out). Full list: PENALTIES.md.
+
+## Decide
+Gates pass, 74 >= 67 and 74 > last_kept 72 -> **KEEP** (commit 2ccd3a1097830cf370c7927b3a38f1d42a8f16ee); new best (was 72).
