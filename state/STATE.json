@@ -1,22 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 29,
+  "loop": 30,
   "loop_budget": 50,
   "phase": "P4",
-  "lock": {
-    "loop": 29,
-    "started": "2026-12-15T03:12:58Z",
-    "session": "cmsg_01D7XQXHcZMRiqNQHxqEcWuf6RpUwMSH2RKJRXsAgXLkfv"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 28,
-    "score": 76,
-    "commit": "aa2b63f8ac16ed2d60d4d2b3d4a0e62a946d2ef2"
+    "loop": 29,
+    "score": 77,
+    "commit": "d1ab5c07976cefc81349cc6cdd7e9b1d063c53d5"
   },
   "best": {
-    "loop": 28,
-    "score": 76,
-    "commit": "aa2b63f8ac16ed2d60d4d2b3d4a0e62a946d2ef2"
+    "loop": 29,
+    "score": 77,
+    "commit": "d1ab5c07976cefc81349cc6cdd7e9b1d063c53d5"
   },
   "kept_commits": [
     {
@@ -128,6 +124,11 @@
       "loop": 28,
       "score": 76,
       "commit": "aa2b63f8ac16ed2d60d4d2b3d4a0e62a946d2ef2"
+    },
+    {
+      "loop": 29,
+      "score": 77,
+      "commit": "d1ab5c07976cefc81349cc6cdd7e9b1d063c53d5"
     }
   ],
   "needs_you_loops": [
@@ -136,6 +137,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 29 (P4): animate s05 (Harika buckles her helmet at the front gate, checks the strap with two fingers, waves to a parent silhouette at the doorway; Coco wags beside the bike). If time is left, s07 remainder from PENALTIES.md: gate swung away from the camera line + hinge post so the opening reads, Coco eases her stop from the trot and trots back in through the gate, tail lifted 35-45 deg for the wag, straddle with the right foot on the raised pedal. Still open: garden --with-check determinism, s21 head crop, dance-hall bench leg.",
+  "next_hint": "Loop 30 (P4): s05 wave layout fix (camera or door so her face stays <=80 deg from the lens while she looks at the parent, hip/foot step instead of the 110 deg neck twist, darker doorway so the parent reads as a person; visible strap ends before the click) OR, per the Part B plan, s07 leftovers: gate swung away from the camera line + hinge post so the opening reads, Coco eases out of the trot and trots back in through the gate, tail lifted for the wag, right foot on the raised pedal in the straddle. Pick by PENALTIES.md rank. Still open: garden --with-check determinism, s21 head crop, dance-hall bench leg, white box under the raised arm (s05/s07).",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
