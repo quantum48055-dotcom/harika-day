@@ -1,22 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 26,
+  "loop": 27,
   "loop_budget": 50,
-  "phase": "P3",
-  "lock": {
-    "loop": 26,
-    "set_at": "2026-12-15T01:58:41Z",
-    "note": "loop 25 log/patch never reached origin; loop 26 redoes its fixes"
-  },
+  "phase": "P4",
+  "lock": null,
   "last_kept": {
-    "loop": 23,
-    "score": 69,
-    "commit": "a84d7166f7fe7ff46deffe05960a94dc90e0692f"
+    "loop": 26,
+    "score": 72,
+    "commit": "f032039cb40a468aad298b3a3abba3e86afba629"
   },
   "best": {
-    "loop": 22,
-    "score": 70,
-    "commit": "d7bdde86fc483555fe01fe4cc2aedf55ea3eec9a"
+    "loop": 26,
+    "score": 72,
+    "commit": "f032039cb40a468aad298b3a3abba3e86afba629"
   },
   "kept_commits": [
     {
@@ -113,6 +109,11 @@
       "loop": 23,
       "score": 69,
       "commit": "a84d7166f7fe7ff46deffe05960a94dc90e0692f"
+    },
+    {
+      "loop": 26,
+      "score": 72,
+      "commit": "f032039cb40a468aad298b3a3abba3e86afba629"
     }
   ],
   "needs_you_loops": [
@@ -121,6 +122,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 25 CHECK-IN: re-apply state/patches/loop24_rejected.diff (garden sun/ramp fix, s28 wall-top camera, door view, floor_contact_cm) and fix what failed: tone the golden-hour lawn back toward loop 23's value (no brighter/more saturated), add a readable contact shadow under feet, keep the bench whole in the door view, run floor_contact on every set report and treat missing as a fail, lift Coco/Luna 2-3 cm. Then render review frames + re-plan loops 26-50 for the user.",
+  "next_hint": "Loop 27 (P4): finish s07's parting beat (Harika's straddle stop with a foot down, look back, wave; Coco's sit turned side-on; a garden gate at the corner so Coco can trot back in), then animate the next title card (s05 helmet buckle at the gate). Also: garden --with-check for determinism, README rows for loop 26, music-room Harika framing after the 10 cm settle (s21 head crop).",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
