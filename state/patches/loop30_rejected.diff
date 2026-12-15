@@ -1,0 +1,274 @@
+diff --git a/README.md b/README.md
+index 8f2c045..8a41b9e 100644
+--- a/README.md
++++ b/README.md
+@@ -192,8 +192,13 @@ once) and checks every name has a skeleton.
+   frames), then sits; `pets.paw_drift_cm` measures the sit hold. Shot `foot_slide_cm` = max of trot, turn, sit
+   hold and Harika's planted foot. `coco_tail_lift_deg` lifts the sit tail so the wag reads; the pedal knee's
+   pole turns in during the straddle (`stop_knee_pole_R`). `wheel_parts` is back in the report.
+-- s05, loop 29 (`stage_helmet`, layout keys in `shots/layout.json` s05): on the footpath in front of the open
+-  garden gate s07 uses, Harika stands beside her bike, parked on a kickstand (`bike_lean_deg`, `bike_yaw_deg`).
++- s05, loops 29–30 (`stage_helmet`, layout keys in `shots/layout.json` s05): loop 30 restaged it inside the garden
++  by the front door (the loop 29 footpath layout put the door ~150° from the lens, so her face turned away while
++  waving). Harika stands on the path ~1 m from the house front with the doorway to her right; the camera (30 mm) sits
++  low in the garden to her front-left looking along the house front, so the door is ~66° from the lens as seen from
++  her. The bike is parked beside her on a kickstand (`bike_lean_deg`, `bike_yaw_deg`), pointing out to the gate.
++  The doorway has a dim warm hallway, an open door leaf hinged away from the camera (`door_hinge_side`) and a parent
++  silhouette with neck, shoulders and a bun whose wave bends at the elbow. Canopies never count as ground.
+   Positions (`harika_at`, `bike_at`, `coco_at`, camera) are relative to the gate centre and the wall line.
+   `timing_s` drives the beats: she looks down and raises both hands to the helmet buckle (armature-space
+   `_reach` two-bone IK to the buckle), the buckle pops at `click` inside h060, she looks up for the line, the
+diff --git a/eval/run_eval.py b/eval/run_eval.py
+index a39926a..b98cf64 100644
+--- a/eval/run_eval.py
++++ b/eval/run_eval.py
+@@ -711,7 +711,7 @@ def evaluate(args):
+         "score": raw if gates_pass else 0,
+         "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": None,
+                     "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds(args["touched"]),
+-                    "floor_contact": floor_contact()},
++                    "floor_contact": floor_contact(), "face_to_camera": face_to_camera()},
+     }
+ 
+ 
+@@ -732,6 +732,22 @@ def floor_contact(tol_cm=2.0):
+     return {"worst_cm": worst, "tol_cm": tol_cm, "off_floor": off}
+ 
+ 
++def face_to_camera(limit_deg=80.0):
++    """Loop 30: while a character looks at someone off-axis (s05 wave), the face must stay within limit_deg of
++    the lens (3/4 view or better). Reads face_to_camera_deg_* from the shot build reports."""
++    d, worst, over = rel("state/previews/latest"), None, []
++    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
++        if not fn.endswith("_build.json"):
++            continue
++        for who, v in (load_json(f"state/previews/latest/{fn}").items()):
++            vals = {k: x for k, x in v.items() if k.startswith("face_to_camera_deg")} if isinstance(v, dict) else {}
++            for k, x in vals.items():
++                worst = x if worst is None else max(worst, x)
++                if x > limit_deg:
++                    over.append(f"{fn[:-11]}/{who} {k} {x}")
++    return {"worst_deg": worst, "limit_deg": limit_deg, "over": over, "pass": not over}
++
++
+ def foot_slide_worst():
+     """Loop 13: worst stance-foot drift (cm) reported by any built shot (pets.foot_slide_cm)."""
+     vals = []
+diff --git a/shots/build_shot.py b/shots/build_shot.py
+index 1b6825b..cdf6b8e 100644
+--- a/shots/build_shot.py
++++ b/shots/build_shot.py
+@@ -460,29 +460,50 @@ def clear_view(eye, targets, coll_names=("trunk", "canopy"), pad=0.3, spots=(),
+     return hidden
+ 
+ 
+-def doorway_with_parent(house, door_x, mat_fn, coll, fps, f0, wave_t, wave_hz, swing_deg):
++def doorway_with_parent(house, door_x, mat_fn, coll, fps, f0, wave_t, wave_hz, swing_deg, hinge_side="right"):
+     """Loop 29: a lit doorway on the house front and a parent seen only as a dark silhouette in it, waving
+     (one arm on a pivot swinging in the door plane). No face, no detail. Lives in SET (not inked)."""
+     front_y = house.location.y - house.dimensions.y / 2
+     dw, dh = 1.0, 2.05
+-    lit = mat_fn("door_light", "#F6DFAE")
++    # loop 30: a dim warm hallway (not a pale panel) so the dark figure reads as a person in a doorway,
++    # an open door leaf on the hinge side, and a rounder silhouette (neck, shoulders, hair bun, mitten hand)
++    lit = mat_fn("door_light", "#C9A06E")
+     frame = mat_fn("door_frame", "#E9E2D2")
++    leaf_m = mat_fn("door_leaf", "#7E93A8")
+     dark = mat_fn("parent_silhouette", "#3B3446")
+     parts = [geo.box("door_frame", (dw + 0.16, 0.05, dh + 0.08), (door_x, front_y - 0.02, (dh + 0.08) / 2), frame, coll),
+              geo.box("door_light", (dw, 0.05, dh), (door_x, front_y - 0.045, dh / 2), lit, coll)]
++    leaf_piv = bpy.data.objects.new("door_leaf_hinge", None)
++    coll.objects.link(leaf_piv)
++    hinge = 1.0 if hinge_side == "right" else -1.0         # the hinge away from the camera keeps the doorway open
++    leaf_piv.location = (door_x + hinge * dw / 2, front_y - 0.07, 0.0)
++    leaf = geo.box("door_leaf", (dw * 0.92, 0.04, dh - 0.04), (-hinge * dw * 0.46, 0.0, (dh - 0.04) / 2), leaf_m, coll)
++    leaf.parent = leaf_piv
++    leaf_piv.rotation_euler = (0.0, 0.0, math.radians(hinge * 75.0))     # swung out toward the garden
++    parts.append(leaf)
+     y = front_y - 0.16
+     sil = [geo.cylinder("parent_body", 0.17, 0.95, (door_x, y, 0.95), dark, coll, radius2=0.2, segments=12),
+            geo.cylinder("parent_legs", 0.15, 0.5, (door_x, y, 0.25), dark, coll, segments=12),
+-           geo.sphere("parent_head", 0.12, (door_x, y, 1.6), dark, coll, seg=12, rings=8),
++           geo.sphere("parent_shoulders", 0.22, (door_x, y, 1.36), dark, coll, scale=(1.0, 0.6, 0.55), seg=12, rings=8),
++           geo.cylinder("parent_neck", 0.055, 0.12, (door_x, y, 1.5), dark, coll, segments=10),
++           geo.sphere("parent_head", 0.12, (door_x, y, 1.62), dark, coll, seg=12, rings=8),
++           geo.sphere("parent_bun", 0.06, (door_x, y + 0.08, 1.72), dark, coll, seg=10, rings=6),
+            geo.limb("parent_arm_down", (door_x - 0.2, y, 1.38), (door_x - 0.24, y, 0.78), 0.05, dark, coll)]
+     piv = bpy.data.objects.new("parent_wave_pivot", None)
+     coll.objects.link(piv)
+     piv.location = (door_x + 0.2, y, 1.38)
+-    arm = geo.limb("parent_arm_wave", (0.0, 0.0, 0.0), (0.0, 0.0, 0.55), 0.05, dark, coll)
++    arm = geo.limb("parent_arm_wave", (0.0, 0.0, 0.0), (0.0, 0.0, 0.3), 0.05, dark, coll)
+     arm.parent = piv
+-    hand = geo.sphere("parent_hand", 0.07, (0.0, 0.0, 0.58), dark, coll, seg=10, rings=6)
+-    hand.parent = piv
+-    for ob in sil + [arm, hand]:
++    elbow = bpy.data.objects.new("parent_wave_elbow", None)      # loop 30: bent elbow, forearm leads the wave
++    coll.objects.link(elbow)
++    elbow.parent = piv
++    elbow.location = (0.0, 0.0, 0.3)
++    elbow.rotation_mode = "XYZ"
++    fore = geo.limb("parent_forearm_wave", (0.0, 0.0, 0.0), (0.0, 0.0, 0.27), 0.045, dark, coll)
++    fore.parent = elbow
++    hand = geo.sphere("parent_hand", 0.085, (0.0, 0.0, 0.32), dark, coll, seg=10, rings=6)
++    hand.parent = elbow
++    for ob in sil + [arm, fore, hand]:
+         if hasattr(ob, "visible_shadow"):
+             ob.visible_shadow = False
+     piv.rotation_mode = "XYZ"
+@@ -501,10 +522,14 @@ def doorway_with_parent(house, door_x, mat_fn, coll, fps, f0, wave_t, wave_hz, s
+             a = 25.0 + (160.0 - 25.0) * min(1.0, (t - tb) / 0.4)
+         piv.rotation_euler = (0.0, math.radians(a), 0.0)   # about Y: in the door (X-Z) plane
+         piv.keyframe_insert("rotation_euler", frame=f)
++        lag = 8.0 * math.sin(2 * math.pi * wave_hz * (t - ta - 0.3) - 0.8) if ta + 0.3 <= t <= tb else 0.0
++        bend = 0.0 if a > 100.0 else 0.55 * a + lag
++        elbow.rotation_euler = (0.0, math.radians(-bend), 0.0)   # forearm back toward upright, lagging the swing
++        elbow.keyframe_insert("rotation_euler", frame=f)
+     cycles = sum(1 for i in range(1, len(angles) - 1) if angles[i] > angles[i - 1] and angles[i] >= angles[i + 1])
+     return {"door_x": round(door_x, 3), "door_front_y": round(front_y, 3), "silhouette_parts": len(sil) + 2,
+             "detail": "silhouette only: no face, no features", "wave_s": list(wave_t), "wave_cycles": cycles,
+-            "wave_swing_deg": swing_deg}
++            "wave_swing_deg": swing_deg, "elbow_bend": "0.55 x shoulder angle + 8 deg lag", "door_leaf": "open, hinge away from camera"}
+ 
+ 
+ def _head_pose(pose, yaw_n, yaw_h, pitch_h=0.0, yaw_c=0.0):
+@@ -607,11 +632,14 @@ def stage_helmet(shot, lay, cast_coll, mat_fn, palette, fps):
+     seg = lay["_seg"]
+     tl = lay["timing_s"]
+     door = doorway_with_parent(house, door_x, mat_fn, set_coll, fps, f0, tl["parent_wave"],
+-                               lay.get("parent_wave_hz", 1.4), lay.get("parent_wave_deg", 30.0))
++                               lay.get("parent_wave_hz", 1.4), lay.get("parent_wave_deg", 30.0),
++                               lay.get("door_hinge_side", "right"))
+     from sets import render_set
+ 
++    canopies = {o.name for o in bpy.context.scene.objects if o.name.startswith("canopy")}   # never ground (loop 30)
++
+     def ground_at(rel):
+-        gz = render_set.surface_z_below(gcx + rel[0], gwy + rel[1], 2.0, set())
++        gz = render_set.surface_z_below(gcx + rel[0], gwy + rel[1], 2.0, canopies)
+         return gz if gz is not None else -0.055
+     ground_z = ground_at(lay["harika_at"])
+     ce, ct = lay["camera_rel"]["eye"], lay["camera_rel"]["target"]
+@@ -653,7 +681,7 @@ def stage_helmet(shot, lay, cast_coll, mat_fn, palette, fps):
+     pose = arm.pose.bones
+     for p in pose:
+         p.rotation_mode = "QUATERNION"
+-    cast_names = {o.name for o in cast_coll.all_objects}
++    cast_names = {o.name for o in cast_coll.all_objects} | canopies
+     h_contact = _settle(new, hroot, cast_names, "harika", set_coll, seg, 0.3)
+     # chin buckle (armature space, head at rest)
+     inv = arm.matrix_world.inverted()
+@@ -761,7 +789,7 @@ def stage_helmet(shot, lay, cast_coll, mat_fn, palette, fps):
+     clip["keys"] = [dict(stand_key, t=0.0), dict(stand_key, t=1.0)]
+     clip["sway"] = lay["coco_wag"]
+     _k, pm0 = pets.pose_pet(cc, stand_key, 0.0, clip["sway"])
+-    c_contact = _settle(cnew, croot, {o.name for o in cast_coll.all_objects}, "coco", set_coll, seg, 0.2)
++    c_contact = _settle(cnew, croot, {o.name for o in cast_coll.all_objects} | canopies, "coco", set_coll, seg, 0.2)
+     wag = pets.key_clip(cc, clip, f0, fps, step=2, dur=(f1 - f0) / fps)
+     paw = pets.paw_drift_cm(cc, f0, f1, scene)
+     hips_z = cc["rig"].matrix_world @ cc["rig"].data.bones["hips"].tail_local
+diff --git a/shots/layout.json b/shots/layout.json
+index 9f19b1e..ede090c 100644
+--- a/shots/layout.json
++++ b/shots/layout.json
+@@ -144,7 +144,7 @@
+  },
+  "s05": {
+   "staging": "helmet",
+-  "note": "Loop 29: s05 helmet buckle. On the footpath in front of the open garden gate s07 uses (gate nearest x=4, left side, open 70 deg into the garden) Harika stands beside her bike, parked on a kickstand pointing down the street (+X, the s06 ride). Positions are relative to the gate centre (x) and the wall line (y). The house door (door_dx along the house front) is seen over the wall and through the open gate; she looks back over her right shoulder (chest/neck/head twist, look_limits_deg) and waves with the door-side hand. Times in seconds from the shot start; h060 'Helmet on!' plays 1.5-2.5 s.",
++  "note": "Loop 30: s05 restaged inside the garden by the front door so her face stays toward the lens while she looks at the parent. Gate nearest x=4 (open 70 deg, behind the camera). Positions are relative to the gate centre (x) and the wall line (y); the house front is 4 m behind the wall. Harika stands on the path ~1 m from the house front, the doorway 1.7 m to her right and a little behind (door_dx), the camera low in the garden to her front-left looking along the house front, so the door is ~65 deg from the lens as seen from her. The bike is parked on its kickstand beside her, pointing out to the gate (side-on to the lens); Coco stands in front of her. Loop 29 layout: footpath outside the gate (door ~150 deg from the lens, face away while waving). Times in seconds from the shot start; h060 'Helmet on!' plays 1.5-2.5 s.",
+   "stop_near_x": 4.0,
+   "gate_open_deg": 70,
+   "bike_seat": [
+@@ -158,31 +158,31 @@
+   "crank_len": 0.12,
+   "bike_lean_deg": 4.0,
+   "bike_at": [
+-   1.35,
+-   -0.78
++   0.77,
++   2.49
+   ],
+   "harika_at": [
+-   0.05,
+-   -1.05
++   -0.08,
++   2.94
+   ],
+   "coco_at": [
+-   2.05,
+-   -1.35
++   -0.71,
++   3.4
+   ],
+   "coco_yaw_deg": -40,
+-  "harika_turn_to_door_deg": -22.0,
+-  "door_dx": -2.4,
++  "harika_turn_to_door_deg": -20.0,
++  "door_dx": -1.68,
+   "outfit": "school",
+   "camera_rel": {
+    "eye": [
+-    1.25,
+-    -5.05,
+-    1.1
++    -3.98,
++    0.5,
++    1.15
+    ],
+    "target": [
+-    0.8,
+-    -0.6,
+-    0.9
++    -0.96,
++    3.12,
++    0.95
+    ]
+   },
+   "timing_s": {
+@@ -216,8 +216,8 @@
+    "smile_from": 2.6
+   },
+   "buckle_look_down_deg": 14.0,
+-  "buckle_apart_m": 0.05,
+-  "buckle_fwd_m": 0.05,
++  "buckle_apart_m": 0.03,
++  "buckle_fwd_m": 0.02,
+   "buckle_down_m": 0.035,
+   "wave_hz": 1.6,
+   "wave_swing_deg": 26.0,
+@@ -234,12 +234,12 @@
+    60,
+    70
+   ],
+-  "bike_yaw_deg": 0.0,
++  "bike_yaw_deg": -90.0,
+   "look_limits_deg": [
+    35.0,
+    65.0,
+    110.0
+   ],
+-  "wave_extra_yaw_deg": 10.0
++  "wave_extra_yaw_deg": 0.0
+  }
+ }
+diff --git a/state/loop_render_s.json b/state/loop_render_s.json
+index e64b8a7..1895d29 100644
+--- a/state/loop_render_s.json
++++ b/state/loop_render_s.json
+@@ -1 +1 @@
+-{"loop": 29, "check_render_s": 110, "note": "s05 layout check frames: 13 frames over 3 check builds (about 8 s each)"}
++{"loop": 30, "check_render_s": 115, "note": "s05 restage check frames: 14 single-frame renders (each run ~18 s wall incl. ~10 s build; ~8 s render)"}
+diff --git a/story/shots.json b/story/shots.json
+index 9c0b1a4..2ef5e7c 100644
+--- a/story/shots.json
++++ b/story/shots.json
+@@ -176,7 +176,7 @@
+       ],
+       "camera": {
+         "shot": "medium",
+-        "lens_mm": 35,
++        "lens_mm": 30,
+         "move": "static"
+       },
+       "action": "At the front gate Harika buckles her helmet, checks the strap with two fingers, and waves goodbye to a parent at the doorway, seen only as a silhouette and a waving hand. Coco wags beside the bike.",

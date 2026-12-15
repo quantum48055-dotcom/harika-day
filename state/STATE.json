@@ -1,12 +1,9 @@
 {
   "film": "Harika's Day",
-  "loop": 30,
+  "loop": 31,
   "loop_budget": 50,
   "phase": "P4",
-  "lock": {
-    "loop": 30,
-    "set_at": "2026-12-15T03:36:49Z"
-  },
+  "lock": null,
   "last_kept": {
     "loop": 29,
     "score": 77,
@@ -140,6 +137,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 30 (P4): s05 wave layout fix (camera or door so her face stays <=80 deg from the lens while she looks at the parent, hip/foot step instead of the 110 deg neck twist, darker doorway so the parent reads as a person; visible strap ends before the click) OR, per the Part B plan, s07 leftovers: gate swung away from the camera line + hinge post so the opening reads, Coco eases out of the trot and trots back in through the gate, tail lifted for the wag, right foot on the raised pedal in the straddle. Pick by PENALTIES.md rank. Still open: garden --with-check determinism, s21 head crop, dance-hall bench leg, white box under the raised arm (s05/s07).",
+  "next_hint": "Loop 31 (P4): re-apply state/patches/loop30_rejected.diff (s05 by the front door: face 65.6 deg, twist 45.6) with the loop 30 Evaluator fixes: door/camera so the parent is no taller than Harika on screen (35 mm or camera ~0.8 m closer, Harika >= 140 px), elbow bend through the whole wave and arm capped ~135 deg so the hand stays under the lintel, end the wave with a look back to the lens and a smile (f966-1002), Coco turned 35-45 deg toward Harika, dress hem over the parent's legs; add face_to_camera to gates_pass. Animation loops left: 31-32; many shots are still storyboard cards.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
