@@ -111,7 +111,9 @@ children in the aisles.
 Each set JSON has a `sheet` block: `views` (label, tod, cam, target; a view naming a `shot` takes its lens
 from `story/shots.json`, others give `lens_mm`), `places` for the cast (at, turn, optional pet `pose`),
 `outfits`, `helmets`, `props` (the bike, fitted as in s06) and `check_tods`. `render_set.py` has no set
-data of its own. The determinism check builds the set with its cast twice at every `check_tods` time of
+data of its own. Loop 24: each placed character's report carries `floor_contact_cm` (lowest evaluated mesh
+point against its floor, world space, after placement; > 0 floats, < 0 sinks); `run_eval` lists everyone off by > 2 cm
+under `metrics.floor_contact`. The determinism check builds the set with its cast twice at every `check_tods` time of
 day (bedroom: dawn, bright_morning, blue_night) and compares scene object count and tris. The guard is
 built with his STOP plate wherever he is placed; `chars/cast.py` measures `stop_sign.profile_clear_m`
 (plate-to-head gap in profile; the lineup check wants >= 0.1 m). His grip is tuned in the guard skeleton
@@ -137,6 +139,10 @@ seeded tufts and stepping stones, the house's back wall (veranda door, steps, tw
 garden wall along the back with a marigold bed in front (Luna walks it in s28), a mango tree with a clustered
 canopy and mangoes, pots, and the sketchbook on the wall cap (inked key prop). Sheet: Harika in the adavu stance,
 Coco sitting, Luna on the wall. No words, numbers, logos or religious objects.
+Loop 24: the golden-hour segment in `story/style.json` raises the sun to 12 deg, sharpens its shadows
+(`sun_angle_deg` 0.5, `shadow_filter_radius` 0.3) and scales the toon ramp stops (`ramp_stop_scale` 0.40), because
+a grazing sun lit the lawn below the base stop and no cast shadow could show. The sketchbook now stands open on the
+wall cap, propped back `prop_deg` from vertical and facing the lawn. s28 looks along the wall top (lens 50).
 
     xvfb-run -a python3 sets/render_set.py dance_hall --with-check
     xvfb-run -a python3 sets/render_set.py music_room --with-check

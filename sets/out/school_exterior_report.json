@@ -16,9 +16,9 @@
         2.0
       ],
       "lens_mm": 28,
-      "tris": 63736,
-      "line_art_strokes": 155,
-      "render_s": 7.9,
+      "tris": 63802,
+      "line_art_strokes": 162,
+      "render_s": 5.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -36,9 +36,9 @@
         2.75
       ],
       "lens_mm": 35,
-      "tris": 63736,
-      "line_art_strokes": 126,
-      "render_s": 9.6,
+      "tris": 63802,
+      "line_art_strokes": 117,
+      "render_s": 10.7,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -56,9 +56,9 @@
         2.0
       ],
       "lens_mm": 28,
-      "tris": 63736,
-      "line_art_strokes": 143,
-      "render_s": 8.9,
+      "tris": 63802,
+      "line_art_strokes": 148,
+      "render_s": 11.4,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -76,14 +76,14 @@
         1.4
       ],
       "lens_mm": 24,
-      "tris": 63736,
-      "line_art_strokes": 190,
-      "render_s": 9.1,
+      "tris": 63802,
+      "line_art_strokes": 200,
+      "render_s": 10.8,
       "lamp_on": false,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 63736,
+  "tris_max_with_cast": 63802,
   "tris_budget": 1500000,
   "set_objects": 135,
   "key_props_line_art": [
@@ -104,18 +104,34 @@
       "at": [
         -1.9,
         2.15,
-        0.12
-      ]
+        0.02
+      ],
+      "floor_contact_cm": 0.37,
+      "contact_before_settle_cm": 10.0,
+      "settled_cm": -10.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
+      "pose_report": null
     },
     "classmate_1": {
       "tris": 4976,
       "height_m": 1.329,
       "pose": null,
       "at": [
-        0.3,
-        4.4,
-        0.0
-      ]
+        0.25,
+        5.05,
+        0.0425
+      ],
+      "floor_contact_cm": 0.39,
+      "contact_before_settle_cm": -4.25,
+      "settled_cm": 4.25,
+      "contact_shadow": {
+        "surface_z": 0.0225,
+        "radius_m": 0.3
+      },
+      "pose_report": null
     },
     "classmate_3": {
       "tris": 4976,
@@ -124,8 +140,16 @@
       "at": [
         1.2,
         4.9,
-        0.0
-      ]
+        0.0425
+      ],
+      "floor_contact_cm": 0.36,
+      "contact_before_settle_cm": -4.25,
+      "settled_cm": 4.25,
+      "contact_shadow": {
+        "surface_z": 0.0225,
+        "radius_m": 0.3
+      },
+      "pose_report": null
     },
     "bike": [
       -2.6,
@@ -133,7 +157,24 @@
       0.12
     ]
   },
-  "render_s_total": 35.6,
+  "render_s_total": 38.9,
   "note": "invented school front; the only words are the gate sign (config school_sign); even toon set",
-  "determinism": null
+  "determinism": {
+    "by_tod": {
+      "bright_morning": {
+        "runs": [
+          [
+            258,
+            63802
+          ],
+          [
+            258,
+            63802
+          ]
+        ],
+        "identical": true
+      }
+    },
+    "identical": true
+  }
 }

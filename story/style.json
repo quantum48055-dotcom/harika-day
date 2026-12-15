@@ -272,7 +272,7 @@
     "key_color": "#FFB866",
     "key_energy": 3.2,
     "key_angle_deg": [
-     8,
+     12,
      70
     ],
     "fill_color": "#C98FB8",
@@ -281,7 +281,11 @@
     "sky_bottom": "#FFE0A3",
     "shadow_tint": "#8A5A8C",
     "exposure": 0.1,
-    "mood": "glowing, orange rim light, long shadows"
+    "mood": "glowing, orange rim light, long shadows",
+    "ramp_stop_scale": 0.4,
+    "ramp_note": "loop 26: stops stay x0.40 (x0.55 lost the cast shadows again); the lawn base colour moved to a warmer olive in sets/garden.json instead. loop 24: sun raised 8->12 deg and ramp stops x0.40 so the lit lawn sits in the base band and cast/contact shadows read (measured Shader-to-RGB: ambient-only lawn ~0.14, sunlit lawn ~0.19); sun angle 0.5 deg + shadow filter 0.3 so the long tree/wall/character shadows have clean toon edges",
+    "sun_angle_deg": 0.5,
+    "shadow_filter_radius": 0.3
    },
    "blue_night": {
     "key_color": "#9DB7FF",

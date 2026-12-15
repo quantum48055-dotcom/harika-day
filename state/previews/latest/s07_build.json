@@ -1,0 +1,97 @@
+{
+  "shot": "s07",
+  "set": "street",
+  "cast_resolved": [
+    "harika",
+    "coco"
+  ],
+  "tod": "bright_morning",
+  "frames": [
+    1272,
+    1439
+  ],
+  "lens_mm": 50.0,
+  "tris": 49674,
+  "line_art": true,
+  "line_art_source": "CAST",
+  "line_art_strokes": 121,
+  "line_art_radius_m": 0.0144,
+  "cast_objects": 78,
+  "set_objects": 377,
+  "cast": [
+    "harika",
+    "bike",
+    "helmet",
+    "backpack",
+    "coco"
+  ],
+  "wheel_r": 0.254,
+  "wheel_parts": {
+    "tyre": "torus ring",
+    "hub": true,
+    "spokes": 6,
+    "spokes_line_art_usage": [
+      "EXCLUDE"
+    ]
+  },
+  "rider": {
+    "rider": "factory",
+    "outfit": "school",
+    "helmet_on": true,
+    "backpack": "harika_backpack",
+    "hand_to_grip_cm": 0.12,
+    "rider_lean_deg": 22,
+    "foot_to_pedal_cm": 0.0,
+    "unreachable_frames": 0,
+    "pedal_keys": 85,
+    "gear_ratio": 2.0,
+    "necklines": {
+      "shirt": {
+        "edge_z_min": 0.9051,
+        "edge_z_max": 0.9325,
+        "depth_m": 0.0274
+      }
+    },
+    "bike_sync_err_deg": 0.0
+  },
+  "coco": {
+    "source": "factory",
+    "trot": {
+      "gait": "flying trot",
+      "hz": 1.68,
+      "duty": 0.25,
+      "stance_stride_m": 0.208,
+      "world_stride_m": 0.833,
+      "unreachable_keys": 0,
+      "keys": 73
+    },
+    "foot_slide_cm": 0.0,
+    "stop_frame": 1344,
+    "sit_from_frame": 1347,
+    "sit": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "clip": "dog_sit",
+      "keys": 47
+    },
+    "tris": 5296,
+    "foot_slide_detail": {
+      "frames": {
+        "slide_cm": 0.0,
+        "stance_z_drift_cm": 0.0,
+        "stances": 14,
+        "samples_per_stance_min": 3
+      },
+      "subframes": {
+        "slide_cm": 1.4,
+        "stance_z_drift_cm": 0.66,
+        "stances": 14,
+        "samples_per_stance_min": 14
+      },
+      "window": "touch-down..lift-off inclusive",
+      "note": "slide_cm on rendered frames is the gated metric; subframes show interpolation between per-frame keys (not rendered)"
+    }
+  },
+  "foot_slide_cm": 0.0,
+  "staging": "corner: ride on + Coco trot, stop, sit"
+}

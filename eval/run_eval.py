@@ -696,8 +696,26 @@ def evaluate(args):
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
         "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": None,
-                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds()},
+                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds(),
+                    "floor_contact": floor_contact()},
     }
+
+
+def floor_contact(tol_cm=2.0):
+    """Loop 24: world-space contact from the set reports (render_set.floor_contact_cm): lowest mesh
+    point of each placed character against its floor. Lists everyone off the floor by > tol_cm."""
+    out_dir, worst, off = rel("sets/out"), None, []
+    for fn in sorted(os.listdir(out_dir)) if os.path.isdir(out_dir) else []:
+        if not fn.endswith("_report.json"):
+            continue
+        for name, c in (load_json(f"sets/out/{fn}").get("cast") or {}).items():
+            v = c.get("floor_contact_cm") if isinstance(c, dict) else None
+            if v is None:
+                continue
+            worst = v if worst is None or abs(v) > abs(worst) else worst
+            if abs(v) > tol_cm:
+                off.append(f"{fn[:-12]}/{name} {v} cm")
+    return {"worst_cm": worst, "tol_cm": tol_cm, "off_floor": off}
 
 
 def foot_slide_worst():

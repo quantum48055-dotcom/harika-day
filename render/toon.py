@@ -82,8 +82,12 @@ def toon_material(name, base_hex, style, seg):
     stops = ramp_spec["stops"]
     while len(els) < len(stops):
         els.new(0.5)
+    # loop 24: a low sun (golden hour) lights flat ground at a grazing angle, so lit lawn and cast
+    # shadow both fell below the base stop and no shadow showed. A segment may scale the stops
+    # (style.json ramp_stop_scale) so the lit side reads as base and only cast shadow as shadow.
+    scale = seg.get("ramp_stop_scale", 1.0)
     for el, (pos, key) in zip(els, stops):
-        el.position = pos
+        el.position = pos * scale
         el.color = (*cols[key], 1.0)
     emit = nt.nodes.new("ShaderNodeEmission")
     nt.links.new(dif.outputs["BSDF"], s2r.inputs["Shader"])
@@ -134,8 +138,10 @@ def key_light(scene, coll, seg, energy_scale=0.4):
     sun = bpy.data.lights.new("key_sun", "SUN")
     sun.color = hex_rgb(seg["key_color"])
     sun.energy = seg["key_energy"] * energy_scale
-    if hasattr(sun, "angle"):
-        sun.angle = math.radians(2.0)
+    if hasattr(sun, "angle"):   # loop 24: a segment may sharpen its cast shadows (golden hour)
+        sun.angle = math.radians(seg.get("sun_angle_deg", 2.0))
+    if "shadow_filter_radius" in seg and hasattr(sun, "shadow_filter_radius"):
+        sun.shadow_filter_radius = seg["shadow_filter_radius"]
     ob = bpy.data.objects.new("key_sun", sun)
     # Blender sun points down -Z; tilt it so light arrives from elevation/azimuth.
     ob.rotation_euler = (math.pi / 2 - elev, 0.0, azim)

@@ -16,9 +16,9 @@
         1.0
       ],
       "lens_mm": 24,
-      "tris": 111904,
-      "line_art_strokes": 285,
-      "render_s": 9.2,
+      "tris": 112036,
+      "line_art_strokes": 292,
+      "render_s": 11.0,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -36,9 +36,9 @@
         0.5
       ],
       "lens_mm": 35,
-      "tris": 111904,
-      "line_art_strokes": 316,
-      "render_s": 8.9,
+      "tris": 112036,
+      "line_art_strokes": 315,
+      "render_s": 15.0,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -56,9 +56,9 @@
         1.05
       ],
       "lens_mm": 50,
-      "tris": 111904,
-      "line_art_strokes": 199,
-      "render_s": 8.6,
+      "tris": 112036,
+      "line_art_strokes": 201,
+      "render_s": 15.0,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -76,9 +76,9 @@
         0.95
       ],
       "lens_mm": 50,
-      "tris": 111904,
+      "tris": 112036,
       "line_art_strokes": 36,
-      "render_s": 9.8,
+      "render_s": 16.6,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -96,9 +96,9 @@
         0.8
       ],
       "lens_mm": 24,
-      "tris": 111904,
-      "line_art_strokes": 343,
-      "render_s": 8.9,
+      "tris": 112036,
+      "line_art_strokes": 338,
+      "render_s": 15.3,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -106,24 +106,24 @@
       "label": "door and bench with the ankle bells",
       "tod": "warm_afternoon",
       "cam": [
-        3.85,
-        1.3,
-        1.1
+        2.9,
+        2.6,
+        1.15
       ],
       "target": [
-        4.8,
-        -1.1,
-        1.0
+        4.9,
+        0.6,
+        0.8
       ],
-      "lens_mm": 22,
-      "tris": 111904,
-      "line_art_strokes": 118,
-      "render_s": 7.7,
+      "lens_mm": 24,
+      "tris": 112036,
+      "line_art_strokes": 111,
+      "render_s": 13.7,
       "lamp_on": false,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 111904,
+  "tris_max_with_cast": 112036,
   "tris_budget": 1500000,
   "set_objects": 209,
   "key_props_line_art": [
@@ -150,6 +150,13 @@
         1.3,
         0.0
       ],
+      "floor_contact_cm": 0.05,
+      "contact_before_settle_cm": 0.05,
+      "settled_cm": 0.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "clap",
         "mittens": {
@@ -215,6 +222,13 @@
         0.4,
         0.0
       ],
+      "floor_contact_cm": -0.0,
+      "contact_before_settle_cm": -0.0,
+      "settled_cm": 0.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "adavu_stance",
         "drop_m": 0.135,
@@ -299,8 +313,15 @@
       "at": [
         -2.0,
         -1.6,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.39,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "hands_behind",
         "metrics": {
@@ -335,8 +356,15 @@
       "at": [
         -1.3,
         -1.85,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.38,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "arms_down",
         "metrics": {
@@ -371,8 +399,15 @@
       "at": [
         1.35,
         -1.7,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.36,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "hands_on_hips",
         "metrics": {
@@ -407,8 +442,15 @@
       "at": [
         2.5,
         -1.55,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.34,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "clap_open",
         "mittens": {
@@ -466,19 +508,19 @@
       }
     }
   },
-  "render_s_total": 53.2,
+  "render_s_total": 86.7,
   "note": "invented dance hall; mirror wall, plank floor, beating block + stick; no words, numbers or statues",
   "determinism": {
     "by_tod": {
       "warm_afternoon": {
         "runs": [
           [
-            378,
-            111904
+            384,
+            112036
           ],
           [
-            378,
-            111904
+            384,
+            112036
           ]
         ],
         "identical": true

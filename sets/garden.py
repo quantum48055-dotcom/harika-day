@@ -9,6 +9,8 @@ import math
 import os
 import random
 
+from mathutils import Matrix, Vector
+
 from sets import geo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -142,14 +144,23 @@ def build_pots(sp, coll, m, rng):
 
 
 def build_sketchbook(sp, coll, props_coll, m):
+    """Loop 24: the sketchbook stands open on the wall cap, propped back (sketchbook.prop_deg from
+    vertical) and facing the lawn, so it reads as her book of drawings, not a grey plank."""
     sb, wl = sp["sketchbook"], sp["wall"]
-    (x, y), (w, d, t) = sb["at"], sb["size"]
-    z = wl["h"] + 0.06
-    rot = (0, 0, math.radians(sb["turn"]))
-    y = wl["y"] + wl["t"] / 2
-    return [geo.box("sketchbook", (w, d, t), (x, y, z + t / 2), m["sketchbook"], props_coll, rot=rot),
-            geo.box("sketchbook_page", (w - 0.02, d - 0.02, 0.004), (x, y, z + t + 0.001), m["sketchbook_page"], coll,
-                    rot=rot)]
+    (x, _y), (w, d, t) = sb["at"], sb["size"]
+    tilt = math.radians(90.0 - sb.get("prop_deg", 30.0))
+    rot = (tilt, 0, math.radians(sb["turn"]))
+    up = Vector((0.0, math.cos(tilt), math.sin(tilt)))      # page height direction before the turn
+    nrm = Vector((0.0, -math.sin(tilt), math.cos(tilt)))    # page face normal before the turn
+    rz = Matrix.Rotation(math.radians(sb["turn"]), 3, "Z")
+    base = Vector((x, wl["y"] + wl["t"] / 2, wl["h"] + 0.06))
+    c = base + rz @ (up * (d / 2) + nrm * (t / 2))
+    obs = [geo.box("sketchbook", (2 * w, d, t), tuple(c), m["sketchbook"], props_coll, rot=rot)]
+    for side in (-1, 1):   # two open pages with a spine gap
+        off = rz @ (Vector((side * (w / 2 + 0.006), 0, 0)) + nrm * (t / 2 + 0.002))
+        obs.append(geo.box("sketchbook_page", (w - 0.03, d - 0.03, 0.004), tuple(c + off), m["sketchbook_page"],
+                           props_coll, rot=rot))
+    return obs
 
 
 def build_garden(coll, material_fn, seed, props_coll=None, tod="golden_hour", seg=None):

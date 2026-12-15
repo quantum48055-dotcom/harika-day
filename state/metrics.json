@@ -1,24 +1,24 @@
 {
-  "loop": 24,
+  "loop": 26,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
         "preview engine eevee",
-        "s06: 8 keyframes"
+        "s07: 8 keyframes"
       ]
     },
     "G2": {
       "pass": true,
       "notes": [
         "film 300.0s, 33 shots",
-        "animatic 300.0s, rendered ['s06']"
+        "animatic 300.0s, rendered ['s06', 's07']"
       ]
     },
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 49674, preview 264.6s"
+        "samples 8, max tris 49674, preview 423.1s"
       ]
     },
     "G4": {
@@ -91,7 +91,8 @@
     "animation": {
       "points": 3,
       "notes": [
-        "s06: bike_sync_err_deg 0.0, foot_to_pedal_cm 0.0, hand_to_grip_cm 0.12, unreachable frames 0"
+        "s06: bike_sync_err_deg 0.0, foot_to_pedal_cm 0.0, hand_to_grip_cm 0.12, unreachable frames 0",
+        "s07: bike_sync_err_deg 0.0, foot_to_pedal_cm 0.0, hand_to_grip_cm 0.12, unreachable frames 0"
       ]
     },
     "look": {
@@ -99,7 +100,8 @@
       "notes": [
         "toon shadows darken every palette colour in every segment (<= ratio x base)",
         "s06_build.json: wheels = torus ring + hub + 6 un-inked spokes",
-        "frames: 1 contact sheet(s); visual points (12) come from the Evaluator"
+        "s07_build.json: wheels = torus ring + hub + 6 un-inked spokes",
+        "frames: 2 contact sheet(s); visual points (12) come from the Evaluator"
       ]
     },
     "sound": {
@@ -120,14 +122,11 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 264.6,
+    "preview_render_s": 423.1,
     "floor_contact": {
-      "worst_cm": -3.05,
+      "worst_cm": -0.67,
       "tol_cm": 2.0,
-      "off_floor": [
-        "garden/coco -2.13 cm",
-        "garden/luna -3.05 cm"
-      ]
+      "off_floor": []
     }
   }
 }

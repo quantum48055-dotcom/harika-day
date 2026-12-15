@@ -32,7 +32,7 @@
     ],
     "places": {
       "harika": {"at": [-1.9, 2.15, 0.12], "turn": 25},
-      "classmate_1": {"at": [0.3, 4.4, 0.0], "turn": 160},
+      "classmate_1": {"at": [0.25, 5.05, 0.0], "turn": 160},
       "classmate_3": {"at": [1.2, 4.9, 0.0], "turn": 150}
     },
     "outfits": {"harika": "school"},

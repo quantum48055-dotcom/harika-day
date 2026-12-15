@@ -16,9 +16,9 @@
         1.35
       ],
       "lens_mm": 35,
-      "tris": 105846,
-      "line_art_strokes": 166,
-      "render_s": 7.3,
+      "tris": 105978,
+      "line_art_strokes": 167,
+      "render_s": 5.1,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -36,9 +36,9 @@
         0.75
       ],
       "lens_mm": 28,
-      "tris": 105846,
-      "line_art_strokes": 208,
-      "render_s": 7.7,
+      "tris": 105978,
+      "line_art_strokes": 204,
+      "render_s": 11.9,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -56,9 +56,9 @@
         0.65
       ],
       "lens_mm": 50,
-      "tris": 105846,
-      "line_art_strokes": 68,
-      "render_s": 7.7,
+      "tris": 105978,
+      "line_art_strokes": 67,
+      "render_s": 17.5,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -76,9 +76,9 @@
         0.85
       ],
       "lens_mm": 28,
-      "tris": 105846,
-      "line_art_strokes": 75,
-      "render_s": 7.1,
+      "tris": 105978,
+      "line_art_strokes": 74,
+      "render_s": 17.8,
       "lamp_on": false,
       "sun_patch": null
     },
@@ -96,14 +96,14 @@
         1.1
       ],
       "lens_mm": 24,
-      "tris": 105846,
-      "line_art_strokes": 221,
-      "render_s": 8.2,
+      "tris": 105978,
+      "line_art_strokes": 228,
+      "render_s": 19.1,
       "lamp_on": false,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 105846,
+  "tris_max_with_cast": 105978,
   "tris_budget": 1500000,
   "set_objects": 303,
   "key_props_line_art": [
@@ -133,6 +133,13 @@
         3.3,
         0.0
       ],
+      "floor_contact_cm": 0.05,
+      "contact_before_settle_cm": 0.05,
+      "settled_cm": 0.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": null
     },
     "harika": {
@@ -142,17 +149,39 @@
       "at": [
         0.28,
         -0.85,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.37,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "draw_reach",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.205,
             -0.136
           ],
-          "hand_tip_gap_m": 0.449
+          "hand_tip_gap_m": 0.449,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 42.8,
+            "R": 50.2
+          },
+          "reach": {
+            "hand_L": 0.932,
+            "hand_R": 0.906
+          },
+          "limits_ok": true
         }
       }
     },
@@ -163,17 +192,39 @@
       "at": [
         -1.45,
         0.75,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.39,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "hand_raised",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.208,
             -0.201
           ],
-          "hand_tip_gap_m": 0.812
+          "hand_tip_gap_m": 0.812,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 42.8,
+            "R": 35.2
+          },
+          "reach": {
+            "hand_L": 0.932,
+            "hand_R": 0.954
+          },
+          "limits_ok": true
         }
       }
     },
@@ -184,17 +235,39 @@
       "at": [
         -1.45,
         -2.45,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.38,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "arms_down",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.217,
             -0.217
           ],
-          "hand_tip_gap_m": 0.454
+          "hand_tip_gap_m": 0.454,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 42.7,
+            "R": 42.7
+          },
+          "reach": {
+            "hand_L": 0.932,
+            "hand_R": 0.932
+          },
+          "limits_ok": true
         }
       }
     },
@@ -205,17 +278,39 @@
       "at": [
         2.6,
         -0.85,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.36,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "hands_behind",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.146,
             -0.146
           ],
-          "hand_tip_gap_m": 0.247
+          "hand_tip_gap_m": 0.247,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 55.1,
+            "R": 55.1
+          },
+          "reach": {
+            "hand_L": 0.887,
+            "hand_R": 0.887
+          },
+          "limits_ok": true
         }
       }
     },
@@ -226,34 +321,56 @@
       "at": [
         0.6,
         0.75,
-        0.0
+        0.02
       ],
+      "floor_contact_cm": 0.34,
+      "contact_before_settle_cm": -2.0,
+      "settled_cm": 2.0,
+      "contact_shadow": {
+        "surface_z": 0.0,
+        "radius_m": 0.3
+      },
       "pose_report": {
         "pose": "arms_down",
-        "hand_ik_cm": 0.0,
         "metrics": {
           "wrist_x_m": [
             0.21,
             -0.21
           ],
-          "hand_tip_gap_m": 0.438
+          "hand_tip_gap_m": 0.438,
+          "wrist_break_deg": [
+            0.0,
+            0.0
+          ]
+        },
+        "hand_ik_cm": 0.0,
+        "ik": {
+          "elbow_bend_deg": {
+            "L": 42.7,
+            "R": 42.7
+          },
+          "reach": {
+            "hand_L": 0.932,
+            "hand_R": 0.932
+          },
+          "limits_ok": true
         }
       }
     }
   },
-  "render_s_total": 38.0,
+  "render_s_total": 71.5,
   "note": "invented classroom; shapes only on the chart, board and pinned drawings; no words or numbers",
   "determinism": {
     "by_tod": {
       "classroom": {
         "runs": [
           [
-            466,
-            105846
+            472,
+            105978
           ],
           [
-            466,
-            105846
+            472,
+            105978
           ]
         ],
         "identical": true

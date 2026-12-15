@@ -16,8 +16,8 @@
         0.75
       ],
       "lens_mm": 24,
-      "tris": 38106,
-      "line_art_strokes": 104,
+      "tris": 38172,
+      "line_art_strokes": 103,
       "render_s": 4.6,
       "lamp_on": false,
       "sun_patch": "sunpatch_wall"
@@ -36,9 +36,9 @@
         0.6
       ],
       "lens_mm": 50,
-      "tris": 38106,
-      "line_art_strokes": 69,
-      "render_s": 8.2,
+      "tris": 38172,
+      "line_art_strokes": 71,
+      "render_s": 10.4,
       "lamp_on": false,
       "sun_patch": "sunpatch_wall"
     },
@@ -56,9 +56,9 @@
         0.8
       ],
       "lens_mm": 35,
-      "tris": 38106,
-      "line_art_strokes": 125,
-      "render_s": 8.4,
+      "tris": 38172,
+      "line_art_strokes": 122,
+      "render_s": 10.7,
       "lamp_on": false,
       "sun_patch": "sunpatch_floor"
     },
@@ -76,9 +76,9 @@
         0.8
       ],
       "lens_mm": 20,
-      "tris": 38106,
-      "line_art_strokes": 70,
-      "render_s": 8.0,
+      "tris": 38172,
+      "line_art_strokes": 72,
+      "render_s": 10.3,
       "lamp_on": false,
       "sun_patch": "sunpatch_floor"
     },
@@ -96,9 +96,9 @@
         0.6
       ],
       "lens_mm": 50,
-      "tris": 38284,
+      "tris": 38350,
       "line_art_strokes": 69,
-      "render_s": 8.6,
+      "render_s": 10.5,
       "lamp_on": true,
       "sun_patch": null
     },
@@ -116,14 +116,14 @@
         0.75
       ],
       "lens_mm": 35,
-      "tris": 38284,
-      "line_art_strokes": 103,
-      "render_s": 9.0,
+      "tris": 38350,
+      "line_art_strokes": 102,
+      "render_s": 11.7,
       "lamp_on": true,
       "sun_patch": null
     }
   ],
-  "tris_max_with_cast": 38284,
+  "tris_max_with_cast": 38350,
   "tris_budget": 1500000,
   "set_objects": 184,
   "key_props_line_art": [
@@ -145,8 +145,16 @@
       "at": [
         0.55,
         0.35,
-        0.0
-      ]
+        0.014
+      ],
+      "floor_contact_cm": 0.2,
+      "contact_before_settle_cm": -1.4,
+      "settled_cm": 1.4,
+      "contact_shadow": {
+        "surface_z": 0.012,
+        "radius_m": 0.3
+      },
+      "pose_report": null
     },
     "coco": {
       "tris": 5296,
@@ -155,8 +163,16 @@
       "at": [
         -0.05,
         0.85,
-        0.0
-      ]
+        0.012
+      ],
+      "floor_contact_cm": -0.0,
+      "contact_before_settle_cm": -1.2,
+      "settled_cm": 1.2,
+      "contact_shadow": {
+        "surface_z": 0.012,
+        "radius_m": 0.2
+      },
+      "pose_report": null
     },
     "luna": {
       "tris": 5760,
@@ -165,23 +181,43 @@
       "at": [
         -0.95,
         1.38,
-        0.505
-      ]
+        0.5355
+      ],
+      "floor_contact_cm": -0.0,
+      "contact_before_settle_cm": -3.05,
+      "settled_cm": 3.05,
+      "contact_shadow": {
+        "surface_z": 0.505,
+        "radius_m": 0.2
+      },
+      "pose_report": {
+        "unreachable": 0,
+        "paw_miss_cm": 0.0,
+        "paw_ground_err_cm": 0.0,
+        "hips_z": 0.094,
+        "chest_z": 0.187,
+        "tail_tip": [
+          0.191,
+          0.147,
+          -0.002
+        ],
+        "pose": "cat_sit"
+      }
     }
   },
-  "render_s_total": 46.8,
+  "render_s_total": 58.2,
   "note": "walls cast no shadows (even toon set); window light painted as a flat sun patch from the key direction",
   "determinism": {
     "by_tod": {
       "dawn": {
         "runs": [
           [
-            240,
-            38106
+            243,
+            38172
           ],
           [
-            240,
-            38106
+            243,
+            38172
           ]
         ],
         "identical": true
@@ -189,12 +225,12 @@
       "bright_morning": {
         "runs": [
           [
-            240,
-            38106
+            243,
+            38172
           ],
           [
-            240,
-            38106
+            243,
+            38172
           ]
         ],
         "identical": true
@@ -202,18 +238,17 @@
       "blue_night": {
         "runs": [
           [
-            246,
-            38284
+            249,
+            38350
           ],
           [
-            246,
-            38284
+            249,
+            38350
           ]
         ],
         "identical": true
       }
     },
     "identical": true
-  },
-  "determinism_note": "from the --with-check run this loop (views changed after, set + cast unchanged)"
+  }
 }

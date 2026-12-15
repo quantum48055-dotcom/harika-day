@@ -8,7 +8,8 @@
     270
   ],
   "rendered_shots": [
-    "s06"
+    "s06",
+    "s07"
   ],
   "temp_narration": "timed silence at fallback_wps (no TTS available)",
   "narration": [
@@ -353,7 +354,7 @@
       "shot": "s07",
       "start": 53.0,
       "dur": 7.0,
-      "source": "card",
+      "source": "render",
       "narration": [
         "h090"
       ]

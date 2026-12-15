@@ -168,6 +168,49 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
     return path, info
 
 
+def stage_corner(shot, lay, cast_coll, mat_fn, palette, fps):
+    """Loop 26 (s07): Harika rides on, slower than in s06, past the corner of their garden fence; Coco
+    trots beside her on the footpath, stops at the corner and sits as practiced (motion/clips/dog_sit.json),
+    then holds the sit with the clip's tail sway. Static camera. Returns (subject_path, info)."""
+    from chars import pets
+    path, info = stage_riding(dict(shot, cast=[c for c in shot["cast"] if c != "coco"]), lay, cast_coll,
+                              mat_fn, palette, fps)
+    f0, f1 = shot["start_f"], shot["start_f"] + shot["dur_f"] - 1
+    v, hz = lay["speed_mps"], lay["coco_trot_hz"]
+    f_stop = f0 + int(round(lay["coco_stop_s"] * fps))
+
+    def cmat(name, hex_color):
+        return mat_fn(name, hex_color or palette[name])
+    ch = pets.build_pet("coco", cast_coll, cmat)
+    root = bpy.data.objects.new("coco_root", None)
+    cast_coll.objects.link(root)
+    ox, oy, oz = lay["coco_offset"]
+    for f in (f0, f_stop, f1):
+        px, py, pz = path(min(f, f_stop))
+        root.location = (px + ox, py + oy, pz + oz)
+        root.keyframe_insert("location", frame=f)
+    linear_keys(root)
+    ch["rig"].parent = root
+    ch["rig"].rotation_euler = (0.0, 0.0, math.pi / 2)   # rig forward -Y -> shot +X
+    bpy.context.view_layer.update()
+    ch["_base"] = ch["rig"].matrix_basis.copy()          # the sit pitches about this stand basis
+    trot = pets.key_trot(ch, f0, f_stop, fps, v, hz, step=1)
+    ch["report"]["trot"] = trot
+    slide = pets.foot_slide_cm(ch, f0, f_stop, bpy.context.scene)
+    f_sit = f_stop + lay.get("coco_settle_f", 3)
+    sit = pets.key_clip(ch, pets.load_clip("dog_sit"), f_sit, fps, step=2, dur=(f1 - f_sit) / fps)
+    info["cast"].append("coco")
+    info["coco"] = {"source": "factory", "trot": trot, "foot_slide_cm": slide, "stop_frame": f_stop,
+                    "sit_from_frame": f_sit, "sit": sit, "tris": ch["report"]["tris"],
+                    "foot_slide_detail": ch["report"].get("foot_slide_detail")}
+    info["foot_slide_cm"] = slide
+    info["staging"] = "corner: ride on + Coco trot, stop, sit"
+    return path, info
+
+
+STAGERS = {"riding": stage_riding, "corner": stage_corner}
+
+
 def build(shot_id, save=None):
     shot = story_io.shot_by_id(shot_id)
     style = story_io.load("style.json")
@@ -187,12 +230,15 @@ def build(shot_id, save=None):
     set_info = SET_BUILDERS[shot["set"]](set_coll, mat_fn, cfg["seed"], **kw)
     if set_info.get("exposure_offset"):
         scene.view_settings.exposure += set_info["exposure_offset"]
-    path, info = stage_riding(shot, lay, cast_coll, mat_fn, style["palette"], style["render"]["fps"])
+    stager = STAGERS[lay.get("staging", "riding")]
+    path, info = stager(shot, lay, cast_coll, mat_fn, style["palette"], style["render"]["fps"])
     cam = cameras.make_camera(scene.collection, shot["camera"])
     if shot["camera"]["move"].startswith("tracking"):
         cameras.key_track(cam, path, lay["camera_offset"], lay["camera_look"],
                           (scene.frame_start, scene.frame_end))
         linear_keys(cam)
+    elif "camera_eye" in lay:   # loop 26: static camera placed by the layout
+        cameras.aim(cam, tuple(lay["camera_eye"]), tuple(lay["camera_target"]))
     scene.camera = cam
     toon.sky_world(scene, seg)
     toon.key_light(scene, scene.collection, seg)

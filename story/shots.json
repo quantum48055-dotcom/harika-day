@@ -912,9 +912,9 @@
         "garden_wall"
       ],
       "camera": {
-        "shot": "medium",
-        "lens_mm": 35,
-        "move": "pan down the wall"
+        "shot": "low, along the wall top",
+        "lens_mm": 50,
+        "move": "slow track along the wall"
       },
       "action": "Luna walks the garden wall like a stage, then hops down beside Harika, tail curling in a spiral to the music.",
       "audio": [

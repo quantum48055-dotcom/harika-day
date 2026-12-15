@@ -76,6 +76,125 @@ def place(new_objects, loc, turn_deg, name):
     return root
 
 
+def floor_contact_cm(new_objects, floor_z):
+    """Loop 24: lowest evaluated mesh vertex of a placed character against a flat floor height (cm).
+    Kept for callers without a set to ray cast; loop 26 sets use surface_contact() instead."""
+    pts = low_points(new_objects, 1)
+    return None if not pts else round((pts[0].z - floor_z) * 100.0, 2)
+
+
+def low_points(new_objects, n=60, band_m=0.06):
+    """World positions of the character's lowest evaluated mesh vertices (within band_m of the lowest),
+    thinned to at most n evenly picked points. Loop 26."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    pts = []
+    for ob in new_objects:
+        if ob.type != "MESH" or ob.hide_render:
+            continue
+        ev = ob.evaluated_get(dg)
+        me = ev.to_mesh()
+        mw = ev.matrix_world.copy()
+        pts += [mw @ v.co for v in me.vertices]
+        ev.to_mesh_clear()
+    if not pts:
+        return []
+    pts.sort(key=lambda p: p.z)
+    low = [p for p in pts if p.z <= pts[0].z + band_m]
+    step = max(1, len(low) // n)
+    return low[::step][:n]
+
+
+def surface_z_below(x, y, z_from, skip):
+    """Loop 26: height of the first set surface straight below (x, y), ignoring the cast (any object in
+    skip) - rugs, mats, stepping stones, sills and wall caps count, not the flat floor height."""
+    from mathutils import Vector
+    scene = bpy.context.scene
+    dg = bpy.context.evaluated_depsgraph_get()
+    origin = Vector((x, y, z_from))
+    for _ in range(12):
+        hit, loc, _n, _i, ob, _m = scene.ray_cast(dg, origin, Vector((0.0, 0.0, -1.0)), distance=6.0)
+        if not hit:
+            return None
+        if ob is None or ob.name not in skip:
+            return loc.z
+        origin = loc - Vector((0.0, 0.0, 1e-4))
+    return None
+
+
+def surface_contact(new_objects, skip, probe_up=0.5):
+    """Loop 26: contact against the surface actually under the character. For each low vertex, the gap to
+    the first set surface below it (ray from probe_up above the vertex); the contact is the smallest gap
+    (cm, > 0 floats, < 0 sinks), so a tail hanging off a sill does not count but paws on it do.
+    Returns (gap_cm, surface_z under the feet, centre xy of the touching points)."""
+    best = None
+    for p in low_points(new_objects):
+        sz = surface_z_below(p.x, p.y, p.z + probe_up, skip)
+        if sz is None or p.z - sz > 0.5:
+            continue
+        gap = p.z - sz
+        if best is None or gap < best[0] - 1e-6:
+            best = (gap, sz, [p])
+        elif abs(gap - best[0]) < 0.03:
+            best[2].append(p)
+    if best is None:
+        return None, None, None
+    xs, ys = [p.x for p in best[2]], [p.y for p in best[2]]
+    return round(best[0] * 100.0, 2), best[1], (sum(xs) / len(xs), sum(ys) / len(ys))
+
+
+def contact_shadow(name, xy, surface_z, radius, coll, seg):
+    """Loop 26: soft contact shadow lying on the surface under a character: a disc with a radial alpha
+    falloff in the time-of-day shadow tint (not inked: it lives in the SET collection)."""
+    import bmesh
+    me = bpy.data.meshes.new(f"{name}_contact_shadow")
+    bm = bmesh.new()
+    bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=1.0)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(f"{name}_contact_shadow", me)
+    coll.objects.link(ob)
+    ob.location = (xy[0], xy[1], surface_z + 0.004)
+    ob.scale = (radius, radius * 0.8, 1.0)
+    mat = bpy.data.materials.get(f"contact_shadow_{seg.get('_name', 'seg')}")
+    if mat is None:
+        mat = bpy.data.materials.new(f"contact_shadow_{seg.get('_name', 'seg')}")
+        mat.use_nodes = True
+        nt = mat.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        grad = nt.nodes.new("ShaderNodeTexGradient")
+        grad.gradient_type = "SPHERICAL"
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+        ramp.color_ramp.elements[1].position = 0.6
+        ramp.color_ramp.elements[1].color = (0.62, 0.62, 0.62, 1)   # peak opacity 0.62 at the centre
+        emit = nt.nodes.new("ShaderNodeEmission")
+        tint = toon.hex_rgb(seg["shadow_tint"])
+        emit.inputs["Color"].default_value = (*[c * 0.4 for c in tint], 1.0)
+        emit.inputs["Strength"].default_value = 1.0
+        transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mixs = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(tc.outputs["Object"], grad.inputs["Vector"])
+        nt.links.new(grad.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], mixs.inputs["Fac"])
+        nt.links.new(transp.outputs["BSDF"], mixs.inputs[1])
+        nt.links.new(emit.outputs["Emission"], mixs.inputs[2])
+        nt.links.new(mixs.outputs["Shader"], out.inputs["Surface"])
+        if hasattr(mat, "surface_render_method"):
+            mat.surface_render_method = "BLENDED"
+        elif hasattr(mat, "blend_method"):
+            mat.blend_method = "BLEND"
+        if hasattr(mat, "use_transparent_shadow"):
+            mat.use_transparent_shadow = True
+    me.materials.append(mat)
+    if hasattr(ob, "visible_shadow"):
+        ob.visible_shadow = False
+    return ob
+
+
 def add_props(props, cast_coll, mat_fn, palette):
     """Sheet props placed for scale (loop 18): the bike, fitted like s06 (shots/layout.json)."""
     out = {}
@@ -90,7 +209,7 @@ def add_props(props, cast_coll, mat_fn, palette):
     return out
 
 
-def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
+def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=(), shadow_coll=None, seg=None):
     reports = {}
     for name, (x, y, z, turn, pose) in places.items():
         before = set(bpy.data.objects)
@@ -109,9 +228,30 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=()):
             if pose:  # loop 20: named standing poses (chars/poses.py)
                 ch["report"]["pose_report"] = poses.pose_character(ch, pose)
         new = [o for o in bpy.data.objects if o not in before]
-        place(new, (x, y, z), turn, name)
+        root = place(new, (x, y, z), turn, name)
+        cast_names = {o.name for o in cast_coll.all_objects} | {o.name for o in new}
+        gap0, sz, cxy = surface_contact(new, cast_names)
+        lift_cm = 0.0
+        if gap0 is not None and abs(gap0) > 0.2:
+            # loop 26: settle onto the surface actually under the feet (rug, mat, stone, sill, wall cap)
+            root.location.z -= gap0 / 100.0
+            lift_cm = -gap0
+            gap1, sz, cxy = surface_contact(new, cast_names)
+            if gap1 is not None and abs(gap1) > 0.2:   # the touching points moved to another surface: once more
+                root.location.z -= gap1 / 100.0
+                lift_cm -= gap1
+                gap1, sz, cxy = surface_contact(new, cast_names)
+        else:
+            gap1 = gap0
+        shadow = None
+        if sz is not None and shadow_coll is not None:
+            r = 0.2 if name in ("coco", "luna") else 0.3
+            contact_shadow(name, cxy, sz, r, shadow_coll, seg)
+            shadow = {"surface_z": round(sz, 4), "radius_m": r}
         reports[name] = {"tris": ch["report"].get("tris"), "height_m": ch["report"].get("height_m"),
-                         "pose": pose, "at": [x, y, z],
+                         "pose": pose, "at": [x, y, round(root.location.z, 4)],
+                         "floor_contact_cm": gap1, "contact_before_settle_cm": gap0,
+                         "settled_cm": round(lift_cm, 2), "contact_shadow": shadow,
                          "pose_report": ch["report"].get("pose_report")}
     return reports
 
@@ -135,7 +275,9 @@ def build(set_name, tod, with_cast=True):
     info = BUILDERS[set_name](set_coll, mat_fn, cfg["seed"], props_coll=cast_coll, tod=tod, seg=seg)
     scene.view_settings.exposure += info.get("exposure_offset", 0.0)
     spec = sheet_spec(set_name)
-    placed = add_cast(spec["places"], cast_coll, mat_fn, spec["outfits"], spec["helmets"]) if with_cast else {}
+    seg = dict(seg, _name=tod)
+    placed = add_cast(spec["places"], cast_coll, mat_fn, spec["outfits"], spec["helmets"],
+                      shadow_coll=set_coll, seg=seg) if with_cast else {}
     if with_cast:
         placed.update(add_props(spec["props"], cast_coll, mat_fn, style["palette"]))
     toon.sky_world(scene, seg)
