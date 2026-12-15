@@ -185,15 +185,29 @@ def gate_g2():
     return {"pass": ok, "notes": notes}
 
 
-def gate_g3():
+def loop_preview_seconds(b, touched):
+    """Loop 29: the 10-minute budget is per loop, touched shots only (spec G3). budget.json keeps every
+    shot ever rendered, so sum only the touched shots' renders plus this loop's check renders
+    (state/loop_render_s.json, written by hand or by the Student: {"loop": N, "check_render_s": s})."""
+    if not touched:
+        return b.get("preview_render_s", 0)
+    tot = sum((b.get("shots", {}).get(s) or {}).get("preview_render_s", 0) for s in touched)
+    extra = rel("state/loop_render_s.json")
+    if os.path.exists(extra):
+        tot += load_json("state/loop_render_s.json").get("check_render_s", 0)
+    return round(tot, 1)
+
+
+def gate_g3(touched=()):
     """Budget: samples, tris, preview time. Reads state/previews/latest/budget.json if present."""
     path = "state/previews/latest/budget.json"
     if not os.path.exists(rel(path)):
         return {"pass": True, "pending": True, "notes": ["no shots rendered yet"]}
     b = load_json(path)
-    ok = (b.get("eevee_samples", 0) <= MAX_SAMPLES and b.get("max_tris", 0) <= MAX_TRIS
-          and b.get("preview_render_s", 0) <= 600)
-    notes = [f"samples {b.get('eevee_samples')}, max tris {b.get('max_tris')}, preview {b.get('preview_render_s')}s"]
+    secs = loop_preview_seconds(b, touched)
+    ok = (b.get("eevee_samples", 0) <= MAX_SAMPLES and b.get("max_tris", 0) <= MAX_TRIS and secs <= 600)
+    notes = [f"samples {b.get('eevee_samples')}, max tris {b.get('max_tris')}, preview this loop {secs}s "
+             f"(touched {', '.join(touched) or 'all'}; all shots ever {b.get('preview_render_s')}s)"]
     for sid, sb in b.get("shots", {}).items():
         if sb.get("line_art") and sb.get("line_art_source") != "CAST":
             ok = False
@@ -650,9 +664,9 @@ def film_seconds():
     return sum(float(s.get("dur", 0)) for s in shots_list())
 
 
-def preview_seconds():
+def preview_seconds(touched=()):
     path = "state/previews/latest/budget.json"
-    return load_json(path).get("preview_render_s", 0) if os.path.exists(rel(path)) else 0
+    return loop_preview_seconds(load_json(path), touched) if os.path.exists(rel(path)) else 0
 
 
 def pending_category(name, maxpts):
@@ -677,7 +691,7 @@ def parse_args(argv):
 def evaluate(args):
     env = load_json("state/env.json") if os.path.exists(rel("state/env.json")) else {}
     cfg = load_json("story/config.json") if os.path.exists(rel("story/config.json")) else {}
-    gates = {"G1": gate_g1(env, args["touched"]), "G2": gate_g2(), "G3": gate_g3(), "G4": gate_g4(cfg)}
+    gates = {"G1": gate_g1(env, args["touched"]), "G2": gate_g2(), "G3": gate_g3(args["touched"]), "G4": gate_g4(cfg)}
     gates_pass = all(g["pass"] for g in gates.values())
     anim_pts, anim_notes, sync_worst = score_animation_auto()
     cats = {
@@ -696,7 +710,7 @@ def evaluate(args):
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
         "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": None,
-                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds(),
+                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds(args["touched"]),
                     "floor_contact": floor_contact()},
     }
 

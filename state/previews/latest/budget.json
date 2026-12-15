@@ -23,9 +23,21 @@
       ],
       "line_art": true,
       "line_art_source": "CAST"
+    },
+    "s05": {
+      "eevee_samples": 8,
+      "tris": 50914,
+      "preview_render_s": 260.4,
+      "frames_rendered": 32,
+      "res": [
+        480,
+        270
+      ],
+      "line_art": true,
+      "line_art_source": "CAST"
     }
   },
   "eevee_samples": 8,
-  "max_tris": 49782,
-  "preview_render_s": 407.1
+  "max_tris": 50914,
+  "preview_render_s": 667.5
 }

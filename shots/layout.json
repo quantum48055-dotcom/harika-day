@@ -141,5 +141,105 @@
    -1.0,
    0.2
   ]
+ },
+ "s05": {
+  "staging": "helmet",
+  "note": "Loop 29: s05 helmet buckle. On the footpath in front of the open garden gate s07 uses (gate nearest x=4, left side, open 70 deg into the garden) Harika stands beside her bike, parked on a kickstand pointing down the street (+X, the s06 ride). Positions are relative to the gate centre (x) and the wall line (y). The house door (door_dx along the house front) is seen over the wall and through the open gate; she looks back over her right shoulder (chest/neck/head twist, look_limits_deg) and waves with the door-side hand. Times in seconds from the shot start; h060 'Helmet on!' plays 1.5-2.5 s.",
+  "stop_near_x": 4.0,
+  "gate_open_deg": 70,
+  "bike_seat": [
+   -0.13,
+   0.585
+  ],
+  "bike_bar": [
+   0.25,
+   0.82
+  ],
+  "crank_len": 0.12,
+  "bike_lean_deg": 4.0,
+  "bike_at": [
+   1.35,
+   -0.78
+  ],
+  "harika_at": [
+   0.05,
+   -1.05
+  ],
+  "coco_at": [
+   2.05,
+   -1.35
+  ],
+  "coco_yaw_deg": -40,
+  "harika_turn_to_door_deg": -22.0,
+  "door_dx": -2.4,
+  "outfit": "school",
+  "camera_rel": {
+   "eye": [
+    1.25,
+    -5.05,
+    1.1
+   ],
+   "target": [
+    0.8,
+    -0.6,
+    0.9
+   ]
+  },
+  "timing_s": {
+   "raise": [
+    0.35,
+    1.0
+   ],
+   "click": 1.55,
+   "look_up": 1.85,
+   "line": [
+    1.5,
+    2.5
+   ],
+   "check": [
+    2.0,
+    2.8
+   ],
+   "parent_wave": [
+    2.4,
+    6.4
+   ],
+   "turn": [
+    3.0,
+    3.45
+   ],
+   "wave": [
+    3.55,
+    5.9
+   ],
+   "back": 6.5,
+   "smile_from": 2.6
+  },
+  "buckle_look_down_deg": 14.0,
+  "buckle_apart_m": 0.05,
+  "buckle_fwd_m": 0.05,
+  "buckle_down_m": 0.035,
+  "wave_hz": 1.6,
+  "wave_swing_deg": 26.0,
+  "parent_wave_hz": 1.4,
+  "parent_wave_deg": 30.0,
+  "coco_wag": {
+   "deg": 34,
+   "hz": 1.5,
+   "lag_rad": 0.7,
+   "grow": 0.3
+  },
+  "coco_tail_elev_deg": [
+   45,
+   60,
+   70
+  ],
+  "bike_yaw_deg": 0.0,
+  "look_limits_deg": [
+   35.0,
+   65.0,
+   110.0
+  ],
+  "wave_extra_yaw_deg": 10.0
  }
 }

@@ -167,7 +167,7 @@ Cast names in `story/shots.json` resolve through its `cast_alias` map (`story_io
 crossing_guard -> guard, classmates -> classmate_1..4; run_eval G2 calls `story_io.resolve_cast` (alias map read
 once) and checks every name has a skeleton.
 
-## Shots in motion (P4, loops 26-28)
+## Shots in motion (P4, loops 26-29)
 
 - Contact (loop 26, `sets/render_set.py`): `surface_contact()` casts a ray down from each placed character's
   lowest vertices onto the first set surface under them (rug, mat, stone, sill, wall cap; cast skipped), settles
@@ -192,6 +192,18 @@ once) and checks every name has a skeleton.
   frames), then sits; `pets.paw_drift_cm` measures the sit hold. Shot `foot_slide_cm` = max of trot, turn, sit
   hold and Harika's planted foot. `coco_tail_lift_deg` lifts the sit tail so the wag reads; the pedal knee's
   pole turns in during the straddle (`stop_knee_pole_R`). `wheel_parts` is back in the report.
+- s05, loop 29 (`stage_helmet`, layout keys in `shots/layout.json` s05): on the footpath in front of the open
+  garden gate s07 uses, Harika stands beside her bike, parked on a kickstand (`bike_lean_deg`, `bike_yaw_deg`).
+  Positions (`harika_at`, `bike_at`, `coco_at`, camera) are relative to the gate centre and the wall line.
+  `timing_s` drives the beats: she looks down and raises both hands to the helmet buckle (armature-space
+  `_reach` two-bone IK to the buckle), the buckle pops at `click` inside h060, she looks up for the line, the
+  right hand checks the strap (tug and release) while the left drops, then a chest/neck/head twist
+  (`_head_pose`, capped by `look_limits_deg`) turns her to the doorway and `_wave` waves the door-side hand.
+  `doorway_with_parent` adds a lit doorway on the house front (`door_dx`) and a parent seen only as a dark
+  silhouette whose arm waves on a pivot (`parent_wave`). Coco stands with the tail up (`coco_tail_elev_deg`)
+  and wags (`coco_wag`). `clear_view` hides trees on the camera's lines and pots on cast spots; `_settle` uses
+  `render_set.surface_contact` and lays contact shadows. The report has the click frame vs the h060 window,
+  wrist-to-buckle misses, the look twist, face-to-camera angle while waving, feet and paw drift.
 
 ## Story bible
 

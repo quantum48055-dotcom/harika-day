@@ -8,6 +8,7 @@
     270
   ],
   "rendered_shots": [
+    "s05",
     "s06",
     "s07"
   ],
@@ -335,7 +336,7 @@
       "shot": "s05",
       "start": 35.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "render",
       "narration": [
         "h060",
         "n070"

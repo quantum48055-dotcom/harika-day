@@ -1,0 +1,157 @@
+{
+  "shot": "s05",
+  "set": "street",
+  "cast_resolved": [
+    "harika",
+    "coco"
+  ],
+  "tod": "bright_morning",
+  "frames": [
+    840,
+    1031
+  ],
+  "lens_mm": 35.0,
+  "tris": 50914,
+  "line_art": true,
+  "line_art_source": "CAST",
+  "line_art_strokes": 173,
+  "line_art_radius_m": 0.0206,
+  "cast_objects": 90,
+  "set_objects": 377,
+  "cast": [
+    "harika",
+    "bike",
+    "helmet",
+    "backpack",
+    "coco",
+    "parent_silhouette"
+  ],
+  "helmet_on": true,
+  "backpack": "harika_backpack",
+  "gate": {
+    "name": "gate.003",
+    "x": 6.98,
+    "y": 4.61,
+    "hinge_x": 6.23,
+    "open_deg": 70,
+    "width_m": 1.5,
+    "style": "picket",
+    "pickets": 7,
+    "parts": 9
+  },
+  "doorway": {
+    "door_x": 4.58,
+    "door_front_y": 8.61,
+    "silhouette_parts": 6,
+    "detail": "silhouette only: no face, no features",
+    "wave_s": [
+      2.4,
+      6.4
+    ],
+    "wave_cycles": 5,
+    "wave_swing_deg": 30.0
+  },
+  "bike": {
+    "at": [
+      8.33,
+      3.83
+    ],
+    "parked": "kickstand",
+    "lean_deg": 4.0,
+    "yaw_deg": 0.0
+  },
+  "wheel_parts": {
+    "tyre": "torus ring",
+    "hub": true,
+    "spokes": 6,
+    "spokes_line_art_usage": [
+      "EXCLUDE"
+    ]
+  },
+  "harika": {
+    "at": [
+      7.03,
+      3.56
+    ],
+    "contact": {
+      "contact_before_settle_cm": -2.0,
+      "floor_contact_cm": 0.37,
+      "surface_z": 0.12,
+      "contact_shadow_r": 0.3
+    },
+    "click_frame": 877,
+    "click_s_in_film": 36.542,
+    "h060_window_s": [
+      36.5,
+      37.5
+    ],
+    "buckle_wrist_miss_cm": 0.0,
+    "check_wrist_miss_cm": 0.0,
+    "check_hand": "R (two fingers under the strap; mitten hands)",
+    "look_down_deg": 14.0,
+    "door_look_yaw_deg": -148.8,
+    "look_twist_deg": {
+      "chest": -33.0,
+      "neck": -60.5,
+      "head": -110.0
+    },
+    "wave_side": "R",
+    "face_to_camera_deg_waving": 132.0,
+    "wave_frames": [
+      925,
+      982
+    ],
+    "wave_swings": 4,
+    "wave_hz": 1.6,
+    "feet_drift_cm": 0.0,
+    "mouth": {
+      "mouth_keys": 9,
+      "line_frames": [
+        876,
+        900
+      ],
+      "smile_from": 902
+    }
+  },
+  "coco": {
+    "at": [
+      9.03,
+      3.26
+    ],
+    "contact": {
+      "contact_before_settle_cm": 0.19,
+      "floor_contact_cm": 0.19,
+      "surface_z": 0.12,
+      "contact_shadow_r": 0.2
+    },
+    "pose": "stand + wag",
+    "wag": {
+      "deg": 34,
+      "hz": 1.5,
+      "lag_rad": 0.7,
+      "grow": 0.3
+    },
+    "tail_elev_deg": [
+      45,
+      60,
+      70
+    ],
+    "tail_tip_above_hips_cm": 26.1,
+    "paw_drift_cm": 0.0,
+    "wag_keys": {
+      "unreachable": 0,
+      "paw_miss_cm": 0.0,
+      "clip": "dog_sit",
+      "keys": 96
+    },
+    "tris": 5296
+  },
+  "trees_hidden_for_view": [
+    "pot.010",
+    "flowers.010",
+    "canopy.002",
+    "trunk.002"
+  ],
+  "foot_slide_cm": 0.0,
+  "staging": "helmet: buckle at chin (click), two-finger check, 'Helmet on!', wave to the parent silhouette in the doorway; Coco stands and wags beside the parked bike"
+}

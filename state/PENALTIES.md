@@ -1,133 +1,121 @@
-# Penalties (ranked by points lost ÷ fix effort): after loop 28 (Evaluator score 76)
+# Penalties (ranked by points lost ÷ fix effort): after loop 29 (Evaluator score 77)
 
-Score 76 = Story 19, Character 19, Animation 16, Look 12, Sound 1, Code 9 (auto score 35; gates G1–G4 pass; last kept 74).
-Changes from loop 27 (74): Animation +1: Coco's turn no longer skates. Over the turn (f1344→f1356) her paws hold at
-x≈320–355, y≈180–185 while the body swings from front-on to 3/4-left. In loop 27 the hind paws slid ≈20 px. The report
-measures turn slide 0.1 cm and sit-hold drift 0.0 cm. The wag now visibly changes the tail between sit frames: the tip
-alternates hidden / ≈15–20 px out, at x≈355–378, y≈175–183, f1380–f1434. Code +1: `wheel_parts` is back, so run_eval
-no longer flags the wheel penalty. `stop_gap_to_gate_x_m` is read from the animated root. Shot `foot_slide_cm` now
-covers trot, turn, sit hold and the planted foot. The README documents open_gate, key_step_turn and paw_drift_cm.
-Story, Character and Look unchanged. The new 3/4 street camera makes the garden gate visible, but it reads as a closed
-picket section. Harika's straddle still has a horizontal leg poking out under the hem. Her face turns away from
-camera for the whole goodbye.
+Score 77 = Story 19, Character 19, Animation 17, Look 12, Sound 1, Code 9 (auto score 35; gates G1–G4 pass; last kept 76).
+Changes from loop 28 (76): Animation +1. s05 is now a rendered, animated shot, not a card. Its contacts are clean: shoes
+fixed at x≈130–168, y≈208–228 in all 32 frames (feet drift 0.0 cm), Coco's paws fixed (0.0 cm). The arms rise on
+an arc from the sides (f840→f858). The click is at f877, inside h060 (36.542 s vs 36.5–37.5), with mouth keys at f876–900.
+Then one hand checks the strap while the other hangs (f888–906). The parent's arm visibly alternates diagonal/vertical
+f900–990, and the end hold (f1002–1026) cuts cleanly into s06. Story, Character and Look are unchanged.
+Gains: the helmet + goodbye beat is now on screen, with the front-view smiles at f912 and f1002–1026.
+Losses that cancel them: Harika's face is turned away (back of head) for the whole wave, f918–990, which is most of
+n070 "Her heart gave a happy little skip". The parent reads as a pictogram on a pale door. The buckle reads as
+crossed forearms under the chin. The upper half of the frame is a blank façade. Sound and Code are unchanged:
+README is current and the G3 per-loop accounting now matches the spec, but the new buckle metric does not measure
+what it is named for.
 
-G1: s07 built and rendered headless with 28 frames in 180.9 s. The log has no traceback, only the usual Vulkan
-warning. G2: 300.0 s, 33 shots; h090 mouth keys 1320–1370 still fit. G3: s07 used 8 samples and 49,782 tris (+108 for
-the picket gate, which is CAST and gets Line Art as the key prop). Line Art from CAST. Preview total 407.1 s, which
-still adds s06's stale 226.2 s, so it is under 600 s. G4: helmet on in all 28 frames. Harika stops in her own lane
-next to the kerb with no traffic. Coco stays on the footpath and sits in front of the gate. No lettering, logos or
-real places.
+G1: s05 built and rendered headless: 32 frames in 260.4 s, 8 keys, preview mp4 (4 fps, 8.0 s), contact sheet. The log
+has no traceback. G2: 300.0 s, 33 shots; animatic EDL s05 source "render"; h060 mouth keys 876–900 fit. G3: 8 samples,
+50,914 tris, Line Art from CAST. Preview this loop is 370.4 s = s05 260.4 + 110 check renders. The 110 s comes from the
+hand-written state/loop_render_s.json ("about 8 s each"), not from logs. run_eval now sums touched shots only, which
+matches the spec. G4: helmet on in all 32 frames (she is not riding). Kid-safe, no lettering, logos or real places.
+The parent icon is not lettering, but it reads like door signage (see #2).
 
-Coordinates are (x, y) in the 480×270 s07 frames. Preview frame n (0-based) = film frame 1272 + 6n.
+Coordinates are (x, y) in the 480×270 s05 frames. Preview frame n = film frame 840 + 6n.
 
-Acceptance (loop 28):
-1 pass. Builds and renders clean. The report has `wheel_parts` (torus ring, hub, 6 spokes, EXCLUDE), and
-metrics.json's look note is clean. `stop_gap_to_gate_x_m` 1.1 is read from croot at f_cstop. Caveat: croot is keyed
-to `gate_x + coco_stop_past_gate_m`, so the "measurement" just echoes the layout value. `gate_x` is also the closed
-panel's centre (6.98), not the open gate or opening.
-2 weak. Report: open_deg 70 and face_to_camera_deg 22.5. The gate is clearly visible beside Coco: red picket panel
-at x≈311–383, y≈103–162, inked, with the lawn showing through, f1272–f1434. But it does not read as open. The
-camera looks across the opening, so the swung panel's silhouette fills the gap between the wall end (x≈300–310) and
-the right wall/pot (x≈375–410). It reads as a closed gate or a fence section. No hinge post, no visible gap and no
-angled edge show. The criteria pull against each other: open ≥ 60° into the garden and face-on to this camera.
-3 pass (from data; steps unverifiable at 4 fps). key_step_turn runs 1340–1360 with 4 diagonal-pair stages plus a
-closing step. Planted slide 0.1 cm, sit-hold drift 0.0 cm, shot foot_slide_cm 0.1 covers all phases. Pixels show no
-skating: paws stay at x≈320–355 across f1344/1350/1356. The preview samples land on stage boundaries (1344, 1356),
-or on mid-stage 1350 with no visible lifted paw, so no step reads. The report's `unreachable_keys: 8` (planted legs
-over-reached, IK miss 0.43 cm) is not gated.
-4 weak. 38° at 1.5 Hz is not aliased at 4 fps (135° phase step), and the tip visibly changes from frame to frame.
-But the tail still lies on or near the ground (tip y≈177–183 vs paw soles y≈182, f1374–f1434). The swing is mostly
-toward and away from this camera, so it reads as a tail popping in and out behind the rump (hidden at f1392 and
-f1410), not a side-to-side wag. The 20° lift only shows while she stands (f1362–1368, tail up at x≈355–365,
-y≈130–150).
-5 weak. Drop 13.0 cm (< 17), forward 10.4 cm. The left shoe is planted at x≈128–138, y≈185–195, f1356–f1434
-(report 0.0/0.0). Helmet on in every frame. But the right leg still shows as a horizontal white tube under the
-pinafore hem at x≈87–110, y≈160–172, f1368–f1434. The pinafore hangs as one flat blue sheet from chest to the front
-hub (x≈88–130, y≈125–165), and no standing legs read. It reads as perched or kneeling on the bike, not standing over it.
-Extra checks: a white box shows under her raised right arm (x≈102–110, y≈120–132, f1368–f1434). It looks like
-shirt side or lining showing through. Harika is tight to the left edge in f1272–f1290 (body x≈5–45), though not
-cut. The bottom ≈30% of the frame is empty road (y≈190–270). From f1350 her face is profile or back-3/4, so the
-wave and smile read only from the arm. Coco stops dead from mid-trot: the root keys are linear, and her stride goes
-to the stand pose in 2 frames (f1338→1340). The trot's last sampled frame, f1338, is mid-stride at x≈320–350.
+Acceptance (loop 29):
+1 pass. 8 keyframes (840…1026), 32-frame preview mp4, contact sheet, clean log. The animatic uses the render.
+2 weak. The click (f877) is inside h060. Pixels: both forearms meet under the chin (x≈128–167, y≈108–125) at f858–882.
+At f888–906 the right hand is at the chin and the left hangs at the hip, so the check reads. Helmet on in every
+frame. But "wrist within 6 cm of the buckle" is not verified. The reported `buckle_wrist_miss_cm` 0.0 is the IK miss
+to a target offset (±1.2, −5, −3.5) cm from the buckle, so ≈6.2 cm by construction. It is also computed with the
+head at rest while the head pitches 14° down. No strap or buckle is visible at 480 px, and the 1.35× buckle pop is
+invisible. The crossed horizontal forearms read as a chin-rest, not as buckling.
+3 fail. The parent is in frame all shot, faceless and flat navy. It waves 5 cycles (data) and visibly (f900–990).
+Harika's head turns 110° and her door-side right arm waves 4 swings at 1.6 Hz. But the report's face-to-camera
+angle is 132° (limit 80), and the pixels show the back of the helmet and ponytail at f918–990. The cause is layout:
+the door is ≈150° from the camera as seen from Harika (5 m behind, 2.4 m left), so no head turn can satisfy both.
+The turn is a 110° head-and-neck twist over front-facing feet (x≈130–168, y≈208–228), with no hip step: an owl twist.
+4 pass. Tail tip 26.1 cm above the hips (data). The tail is up at x≈393–405, y≈160–185 in every frame. Wag 34° at
+1.5 Hz: the tip shifts ≈5–8 px, leaning right at f876 and f912 and vertical at f930–984. It reads, but small.
+Paw/feet drift 0.0. Contact 0.37 / 0.19 cm. Contact shadows are visible under Harika (x≈120–185, y≈218–232) and
+Coco (x≈375–440, y≈228–248).
+5 weak. Kickstand visible (grey rod x≈285–292, y≈195–218). Bike upright (4° lean), wheels on the footpath. It points
++X, away from the gate: front wheel at x≈318–368, gate at x≈108–185. The layout note says this is deliberate, for
+the s06 ride direction. That is a sound reason, but the check as written fails. No new G2/G3/G4 issue.
+Score 77 ≥ 71 and > 76.
 
-1. Story/Staging (s07 gate, old #2 main part): the gate doesn't read as open (above), and Coco never goes back in
-   through it (shots.json action, sfx:gate_latch) (−1.0, low–medium). Fix: keep the camera and swing the gate *away*
-   from the camera's line (hinge at the +X end, or open toward the garden on the far side). Then the wall gap and lawn
-   show beside the panel's edge. Add a hinge post / latch post (2 boxes). Then, in the last 1.5 s, trot Coco through
-   the gap. Replace the "face-on" metric with "opening width visible on screen ≥ 30 px".
-2. Character/Animation (s07 straddle, old #3): horizontal right leg below the hem (x≈87–110, y≈160–172), flat pinafore
-   sheet to the hub, no standing read (−0.75, low–medium). Fix: put the right foot on the raised pedal, with the
-   knee forward and up under the bar. Shorten the pinafore drape when straddling (shape key or skirt bone that
-   follows the thighs). Let a little left leg show below the hem down to the planted shoe.
-3. Animation (s07 Coco stop + tail, new/old #2 rest): dead stop from mid-trot (linear root, 2-frame stride-to-stand,
-   f1338→1340). Sit tail on the ground, wag reads as pop-in/out (f1374–f1434). Turn steps invisible at 4 fps
-   (−0.75, low). Fix: ease the croot over the last 0.4 s, with 2 shortening strides. Lift the sit tail to 35–45° and
-   swing it in the camera plane. Render s07 at 6 fps or offset the sample frames so a mid-stage lifted paw shows.
-   Gate `unreachable_keys` (8) in the turn.
-4. Code (old #1 remainder): `stop_gap_to_gate_x_m` echoes the layout value and uses the closed-panel centre.
-   open_gate mutates the hidden set gate's rotation and location ("kept in step"), not a separate panel reference.
-   The turn's `unreachable_keys` 8 is not gated. `foot_to_ground_cm` is ankle vs bike root z, not a ray to the road
-   (−1, low). Still open: README line 115 still says floor_contact_cm is "against its floor"; garden determinism null;
-   run_eval.floor_contact skips None silently; contact_before_settle_cm ungated; "colours match style" False for
-   classmate_2/4, guard, teacher; s06 builds the off-camera crossing. Fix: report the gap to the opening's far
-   post, from the evaluated paw or root position. Return the panel object from open_gate for gate_face_deg. Gate
-   unreachable_keys in run_eval. Ray-cast the planted sole. Always run determinism.
-5. Staging/Look (s07 camera, new): Harika's face is turned away for the whole goodbye (f1350–f1434). The bottom ≈30%
-   is empty road. Harika is tight to the left edge at the start (x≈5–45, f1272–f1290). White box under her arm
-   (x≈102–110, y≈120–132) (−0.5, low). Fix: target 0.5 m lower and 0.4 m toward the road, or pan 10° left so
-   Harika enters with a margin. Let her head turn bring her face toward the camera (look_yaw so the face is 3/4 to
-   the lens). Check the shirt side panel under the raised arm.
-6. Story/Staging (music room, old #4): s21 head off the top (x≈100–200, y≤25) and tanpura neck slice (x≈350–375); s20
-   stands on the cushion, palms read as praying (x≈225–280, y≈75–245); Coco's head at her feet (−1.5, low–medium).
-7. Look (garden lawn, old #5): lit lawn saturation 0.42 vs 0.37, no gradient; khaki hard shadow slabs (s25
-   x≈310–480, y≈165–270); faint disc on stones (−0.5, low).
-8. Look/Story (dance hall door view, old #6): bench leg cut (x≈115–150, y≈235–270), door edge-on, bells one lump,
-   bare left wall, floating panel (−0.5, low).
-9. Look/Staging (garden framing, old #7): s28 flat wall faces, trunk bar, cut pot; s27 canopy blob; s26 smudge (−0.5).
-10. Story (garden beats, old #8): blank unheld sketchbook, no floating drawings, Luna sits, finale in home kurta (−1).
-11. Look (s04 breakfast, old #9): cool-grey wall, grey wedges, uninked table, cut chair (−0.75, low).
-12. Character/Look (music room pets, old #10): Coco blobby hip (s23), Luna ear crop and disc under tail (s22),
-    pink smudges (s20) (−0.75, low).
-13. Character (hands, old #11): pataka hands brown boxes; hand over the boy's face; cut hand; teacher namaste (−0.75).
-14. Staging (school yard, old #12): gate rail across classmate_1's chin, bar through her, helmet behind
-    classmate_3, rest-pose classmates (−0.5, low).
-15. Story (dance hall, old #13): teacher off her block, empty mat/stick (−0.25, very low).
-16. Staging (classroom, old #14): no one seated, hand above sketchbook, handless arm (−1, low–medium).
-17. Character (s13, old #15): raised arm reads as a second head (−0.5).
-18. Staging (s15, old #16): cropped heads, merged children, head over skirt (−0.5, low).
-19. Character (aramandi, old #17): toe-out 48.8°, kneel from the mirror corner (−0.25, low).
-20. Look (s19, old #18): black foreground disc, uninked mirror (−1, medium).
-21. Look (dance hall, old #19): pink window-wall blotch (−0.25, low).
-22. Look (G3 watch, old #20): school_exterior inks door, gate_pillar, porch_roof (−0.5, very low).
-23. Look/Character (old #21): jaw shadow-beard band (street, lineup) (−0.75, low).
-24. Look (classroom, old #22): mint blob, stepped bib; slab door, easel legs, cubby (−1, low).
-25. Character (old #23): classmate face clones (−1, low–medium).
-26. Character (teacher, old #24): T-shirt over tube skirt, no pallu (−1, medium).
-27. Look (small, old #25): chart triangle, "!" pictogram, zebra dashes, bollards, guard plate/pole (−1.5).
-28. Look (bedroom, old #26): lamp rings cut, flat sun patch, Coco head at bottom edge (−1.25, low).
-29. Look (outfits, old #27): Line Art clutter on shells; dance and kurta hem bars (−1, low–medium).
-30. Animation (s06/s07, old #28): rigid ponytail (stiff through s07's head turn, new camera f1350–f1434
-    x≈104–112, y≈85–102), static backpack (−1.5, medium).
-31. Look/Story (s01, old #29): thin roofscape, no disc or moon (−0.5, low–medium).
-32. Character (Luna, old #30): sliver eye, stick tail, flat tail panels (−1.5, low).
-33. Look (s06, old #31): skirt seam notch and Z-step (−0.5, low).
-34. Animation (s06, old #32): Coco's trot skittery; s07's trot unjudgeable at 4 fps (−0.5, medium).
-35. Small carry-overs, each −0.25: Coco tag/ear ring, tights outline, strap stub, fringe wedge, skirt hem tabs, pale
-    spokes, U viseme dot, missing brow panels, Luna's pink blobs; bike has no kickstand (old #25 remainder).
+1. Story/Character (s05 wave, new): face turned away f918–990, through most of n070; owl twist (head 110° over
+   front-facing feet) (−1.0, medium). Fix: change the geometry, not the twist limits. Move `camera_rel.eye` ≈3 m
+   to +X and 1 m toward the wall, re-aim the target, and/or set `door_dx` so the doorway sits screen-left near
+   her depth (e.g. the porch on the garden path 1.5 m inside the gate), so the door is ≤ 110° from camera.
+   Then turn the root 25–35° with one foot step (hips lead), with the head ≤ 60° on top. Gate
+   `face_to_camera_deg_waving` ≤ 80 in run_eval.
+2. Story/Look (s05 parent, new): reads as a pictogram on a pale door. The doorway interior is lit cream
+   (x≈78–130, y≈62–127), the disc head is detached from a block body, and the arm is a stick. The parent's arm is
+   tangent to Harika's helmet and raised hand at x≈110–135, y≈65–100, f888–984 (−0.75, low). Fix: dim warm doorway
+   interior plus an open door leaf. Rounder silhouette: neck, shoulders, hair or bun bump, mitten hand, elbow bend
+   in the wave. Shift `door_dx` ≈0.8 m left (or Harika right) so the hand clears her helmet by ≥ 20 px.
+3. Character/Story (s05 buckle, new): crossed horizontal forearms under the chin read as a chin-rest. No strap is
+   visible and the click pop can't be seen (f858–882) (−0.5, low). Fix: hands at the chin sides with fingertips
+   meeting (`buckle_apart_m` 0.03, `buckle_fwd_m` 0.02). Add a visible, inked dark chin strap from the helmet rim to
+   the buckle. Make the buckle 2×, and add a small head nod on the click frame.
+4. Story/Staging (s07 gate, old #1): the gate doesn't read as open, and Coco never goes back in through it (−1.0,
+   low–medium). The same panel behind Harika in s05 (x≈108–130 and 165–185) also reads as a fence piece. Fix: swing the
+   gate away from the camera's line, add hinge and latch posts, trot Coco through the gap in s07's last 1.5 s, and
+   metric "opening width on screen ≥ 30 px".
+5. Character/Animation (s07 straddle, old #2): horizontal right leg under the hem (x≈87–110, y≈160–172), flat pinafore
+   sheet down to the hub (−0.75, low–medium). Fix: right foot on the raised pedal with the knee up; shorten the drape
+   when straddling; show the left leg down to the planted shoe.
+6. Animation (s07 Coco stop and tail, old #3): dead stop f1338→1340, sit tail on the ground with a pop-in/out wag,
+   turn steps invisible at 4 fps (−0.75, low). Fix: ease croot over the last 0.4 s with 2 short strides; lift the
+   sit tail to 35–45° and wag it in the camera plane; offset the sample frames; gate unreachable_keys.
+7. Code (s05 metrics plus old #4): `buckle_wrist_miss_cm` / `check_wrist_miss_cm` are IK misses to offset targets
+   computed with the head at rest, not wrist-to-buckle distances. face_to_camera is reported but not gated.
+   `check_render_s` is hand-entered. Pole vectors, check offsets and 0.3/0.55 twist splits are inline literals.
+   Code defaults `bike_yaw_deg` to −90 while the layout says 0. s07 leftovers: `stop_gap_to_gate_x_m` echoes the layout and
+   unreachable_keys 8 is ungated; foot_to_ground is not a ray; README line 115 "against its floor"; garden
+   determinism null; floor_contact skips None; contact_before_settle ungated (s05 Harika −2.0 cm) (−1, low).
+   Fix: frame_set(click) and measure the evaluated wrist→buckle world distance, gated ≤ 6 cm. Gate the face
+   angle. Parse check-render time from logs. Move the literals to layout.json. Return the gate panel from open_gate.
+8. Staging/Look (s07 camera, old #5): Harika's face turned away for the goodbye (f1350–f1434), the same flaw as s05
+   #1. Bottom 30% empty road; tight left edge (x≈5–45, f1272–f1290). White box under the arm (x≈102–110,
+   y≈120–132), which also shows in s05 at f876 (x≈157–165, y≈132–148) (−0.5, low). Fix: as before. Hide the shirt side
+   panel under the bib when the arm is up.
+9. Look (s05 set, new): blank flat façade fills the top ≈47% (x≈35–350, y≈0–128), with no window, eave or roof line.
+   Roof slivers are cut at the corners (x≈0–35, y≈0–20; x≈355–385, y≈0–25) (−0.5, low). Fix: tilt down 3–4° or lower
+   the target 0.3 m. Add 2 windows with sills and an eave line. Keep the warm soft look; don't brighten.
+10. Animation (s05 secondary, new): turn with locked hips. Coco is a statue apart from the tail (no head, ear or
+    breath). Parent arm is a rigid stick. Ponytail is rigid in the back view (x≈160–170, y≈95–110) (−0.5, low–medium).
+    Fix: hip step in the turn; Coco head tilt toward Harika on the click, an ear flick and 0.3 Hz breathing; bend
+    the parent's elbow; ponytail lag (see #16).
+11. Staging (s05 bike, new): points away from the gate (check 5). Coco's nose overlaps the front rim (x≈355–375,
+    y≈165–200) (−0.25, very low). Fix: keep +X for s06 and amend the check. Move Coco 0.3 m right/forward.
+12. Old #6–#10 (music room crops/praying palms −1.5; garden lawn −0.5; dance-hall door view −0.5; garden framing
+    −0.5; garden beats: blank sketchbook, Luna sits, finale kurta −1) (−4.0, low–medium each).
+13. Old #11–#16 (s04 breakfast −0.75; music-room pets −0.75; hands −0.75; school yard −0.5; dance hall −0.25;
+    classroom no one seated −1) (−4.0, low).
+14. Old #17–#21 (s13 arm as second head −0.5; s15 crops −0.5; aramandi toe-out −0.25; s19 black disc/uninked
+    mirror −1, medium; pink blotch −0.25) (−2.5).
+15. Old #22–#27 (school_exterior inks; jaw shadow band; classroom mint blob/slab door; classmate face clones;
+    teacher T-shirt, no pallu; chart triangle, "!" pictogram, zebra dashes, bollards, guard plate) (−5.25 total).
+16. Animation (s05/s06/s07, old #30): rigid ponytail (s05 back view f918–990, s07 f1350–f1434); static backpack
+    (only a yellow strap sliver shows in s05, x≈168–172, y≈118–132) (−1.5, medium).
+17. Look (bedroom, outfits, s01, old #28, #29, #31): lamp rings, sun patch; Line Art clutter on shells, hem bars; thin
+    roofscape (−2.75). 18. Character (Luna, old #32): sliver eye, stick tail (−1.5, low).
+19. Look/Animation (s06, old #33–#34): skirt seam notch; Coco's trot skittery (−1.0).
+20. Small carry-overs, each −0.25: Coco tag/ear ring, faceted flank band (s05 x≈398–410, y≈185–225), tights
+    outline, strap stub, fringe wedge, skirt hem tabs, pale un-inked spokes (s05 x≈230–370), U viseme dot, brow
+    panels, Luna's pink blobs.
 
-Not ranked: front hair cap bob (s07 f1434 x≈105–150 under the helmet) (−1). Only s06 and s07 rendered; s01–s05,
-s08–s33 are sheets or cards (~−14). No real lip sync (h090 temp flaps). No beat-grid evidence. Sound silent, P5 (−9).
+Not ranked: front hair cap bob (−1). Only s05–s07 rendered; s01–s04 and s08–s33 are sheets or cards (~−13). No real
+lip sync (h060/h090 temp flaps). No beat-grid evidence. Sound silent, P5 (−9).
 
-Resolved this loop (versus loop 27):
-- s07 report: `wheel_parts` restored (run_eval wheel flag gone); gap read from the animated root; Coco turn and
-  sit-hold paw slide measured; shot foot_slide_cm covers trot, turn, sit hold and planted foot (old #1 s07 part).
-- Coco's root pivot replaced by a stepping turn with no visible paw skating (old #2 pivot part).
-- Wag frequency moved off the 4 fps alias (2.0 → 1.5 Hz) and widened (18° → 38°), and it now changes visibly
-  between frames (old #2 wag part, partly).
-- The gate is now a visible, inked picket gate beside Coco, not an edge-on sliver (old #2 gate part, partly).
-- Straddle pelvis drop down from 17 to 13 cm (old #3, partly).
+Resolved this loop (versus loop 28):
+- s05 rendered and animated with a buckle, a strap check, a wave, a parent silhouette, Coco wagging, contact shadows
+  and zero drift; the animatic uses it (old "s05 card" part of the not-ranked item).
+- The bike now has a visible kickstand (old #35 "no kickstand").
+- G3 preview time counts touched shots plus check renders per the spec, so the stale s06 seconds are gone.
 
-Watch (G4): if the gate swing or the trot-back changes, Coco stays on the footpath or garden side, and Harika stays in
-her lane near the kerb with the helmet on. PUBLIC_CUT true before any public upload. Watch (Animation): 4 fps
-previews hide steps and fast cycles; keep cycles off 2 Hz multiples. Watch (Look, Part D): golden hour warm and
-soft; don't push the lawn further.
+Watch (G4): the parent stays a faceless silhouette; helmet on whenever near the bike; Coco on the footpath or garden
+side. PUBLIC_CUT true before any public upload. Watch (Animation): 4 fps previews hide steps and fast cycles; keep
+cycles off 2 Hz multiples. Watch (Look, Part D): warm and soft; don't push brighter or flatter.
