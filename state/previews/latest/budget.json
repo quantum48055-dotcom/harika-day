@@ -14,8 +14,8 @@
     },
     "s07": {
       "eevee_samples": 8,
-      "tris": 49674,
-      "preview_render_s": 181.4,
+      "tris": 49782,
+      "preview_render_s": 180.9,
       "frames_rendered": 28,
       "res": [
         480,
@@ -26,6 +26,6 @@
     }
   },
   "eevee_samples": 8,
-  "max_tris": 49674,
-  "preview_render_s": 407.6
+  "max_tris": 49782,
+  "preview_render_s": 407.1
 }

@@ -379,6 +379,105 @@ def pose_pet(ch, pose, t=0.0, sway=None, base=None):
                    "tail_tip": [round(v, 3) for v in tip] if tip is not None else None}
 
 
+def key_step_turn(ch, root_ob, f0, yaw0, yaw1, stand_pose, scene, steps=4, stage_f=4, lift=0.04):
+    """Loop 28: turn the pet on the spot in small steps instead of pivoting the root with all paws sliding.
+    The root yaws in `steps` equal stages (plus one closing stage with no yaw); in each stage one diagonal
+    pair swings on a low arc to where its stand paw lands at the stage's end yaw, while the other pair stays
+    planted in world space (two-bone IK re-aims the planted legs as the body turns). The closing stage brings
+    the last planted pair home, so the turn ends exactly in the stand pose. Keys the root yaw and the legs
+    every frame. Returns (last frame, metrics) with the measured planted-paw slide on rendered frames."""
+    arm, tr = ch["rig"], ch["sk"]["trot"]
+    pose = arm.pose.bones
+    stand_keys, _m = pose_pet(ch, stand_pose, 0.0, None)
+    basis = arm.matrix_basis.copy()
+    rest_arm = {lg: leg_bones(pose, fb, sd)[1].tail.copy() for lg, fb, sd, _o in LEGS}
+    offs = sorted({o for _l, _f, _s, o in LEGS})
+    pairs = [[lg for lg, _f, _s, o in LEGS if o == off] for off in offs]
+    yaws = [yaw0 + (yaw1 - yaw0) * min(k, steps) / steps for k in range(steps + 2)]
+    root_ob.rotation_mode = "XYZ"
+    rx, ry = root_ob.rotation_euler[0], root_ob.rotation_euler[1]
+
+    def set_yaw(y):
+        root_ob.rotation_euler = (rx, ry, y)
+        arm.matrix_basis = basis
+        bpy.context.view_layer.update()
+
+    def world_rest(lg, y):
+        set_yaw(y)
+        return arm.matrix_world @ rest_arm[lg]
+    world = {lg: world_rest(lg, yaw0) for lg, _f, _s, _o in LEGS}
+    plan = {}                                     # frame -> set of planted legs
+    unreach, miss, f = 0, 0.0, f0
+    for k in range(steps + 1):
+        swing = pairs[k % 2]
+        ends = {lg: world_rest(lg, yaws[k + 1]) for lg in swing}
+        starts = {lg: world[lg].copy() for lg in swing}
+        for i in range(0 if k == 0 else 1, stage_f + 1):
+            f = f0 + k * stage_f + i
+            u = i / float(stage_f)
+            sm = _smooth(u)
+            set_yaw(yaws[k] + (yaws[k + 1] - yaws[k]) * sm)
+            root_ob.keyframe_insert("rotation_euler", frame=f)
+            inv_w = arm.matrix_world.inverted()
+            keyed = []
+            for lg, fb, sd, _o in LEGS:
+                up, lo, ft = leg_bones(pose, fb, sd)
+                if lg in swing:
+                    p = starts[lg].lerp(ends[lg], sm) + Vector((0.0, 0.0, lift * math.sin(math.pi * u)))
+                else:
+                    p = world[lg]
+                tgt = inv_w @ p
+                pole = Vector(tr["front_pole"] if fb == "f" else tr["back_pole"])
+                root = up.head.copy()
+                mid, ok = _two_bone(root, tgt, up.bone.length, lo.bone.length, pole)
+                unreach += 0 if ok else 1
+                _aim(up, root, mid - root)
+                _aim(lo, lo.head.copy(), tgt - lo.head)
+                if lg not in swing:
+                    miss = max(miss, (lo.tail - tgt).length)
+                _set_rot(ft, lo.tail.copy(), Matrix.Identity(3))
+                keyed += [up, lo, ft]
+            _key(keyed, f)
+            plan[f] = {lg for lg, _f, _s, _o in LEGS if lg not in swing or i in (0, stage_f)}
+        for lg in swing:
+            world[lg] = ends[lg]
+    _key(stand_keys, f)
+    arm.matrix_basis = basis
+    for fk in (f0, f):
+        arm.keyframe_insert("location", frame=fk)
+        arm.keyframe_insert("rotation_euler", frame=fk)
+    # measured: world drift of each planted paw within its planted run, on rendered frames
+    slide, anchor = 0.0, {}
+    for fr in sorted(plan):
+        scene.frame_set(fr)
+        for lg, fb, sd, _o in LEGS:
+            if lg in plan[fr]:
+                w = arm.matrix_world @ leg_bones(pose, fb, sd)[1].tail
+                a = anchor.setdefault(lg, w.copy())
+                slide = max(slide, Vector((w.x - a.x, w.y - a.y)).length)
+            else:
+                anchor.pop(lg, None)
+    scene.frame_set(f0)
+    return f, {"turn": "stepping", "steps": steps + 1, "stage_frames": stage_f, "yaw_deg": round(math.degrees(yaw1 - yaw0), 1),
+               "frames": [f0, f], "lift_m": lift, "unreachable_keys": unreach,
+               "planted_ik_miss_cm": round(miss * 100, 2), "planted_paw_slide_cm": round(slide * 100, 2)}
+
+
+def paw_drift_cm(ch, f0, f1, scene, step=2):
+    """Loop 28: max horizontal world drift (cm) of any paw between f0 and f1 (a hold, such as a sit)."""
+    arm = ch["rig"]
+    pose = arm.pose.bones
+    first, worst = {}, 0.0
+    for f in range(f0, f1 + 1, step):
+        scene.frame_set(f)
+        for lg, fb, sd, _o in LEGS:
+            w = arm.matrix_world @ leg_bones(pose, fb, sd)[1].tail
+            a = first.setdefault(lg, w.copy())
+            worst = max(worst, Vector((w.x - a.x, w.y - a.y)).length)
+    scene.frame_set(f0)
+    return round(worst * 100, 2)
+
+
 def key_clip(ch, clip, f0, fps, step=2, dur=None):
     """Key a pet-pose clip on the rig from frame f0 (pose bones + armature object basis)."""
     arm = ch["rig"]

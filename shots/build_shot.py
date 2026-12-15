@@ -79,6 +79,13 @@ def linear_keys(ob):
             kp.interpolation = "LINEAR"
 
 
+def wheel_parts(b):
+    """Wheel build facts for the report (run_eval checks spokes/hub exist and are not inked)."""
+    return {"tyre": "torus ring", "hub": True, "spokes": len(b["spokes"]),
+            "spokes_line_art_usage": sorted({getattr(getattr(s, "lineart", None), "usage", "n/a")
+                                             for s in b["spokes"]})}
+
+
 def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
     """Harika rides along +X at constant speed; wheels spin at distance / r; Coco trots on the
     footpath side. Returns (subject_path(frame) -> xyz, info)."""
@@ -117,9 +124,7 @@ def stage_riding(shot, lay, cast_coll, mat_fn, palette, fps):
         rider_info["bike_sync_err_deg"] = rider.bike_sync_error(b, b["wheels"], f0, f1, v, fps, proxies.WHEEL_R,
                                                                 lay.get("gear_ratio", 2.0))
     info = {"cast": ["harika", "bike", "helmet", "backpack"], "wheel_r": proxies.WHEEL_R,
-            "wheel_parts": {"tyre": "torus ring", "hub": True, "spokes": len(b["spokes"]),
-                            "spokes_line_art_usage": sorted({getattr(getattr(s, "lineart", None), "usage", "n/a")
-                                                             for s in b["spokes"]})}}
+            "wheel_parts": wheel_parts(b)}
     if rider_info:
         info["rider"] = rider_info
     if "coco" in shot["cast"] and lay.get("coco") == "factory":
@@ -216,6 +221,49 @@ def find_gate(near_x, side=1):
     return min(gates, key=lambda o: abs(o.location.x - near_x))
 
 
+def open_gate(gate, deg, coll, side=1, pickets=7):
+    """Loop 28: the shot's garden gate as a slatted picket gate (two rails + pickets, same paint) swung open
+    into the garden about the hinge at its -X end (Coco came out through it): the gap and the garden show
+    through and beside it, so it reads as an open gate rather than a door. The street set's flat panel is
+    hidden from the render. `coll` is CAST, so the gate gets Line Art as the shot's key prop.
+    Returns the hinge and open angle for the report."""
+    gw, gh = gate.dimensions.x, gate.dimensions.z
+    cx, cy = gate.location.x, gate.location.y
+    hx = cx - gw / 2
+    mat = gate.active_material
+    gate.hide_render = True
+    gate.hide_viewport = True
+    hinge = bpy.data.objects.new("garden_gate_hinge", None)
+    coll.objects.link(hinge)
+    hinge.location = (hx, cy, 0.0)
+    parts = [geo.box("garden_gate_rail", (gw, 0.045, 0.07), (gw / 2, 0.0, z), mat, coll)
+             for z in (0.18, gh - 0.12)]
+    pw = 0.075
+    for i in range(pickets):
+        x = pw / 2 + 0.02 + i * (gw - pw - 0.04) / (pickets - 1)
+        parts.append(geo.box("garden_gate_picket", (pw, 0.035, gh - 0.04), (x, 0.0, (gh - 0.04) / 2 + 0.02),
+                             mat, coll))
+    for ob in parts:
+        ob.parent = hinge
+    a = math.radians(deg) * side
+    hinge.rotation_mode = "XYZ"
+    hinge.rotation_euler = (0.0, 0.0, a)
+    gate.rotation_euler = (0.0, 0.0, a)        # kept in step for gate_face_deg
+    gate.location = (hx + gw / 2 * math.cos(a), cy + gw / 2 * math.sin(a), gate.location.z)
+    return {"hinge_x": round(hx, 3), "open_deg": deg, "width_m": round(gw, 3), "style": "picket",
+            "pickets": pickets, "parts": len(parts)}
+
+
+def gate_face_deg(gate, cam_eye):
+    """Angle (deg) between the gate panel's face normal and the line to the camera: 0 = face-on,
+    90 = edge-on."""
+    a = gate.rotation_euler[2]
+    nx, ny = -math.sin(a), math.cos(a)
+    dx, dy = cam_eye[0] - gate.location.x, cam_eye[1] - gate.location.y
+    d = math.hypot(dx, dy) or 1.0
+    return round(math.degrees(math.acos(min(1.0, abs(nx * dx + ny * dy) / d))), 1)
+
+
 def key_mouth(ch, f0, fps, line_t0, line_dur, smile_from):
     """Loop 27 temp mouth: open/close syllables over the line (about 4 per second), then a smile.
     Proper lip sync from the narration audio comes in P5."""
@@ -305,46 +353,69 @@ def stage_goodbye(shot, lay, cast_coll, mat_fn, palette, fps):
     cast_coll.objects.link(croot)
     ox, oy, oz = lay["coco_offset"]
     cx0 = hx0 + ox
-    f_cstop = f0 + int(round((gate_x - cx0) / v * fps))
+    gate_info = open_gate(gate, lay.get("gate_open_deg", 0.0), cast_coll) if lay.get("gate_open_deg") else None
+    cstop_x = gate_x + lay.get("coco_stop_past_gate_m", 0.0)
+    f_cstop = f0 + int(round((cstop_x - cx0) / v * fps))
     croot.rotation_mode = "XYZ"
-    for f, x in ((f0, cx0), (f_cstop, gate_x), (f1, gate_x)):
+    for f, x in ((f0, cx0), (f_cstop, cstop_x), (f1, cstop_x)):
         croot.location = (x, hy + oy, hz + oz)
         croot.keyframe_insert("location", frame=f)
-    turn_f = lay.get("coco_turn_f", 10)
-    f_t0, f_t1 = f_cstop + 2, f_cstop + 2 + turn_f
-    for f, yaw in ((f_t0, 0.0), (f_t1, -math.pi / 2), (f1, -math.pi / 2)):
-        croot.rotation_euler = (0.0, 0.0, yaw)
-        croot.keyframe_insert("rotation_euler", frame=f)
-    linear_keys(croot)
+    croot.rotation_euler = (0.0, 0.0, 0.0)
+    croot.keyframe_insert("rotation_euler", frame=f0)
+    linear_keys(croot)          # linear before the trot is keyed and its paw slide measured
     cc["rig"].parent = croot
     cc["rig"].rotation_euler = (0.0, 0.0, math.pi / 2)
     bpy.context.view_layer.update()
     cc["_base"] = cc["rig"].matrix_basis.copy()
-    trot = pets.key_trot(cc, f0, f_cstop, fps, (gate_x - cx0) / ((f_cstop - f0) / fps), lay["coco_trot_hz"], step=1)
+    trot = pets.key_trot(cc, f0, f_cstop, fps, (cstop_x - cx0) / ((f_cstop - f0) / fps), lay["coco_trot_hz"], step=1)
     cc["report"]["trot"] = trot
     slide = pets.foot_slide_cm(cc, f0, f_cstop, scene)
     clip = dict(pets.load_clip("dog_sit"))
-    stand_keys, _m = pets.pose_pet(cc, pets.sample_clip(clip, 0.0), 0.0, None)
-    for f in (f_cstop + 2, f_t1):
-        rider._key(stand_keys, f)
-        cc["rig"].keyframe_insert("location", frame=f)
-        cc["rig"].rotation_mode = "XYZ"
-        cc["rig"].keyframe_insert("rotation_euler", frame=f)
+    stand = pets.sample_clip(clip, 0.0)
+    stand_keys, _m = pets.pose_pet(cc, stand, 0.0, None)
+    f_t0 = f_cstop + 2
+    rider._key(stand_keys, f_t0)
+    cc["rig"].keyframe_insert("location", frame=f_t0)
+    cc["rig"].rotation_mode = "XYZ"
+    cc["rig"].keyframe_insert("rotation_euler", frame=f_t0)
+    croot.keyframe_insert("rotation_euler", frame=f_t0)
+    f_t1, turn = pets.key_step_turn(cc, croot, f_t0, 0.0, -math.pi / 2, stand, scene,
+                                    steps=lay.get("coco_turn_steps", 4), stage_f=lay.get("coco_turn_stage_f", 4))
+    croot.rotation_euler = (0.0, 0.0, -math.pi / 2)    # (frame_set inside the turn moved it back to f0)
+    croot.keyframe_insert("rotation_euler", frame=f1)
+    linear_keys(croot)
     if lay.get("coco_wag"):
         clip["sway"] = lay["coco_wag"]
+    if lay.get("coco_tail_lift_deg"):      # loop 28: tail raised off the ground so the wag reads
+        lift = lay["coco_tail_lift_deg"]
+        clip["keys"] = [dict(k, tail_elev_deg=[e + lift * (k["t"] > 0) for e in k["tail_elev_deg"]])
+                        for k in clip["keys"]]
     f_sit = f_t1 + lay.get("coco_settle_f", 3)
     sit = pets.key_clip(cc, clip, f_sit, fps, step=2, dur=(f1 - f_sit) / fps)
+    f_settled = f_sit + int(round(clip["keys"][-1]["t"] * fps))
+    sit_drift = pets.paw_drift_cm(cc, f_settled, f1, scene)
+    scene.frame_set(f_cstop)
+    gap = round(croot.matrix_world.translation.x - gate_x, 3)
+    scene.frame_set(f0)
     info["cast"].append("coco")
     info["coco"] = {"source": "factory", "trot": trot, "foot_slide_cm": slide, "stop_frame": f_cstop,
-                    "stop_gap_to_gate_x_m": 0.0, "turn_frames": [f_t0, f_t1], "turn_deg": 90,
-                    "turn_note": "pivot in place on the root (no stepping yet)", "sit_from_frame": f_sit,
-                    "sit": sit, "wag": clip.get("sway"), "tris": cc["report"]["tris"]}
-    info["foot_slide_cm"] = max(slide or 0.0, stop["planted_foot_slide_cm"])
+                    "stop_gap_to_gate_x_m": gap, "stop_gap_note": "measured: Coco root x at stop - gate centre x "
+                    "(she stops just past the open gate so the opening shows)", "turn": turn,
+                    "sit_from_frame": f_sit, "sit": sit, "sit_settled_frame": f_settled,
+                    "sit_hold_paw_drift_cm": sit_drift, "wag": clip.get("sway"),
+                    "tail_lift_deg": lay.get("coco_tail_lift_deg", 0), "tris": cc["report"]["tris"]}
+    info["wheel_parts"] = wheel_parts(b)
+    if gate_info:
+        info["gate"].update(gate_info)
+    info["foot_slide_cm"] = max(slide or 0.0, stop["planted_foot_slide_cm"], turn["planted_paw_slide_cm"],
+                                sit_drift)
     info["staging"] = "goodbye: ride on, brake, foot down, wave; Coco trot, stop at gate, turn side-on, sit, wag"
     if "camera_rel" in lay:
         ce, ct = lay["camera_rel"]["eye"], lay["camera_rel"]["target"]
         lay["camera_eye"] = [x_halt + ce[0], ce[1], ce[2]]
         lay["camera_target"] = [x_halt + ct[0], ct[1], ct[2]]
+    if "camera_eye" in lay:
+        info["gate"]["face_to_camera_deg"] = gate_face_deg(gate, lay["camera_eye"])
     return path, info
 
 

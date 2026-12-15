@@ -167,7 +167,7 @@ Cast names in `story/shots.json` resolve through its `cast_alias` map (`story_io
 crossing_guard -> guard, classmates -> classmate_1..4; run_eval G2 calls `story_io.resolve_cast` (alias map read
 once) and checks every name has a skeleton.
 
-## Shots in motion (P4, loops 26-27)
+## Shots in motion (P4, loops 26-28)
 
 - Contact (loop 26, `sets/render_set.py`): `surface_contact()` casts a ray down from each placed character's
   lowest vertices onto the first set surface under them (rug, mat, stone, sill, wall cap; cast skipped), settles
@@ -184,6 +184,14 @@ once) and checks every name has a skeleton.
   is P5). Coco trots to the gate, pivots side-on (`coco_turn_f`), sits with `dog_sit` and wags (`coco_wag`).
   Loop 26's `stage_corner` is kept. The report's `rider.stop` block has the drop, lean, foot-to-ground,
   planted-foot slide and wave swing counts.
+- s07, loop 28: `open_gate` hides the street set's flat gate panel and builds a slatted picket gate (rails +
+  pickets, CAST so it gets Line Art) swung `gate_open_deg` into the garden; the report's `gate` block has
+  `face_to_camera_deg` (0 = face-on). Coco stops `coco_stop_past_gate_m` past the gate centre (measured
+  `stop_gap_to_gate_x_m`) and turns with `pets.key_step_turn` (diagonal pairs step in `coco_turn_steps` stages
+  plus a closing step; planted paws held in world space by IK; `turn.planted_paw_slide_cm` measured on rendered
+  frames), then sits; `pets.paw_drift_cm` measures the sit hold. Shot `foot_slide_cm` = max of trot, turn, sit
+  hold and Harika's planted foot. `coco_tail_lift_deg` lifts the sit tail so the wag reads; the pedal knee's
+  pole turns in during the straddle (`stop_knee_pole_R`). `wheel_parts` is back in the report.
 
 ## Story bible
 

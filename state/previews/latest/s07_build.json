@@ -11,12 +11,12 @@
     1439
   ],
   "lens_mm": 50.0,
-  "tris": 49674,
+  "tris": 49782,
   "line_art": true,
   "line_art_source": "CAST",
-  "line_art_strokes": 144,
+  "line_art_strokes": 176,
   "line_art_radius_m": 0.0144,
-  "cast_objects": 78,
+  "cast_objects": 88,
   "set_objects": 377,
   "cast": [
     "harika",
@@ -41,10 +41,10 @@
     "sync_model": "wheel = braking distance / r; crank = wheel / 2",
     "stop": {
       "halt_frame": 1344,
-      "straddle_drop_cm": 17.0,
-      "straddle_forward_cm": 13.6,
-      "bike_tilt_deg": 8,
-      "leg_reach_ratio": 0.956,
+      "straddle_drop_cm": 13.0,
+      "straddle_forward_cm": 10.4,
+      "bike_tilt_deg": 11,
+      "leg_reach_ratio": 0.974,
       "foot_down_unreachable": 0,
       "foot_to_ground_cm": 0.0,
       "planted_foot_slide_cm": 0.0,
@@ -85,7 +85,14 @@
   "gate": {
     "name": "gate.003",
     "x": 6.98,
-    "y": 4.61
+    "y": 4.61,
+    "hinge_x": 6.23,
+    "open_deg": 70,
+    "width_m": 1.5,
+    "style": "picket",
+    "pickets": 7,
+    "parts": 9,
+    "face_to_camera_deg": 22.5
   },
   "harika_halt_x": 6.68,
   "coco": {
@@ -95,34 +102,54 @@
       "hz": 1.68,
       "duty": 0.25,
       "stance_stride_m": 0.209,
-      "world_stride_m": 0.837,
+      "world_stride_m": 0.834,
       "unreachable_keys": 0,
-      "keys": 48
+      "keys": 67
     },
     "foot_slide_cm": 0.0,
-    "stop_frame": 1319,
-    "stop_gap_to_gate_x_m": 0.0,
-    "turn_frames": [
-      1321,
-      1331
-    ],
-    "turn_deg": 90,
-    "turn_note": "pivot in place on the root (no stepping yet)",
-    "sit_from_frame": 1334,
+    "stop_frame": 1338,
+    "stop_gap_to_gate_x_m": 1.1,
+    "stop_gap_note": "measured: Coco root x at stop - gate centre x (she stops just past the open gate so the opening shows)",
+    "turn": {
+      "turn": "stepping",
+      "steps": 5,
+      "stage_frames": 4,
+      "yaw_deg": -90.0,
+      "frames": [
+        1340,
+        1360
+      ],
+      "lift_m": 0.04,
+      "unreachable_keys": 8,
+      "planted_ik_miss_cm": 0.43,
+      "planted_paw_slide_cm": 0.1
+    },
+    "sit_from_frame": 1363,
     "sit": {
       "unreachable": 0,
       "paw_miss_cm": 0.0,
       "clip": "dog_sit",
-      "keys": 53
+      "keys": 39
     },
+    "sit_settled_frame": 1387,
+    "sit_hold_paw_drift_cm": 0.0,
     "wag": {
-      "deg": 18,
-      "hz": 2.0,
+      "deg": 38,
+      "hz": 1.5,
       "lag_rad": 0.7,
       "grow": 0.3
     },
+    "tail_lift_deg": 20,
     "tris": 5296
   },
-  "foot_slide_cm": 0.0,
+  "wheel_parts": {
+    "tyre": "torus ring",
+    "hub": true,
+    "spokes": 6,
+    "spokes_line_art_usage": [
+      "EXCLUDE"
+    ]
+  },
+  "foot_slide_cm": 0.1,
   "staging": "goodbye: ride on, brake, foot down, wave; Coco trot, stop at gate, turn side-on, sit, wag"
 }

@@ -341,7 +341,12 @@ def stop_and_wave(ch, to_arm, bike, lay, f_halt, f1, fps, crank_angle, scene):
                 p = (_tilt_rot(0.0) @ start_l).lerp(ground, u) + Vector((0.0, 0.0, 0.06 * math.sin(math.pi * u)))
                 tgt = ta @ (R.inverted() @ p)
             root = th.head.copy()
-            knee, ok = _two_bone(root, tgt, th.bone.length, sh.bone.length, Vector((0.0, -1.0, 0.35)))
+            # loop 28: the pedal knee's pole turns in toward the top tube during the straddle, so the
+            # right knee points forward instead of splaying out under the pinafore
+            pole = Vector((0.0, -1.0, 0.35))
+            if s == "R":
+                pole = pole.lerp(Vector(lay.get("stop_knee_pole_R", (0.0, -1.0, 0.35))), u)
+            knee, ok = _two_bone(root, tgt, th.bone.length, sh.bone.length, pole)
             unreach += 0 if ok else 1
             _aim(th, root, knee - root)
             _aim(sh, sh.head.copy(), tgt - sh.head)
