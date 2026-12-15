@@ -208,7 +208,147 @@ def stage_corner(shot, lay, cast_coll, mat_fn, palette, fps):
     return path, info
 
 
-STAGERS = {"riding": stage_riding, "corner": stage_corner}
+def find_gate(near_x, side=1):
+    """Loop 27: the street set's painted gate (wall line, `side` of the road) nearest near_x."""
+    gates = [o for o in bpy.context.scene.objects if o.name.startswith("gate") and o.location.y * side > 0]
+    if not gates:
+        raise RuntimeError("street set built no gates")
+    return min(gates, key=lambda o: abs(o.location.x - near_x))
+
+
+def key_mouth(ch, f0, fps, line_t0, line_dur, smile_from):
+    """Loop 27 temp mouth: open/close syllables over the line (about 4 per second), then a smile.
+    Proper lip sync from the narration audio comes in P5."""
+    face = ch.get("face") or {}
+    mouth = face.get("_handles", {}).get("mouth")
+    if mouth is None:
+        return None
+    kbs = mouth.data.shape_keys.key_blocks
+    seq = ("E", "U", "A", "E", "O", "A", "U", "O")
+    fa, fb = f0 + int(round(line_t0 * fps)), f0 + int(round((line_t0 + line_dur) * fps))
+    keys = 0
+    for i, f in enumerate(range(fa, fb + 1, 3)):
+        for kb in kbs[1:]:
+            on = kb.name == seq[(i // 2) % len(seq)] and i % 2 == 0
+            kb.value = 0.8 if on else (0.35 if kb.name == "smile" else 0.0)
+            kb.keyframe_insert("value", frame=f)
+        keys += 1
+    fs = f0 + int(round(smile_from * fps))
+    for f in (max(fs, fb + 2),):
+        for kb in kbs[1:]:
+            kb.value = 0.9 if kb.name == "smile" else 0.0
+            kb.keyframe_insert("value", frame=f)
+    return {"mouth_keys": keys, "line_frames": [fa, fb], "smile_from": max(fs, fb + 2)}
+
+
+def stage_goodbye(shot, lay, cast_coll, mat_fn, palette, fps):
+    """Loop 27 (s07): Harika rides on, brakes and stops beside their garden gate, puts her left foot down
+    (the bike leans a little toward the kerb), sits up, looks at Coco and waves during h090, then puts the
+    hand back on the grip. Coco trots beside her, stops in front of the gate, turns side-on to face her,
+    sits as practiced (dog_sit) and wags. Wheel = distance / r and crank = wheel / 2 through the braking.
+    Returns (subject_path, info)."""
+    from chars import pets
+    f0, f1 = shot["start_f"], shot["start_f"] + shot["dur_f"] - 1
+    v = lay["speed_mps"]
+    f_brake, f_halt = f0 + int(round(lay["brake_s"] * fps)), f0 + int(round(lay["halt_s"] * fps))
+    dist = rider.braking_dist_fn(v, fps, f0, f_brake, f_halt)
+    gate = find_gate(lay["stop_near_x"])
+    gate_x = gate.location.x
+    x_halt = gate_x - lay.get("harika_behind_gate_m", 0.3)
+    hx0 = x_halt - dist(f_halt)
+    _hx, hy, hz = lay["harika_start"]
+
+    def path(f):
+        return (hx0 + dist(min(f, f_halt)), hy, hz)
+    b = proxies.bike(cast_coll, mat_fn, palette, seat=tuple(lay["bike_seat"]), bar=tuple(lay["bike_bar"]),
+                     crank_len=lay.get("crank_len", 0.12))
+
+    def rmat(name, hex_color):
+        return mat_fn(name, hex_color or palette[name])
+    from chars import factory
+    ch = factory.build_character("harika", cast_coll, rmat, lay.get("rider_outfit", "school"),
+                                 lay.get("rider_helmet", True))
+    pack = rider.add_backpack(ch, rmat("backpack", None), cast_coll)
+    to_arm = rider.seat_rider(ch, b, lay)
+    upper, hand_miss, lean_used = rider.pose_upper(ch, to_arm, b, lay)
+    rider._key(upper, f0)
+    gear = lay.get("gear_ratio", 2.0)
+    for f in range(f0, f1 + 1):
+        b["root"].location = path(f)
+        b["root"].keyframe_insert("location", frame=f)
+        for w in b["wheels"]:
+            w.rotation_euler = (math.pi / 2, dist(min(f, f_halt)) / proxies.WHEEL_R, 0)
+            w.keyframe_insert("rotation_euler", frame=f)
+    legs = rider.pedal_legs(ch, to_arm, b, f0, f_halt, fps, v, proxies.WHEEL_R, gear, step=1, dist_fn=dist)
+    linear_keys(b["crank"])
+    crank_halt = dist(f_halt) / proxies.WHEEL_R / gear
+    scene = bpy.context.scene
+    stop = rider.stop_and_wave(ch, to_arm, b, lay, f_halt, f1, fps, crank_halt, scene)
+    linear_keys(b["root"])
+    for w in b["wheels"]:
+        linear_keys(w)
+    sync = rider.bike_sync_error(b, b["wheels"], f0, f1, v, fps, proxies.WHEEL_R, gear, samples=15,
+                                 dist_fn=lambda f: dist(min(f, f_halt)))
+    mouth = key_mouth(ch, f0, fps, lay.get("line_t0", 2.0), lay.get("line_dur", 2.1), lay.get("smile_from", 4.2))
+    rep = ch["report"]
+    rider_info = {"rider": "factory", "outfit": rep.get("outfit", {}).get("outfit"),
+                  "helmet_on": bool(rep.get("helmet")), "backpack": pack.name, "hand_to_grip_cm": hand_miss,
+                  "rider_lean_deg": lean_used, **legs, "bike_sync_err_deg": sync,
+                  "sync_model": "wheel = braking distance / r; crank = wheel / 2", "stop": stop, "mouth": mouth,
+                  "necklines": rep.get("outfit", {}).get("necklines")}
+    info = {"cast": ["harika", "bike", "helmet", "backpack"], "wheel_r": proxies.WHEEL_R, "rider": rider_info,
+            "gate": {"name": gate.name, "x": round(gate_x, 3), "y": round(gate.location.y, 3)},
+            "harika_halt_x": round(x_halt, 3)}
+    # Coco: trot beside her to the gate, stand, turn side-on to face her, sit, wag
+    cc = pets.build_pet("coco", cast_coll, rmat)
+    croot = bpy.data.objects.new("coco_root", None)
+    cast_coll.objects.link(croot)
+    ox, oy, oz = lay["coco_offset"]
+    cx0 = hx0 + ox
+    f_cstop = f0 + int(round((gate_x - cx0) / v * fps))
+    croot.rotation_mode = "XYZ"
+    for f, x in ((f0, cx0), (f_cstop, gate_x), (f1, gate_x)):
+        croot.location = (x, hy + oy, hz + oz)
+        croot.keyframe_insert("location", frame=f)
+    turn_f = lay.get("coco_turn_f", 10)
+    f_t0, f_t1 = f_cstop + 2, f_cstop + 2 + turn_f
+    for f, yaw in ((f_t0, 0.0), (f_t1, -math.pi / 2), (f1, -math.pi / 2)):
+        croot.rotation_euler = (0.0, 0.0, yaw)
+        croot.keyframe_insert("rotation_euler", frame=f)
+    linear_keys(croot)
+    cc["rig"].parent = croot
+    cc["rig"].rotation_euler = (0.0, 0.0, math.pi / 2)
+    bpy.context.view_layer.update()
+    cc["_base"] = cc["rig"].matrix_basis.copy()
+    trot = pets.key_trot(cc, f0, f_cstop, fps, (gate_x - cx0) / ((f_cstop - f0) / fps), lay["coco_trot_hz"], step=1)
+    cc["report"]["trot"] = trot
+    slide = pets.foot_slide_cm(cc, f0, f_cstop, scene)
+    clip = dict(pets.load_clip("dog_sit"))
+    stand_keys, _m = pets.pose_pet(cc, pets.sample_clip(clip, 0.0), 0.0, None)
+    for f in (f_cstop + 2, f_t1):
+        rider._key(stand_keys, f)
+        cc["rig"].keyframe_insert("location", frame=f)
+        cc["rig"].rotation_mode = "XYZ"
+        cc["rig"].keyframe_insert("rotation_euler", frame=f)
+    if lay.get("coco_wag"):
+        clip["sway"] = lay["coco_wag"]
+    f_sit = f_t1 + lay.get("coco_settle_f", 3)
+    sit = pets.key_clip(cc, clip, f_sit, fps, step=2, dur=(f1 - f_sit) / fps)
+    info["cast"].append("coco")
+    info["coco"] = {"source": "factory", "trot": trot, "foot_slide_cm": slide, "stop_frame": f_cstop,
+                    "stop_gap_to_gate_x_m": 0.0, "turn_frames": [f_t0, f_t1], "turn_deg": 90,
+                    "turn_note": "pivot in place on the root (no stepping yet)", "sit_from_frame": f_sit,
+                    "sit": sit, "wag": clip.get("sway"), "tris": cc["report"]["tris"]}
+    info["foot_slide_cm"] = max(slide or 0.0, stop["planted_foot_slide_cm"])
+    info["staging"] = "goodbye: ride on, brake, foot down, wave; Coco trot, stop at gate, turn side-on, sit, wag"
+    if "camera_rel" in lay:
+        ce, ct = lay["camera_rel"]["eye"], lay["camera_rel"]["target"]
+        lay["camera_eye"] = [x_halt + ce[0], ce[1], ce[2]]
+        lay["camera_target"] = [x_halt + ct[0], ct[1], ct[2]]
+    return path, info
+
+
+STAGERS = {"riding": stage_riding, "corner": stage_corner, "goodbye": stage_goodbye}
 
 
 def build(shot_id, save=None):

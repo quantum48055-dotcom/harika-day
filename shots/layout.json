@@ -1,93 +1,136 @@
 {
-  "note": "Per-shot layout for build_shot.py: subject paths, cast placement, camera offsets. Metres, set coordinates (street: road along +X, y=0 road centre, +y footpath side for Harika).",
-  "s06": {
-    "speed_mps": 2.5,
-    "harika_start": [
-      0.0,
-      1.55,
-      0.0
-    ],
-    "coco_offset": [
-      0.9,
-      1.95,
-      0.12
-    ],
-    "coco_trot_hz": 3.0,
-    "camera_offset": [
-      3.7,
-      -2.9,
-      1.15
-    ],
-    "camera_look": [
-      0.6,
-      1.0,
-      0.68
-    ],
-    "rider": "factory",
-    "rider_outfit": "school",
-    "rider_helmet": true,
-    "bike_seat": [
-      -0.13,
-      0.585
-    ],
-    "bike_bar": [
-      0.25,
-      0.82
-    ],
-    "crank_len": 0.12,
-    "gear_ratio": 2.0,
-    "grip_y": 0.2,
-    "rider_lean_deg": 14,
-    "rider_pelvis_dx": 0.0,
-    "rider_pelvis_dz": 0.065,
-    "rider_note": "Loop 8: factory Harika (school + helmet) rides; bike seat/bar fitted to her legs and arms; crank = wheel / gear_ratio, legs by analytic 2-bone IK (chars/rider.py).",
-    "coco": "factory",
-    "coco_note": "Loop 13: factory Coco (chars/pets.py) with a planted-foot flying trot at coco_trot_hz; coco_offset z puts its paws on the footpath."
+ "note": "Per-shot layout for build_shot.py: subject paths, cast placement, camera offsets. Metres, set coordinates (street: road along +X, y=0 road centre, +y footpath side for Harika).",
+ "s06": {
+  "speed_mps": 2.5,
+  "harika_start": [
+   0.0,
+   1.55,
+   0.0
+  ],
+  "coco_offset": [
+   0.9,
+   1.95,
+   0.12
+  ],
+  "coco_trot_hz": 3.0,
+  "camera_offset": [
+   3.7,
+   -2.9,
+   1.15
+  ],
+  "camera_look": [
+   0.6,
+   1.0,
+   0.68
+  ],
+  "rider": "factory",
+  "rider_outfit": "school",
+  "rider_helmet": true,
+  "bike_seat": [
+   -0.13,
+   0.585
+  ],
+  "bike_bar": [
+   0.25,
+   0.82
+  ],
+  "crank_len": 0.12,
+  "gear_ratio": 2.0,
+  "grip_y": 0.2,
+  "rider_lean_deg": 14,
+  "rider_pelvis_dx": 0.0,
+  "rider_pelvis_dz": 0.065,
+  "rider_note": "Loop 8: factory Harika (school + helmet) rides; bike seat/bar fitted to her legs and arms; crank = wheel / gear_ratio, legs by analytic 2-bone IK (chars/rider.py).",
+  "coco": "factory",
+  "coco_note": "Loop 13: factory Coco (chars/pets.py) with a planted-foot flying trot at coco_trot_hz; coco_offset z puts its paws on the footpath."
+ },
+ "s07": {
+  "speed_mps": 1.4,
+  "harika_start": [
+   0.0,
+   1.55,
+   0.0
+  ],
+  "coco_offset": [
+   0.9,
+   1.95,
+   0.12
+  ],
+  "coco_trot_hz": 1.68,
+  "rider": "factory",
+  "rider_outfit": "school",
+  "rider_helmet": true,
+  "bike_seat": [
+   -0.13,
+   0.585
+  ],
+  "bike_bar": [
+   0.25,
+   0.82
+  ],
+  "crank_len": 0.12,
+  "gear_ratio": 2.0,
+  "grip_y": 0.2,
+  "rider_lean_deg": 14,
+  "rider_pelvis_dx": 0.0,
+  "rider_pelvis_dz": 0.065,
+  "coco": "factory",
+  "staging": "goodbye",
+  "coco_stop_s": 3.0,
+  "coco_settle_f": 3,
+  "camera_eye": [
+   15.0,
+   2.4,
+   1.2
+  ],
+  "camera_target": [
+   5.6,
+   2.6,
+   0.45
+  ],
+  "note": "Loop 27: s07 goodbye. Harika rides at 1.4 m/s, brakes from 2.0 s and stops at 3.2 s 0.3 m short of the street set's gate nearest x=4 (left side), left foot down with the bike leaned toward the kerb, sits up, looks at Coco and waves during h090, hand back on the grip. Coco trots beside her, stops at the gate, turns side-on to face her, sits (dog_sit) and wags. Static 50 mm camera placed relative to the halt point. Loop 26's corner staging (stage_corner) is kept for reference.",
+  "stop_near_x": 4.0,
+  "brake_s": 1.8,
+  "halt_s": 3.0,
+  "harika_behind_gate_m": 0.3,
+  "foot_down_xy": [
+   -0.02,
+   0.3
+  ],
+  "knee_reach_ratio": 0.97,
+  "stop_lean_deg": 6.0,
+  "look_yaw_deg": [
+   20.0,
+   50.0
+  ],
+  "wave_hz": 1.6,
+  "wave_swing_deg": 26.0,
+  "wave_s": 2.0,
+  "coco_turn_f": 10,
+  "coco_wag": {
+   "deg": 18,
+   "hz": 2.0,
+   "lag_rad": 0.7,
+   "grow": 0.3
   },
-  "s07": {
-    "speed_mps": 1.4,
-    "harika_start": [
-      0.0,
-      1.55,
-      0.0
-    ],
-    "coco_offset": [
-      0.9,
-      1.95,
-      0.12
-    ],
-    "coco_trot_hz": 1.68,
-    "rider": "factory",
-    "rider_outfit": "school",
-    "rider_helmet": true,
-    "bike_seat": [
-      -0.13,
-      0.585
-    ],
-    "bike_bar": [
-      0.25,
-      0.82
-    ],
-    "crank_len": 0.12,
-    "gear_ratio": 2.0,
-    "grip_y": 0.2,
-    "rider_lean_deg": 14,
-    "rider_pelvis_dx": 0.0,
-    "rider_pelvis_dz": 0.065,
-    "coco": "factory",
-    "staging": "corner",
-    "coco_stop_s": 3.0,
-    "coco_settle_f": 3,
-    "camera_eye": [
-      15.0,
-      2.4,
-      1.2
-    ],
-    "camera_target": [
-      5.6,
-      2.6,
-      0.45
-    ],
-    "note": "Loop 26: s07 corner. Harika rides on at 1.4 m/s (slower than s06's 2.5); Coco trots beside her at the same speed (hz scaled 3.0 x 1.4/2.5), stops at 3.0 s by the garden-fence corner and sits (dog_sit). Static 50 mm camera ahead on the footpath looking back, so Harika passes clear of Coco. Not yet: Harika's stop with a foot down and the wave, Coco trotting back in through the gate."
-  }
+  "line_t0": 2.0,
+  "line_dur": 2.1,
+  "smile_from": 4.2,
+  "camera_rel": {
+   "eye": [
+    7.6,
+    2.2,
+    1.2
+   ],
+   "target": [
+    -0.3,
+    2.75,
+    0.55
+   ]
+  },
+  "stop_tilt_deg": 8,
+  "straddle_drop_max_cm": 35,
+  "straddle_fwd_per_drop": 0.8,
+  "straddle_fwd_max_m": 0.18
+ }
 }

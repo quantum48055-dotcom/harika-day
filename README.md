@@ -167,6 +167,24 @@ Cast names in `story/shots.json` resolve through its `cast_alias` map (`story_io
 crossing_guard -> guard, classmates -> classmate_1..4; run_eval G2 calls `story_io.resolve_cast` (alias map read
 once) and checks every name has a skeleton.
 
+## Shots in motion (P4, loops 26-27)
+
+- Contact (loop 26, `sets/render_set.py`): `surface_contact()` casts a ray down from each placed character's
+  lowest vertices onto the first set surface under them (rug, mat, stone, sill, wall cap; cast skipped), settles
+  the character by that gap and `contact_shadow()` lays a soft disc there. Set reports carry
+  `contact_before_settle_cm` (the real placement error), `settled_cm` and `floor_contact_cm` (after the settle).
+- s07 (`shots/build_shot.py` `stage_goodbye`, layout keys in `shots/layout.json` s07; loop 27): Harika rides at
+  `speed_mps`, brakes from `brake_s` and halts at `halt_s` 0.3 m short of the street set's gate nearest
+  `stop_near_x` (`find_gate`). Wheel = braking distance / r and crank = wheel / 2 throughout
+  (`rider.braking_dist_fn`, `pedal_legs(dist_fn=)`, `bike_sync_error(dist_fn=)`). At the halt
+  `rider.stop_and_wave` slides her forward off the saddle (`foot_down_fit` finds the smallest drop that lets
+  the left leg reach the road at `stop_tilt_deg`), leans the bike toward the kerb, plants the left foot (world
+  level), sits her up, turns her head to Coco (`look_yaw_deg`) and waves the left hand (`wave_hz`, `wave_s`)
+  before the hand goes back to the grip. `key_mouth` keys temp syllables over h090 and a smile (real lip sync
+  is P5). Coco trots to the gate, pivots side-on (`coco_turn_f`), sits with `dog_sit` and wags (`coco_wag`).
+  Loop 26's `stage_corner` is kept. The report's `rider.stop` block has the drop, lean, foot-to-ground,
+  planted-foot slide and wave swing counts.
+
 ## Story bible
 
 `story/shots.json` (33 shots, 300 s) and `story/narration.json` (stable line IDs) are the

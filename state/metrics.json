@@ -1,5 +1,5 @@
 {
-  "loop": 26,
+  "loop": 27,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 49674, preview 423.1s"
+        "samples 8, max tris 49674, preview 407.6s"
       ]
     },
     "G4": {
@@ -100,7 +100,7 @@
       "notes": [
         "toon shadows darken every palette colour in every segment (<= ratio x base)",
         "s06_build.json: wheels = torus ring + hub + 6 un-inked spokes",
-        "s07_build.json: wheels = torus ring + hub + 6 un-inked spokes",
+        "s07_build.json: wheel spokes/hub missing or inked (loop 4 penalty)",
         "frames: 2 contact sheet(s); visual points (12) come from the Evaluator"
       ]
     },
@@ -122,7 +122,7 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 423.1,
+    "preview_render_s": 407.6,
     "floor_contact": {
       "worst_cm": -0.67,
       "tol_cm": 2.0,
