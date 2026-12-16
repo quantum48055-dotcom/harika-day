@@ -1,24 +1,24 @@
 {
-  "loop": 30,
+  "loop": 31,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
         "preview engine eevee",
-        "s05: 8 keyframes"
+        "holds: 25 rendered, missing [], line art off CAST [], over budget [], render 205.9s"
       ]
     },
     "G2": {
       "pass": true,
       "notes": [
         "film 300.0s, 33 shots",
-        "animatic 300.0s, rendered ['s05', 's06', 's07']"
+        "animatic 300.0s, rendered ['s05', 's06', 's07'], holds 25, cards ['s12', 's14', 's18', 's24', 's33']"
       ]
     },
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 51466, preview this loop 472.6s (touched s05; all shots ever 764.7s)"
+        "samples 8, max tris 50914, preview this loop 205.9s (touched all; all shots ever 667.5s)"
       ]
     },
     "G4": {
@@ -102,7 +102,7 @@
         "s05_build.json: wheels = torus ring + hub + 6 un-inked spokes",
         "s06_build.json: wheels = torus ring + hub + 6 un-inked spokes",
         "s07_build.json: wheels = torus ring + hub + 6 un-inked spokes",
-        "frames: 3 contact sheet(s); visual points (12) come from the Evaluator"
+        "frames: 4 contact sheet(s); visual points (12) come from the Evaluator"
       ]
     },
     "sound": {
@@ -123,17 +123,11 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 472.6,
+    "preview_render_s": 205.9,
     "floor_contact": {
       "worst_cm": -0.67,
       "tol_cm": 2.0,
       "off_floor": []
-    },
-    "face_to_camera": {
-      "worst_deg": 65.6,
-      "limit_deg": 80.0,
-      "over": [],
-      "pass": true
     }
   }
 }

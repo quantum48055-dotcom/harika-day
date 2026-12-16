@@ -1,12 +1,9 @@
 {
   "film": "Harika's Day",
-  "loop": 31,
+  "loop": 32,
   "loop_budget": 50,
   "phase": "P4",
-  "lock": {
-    "loop": 31,
-    "set_at": "2026-12-15T04:00:27Z"
-  },
+  "lock": null,
   "last_kept": {
     "loop": 29,
     "score": 77,
@@ -140,6 +137,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 31 (P4): re-apply state/patches/loop30_rejected.diff (s05 by the front door: face 65.6 deg, twist 45.6) with the loop 30 Evaluator fixes: door/camera so the parent is no taller than Harika on screen (35 mm or camera ~0.8 m closer, Harika >= 140 px), elbow bend through the whole wave and arm capped ~135 deg so the hand stays under the lintel, end the wave with a look back to the lens and a smile (f966-1002), Coco turned 35-45 deg toward Harika, dress hem over the parent's legs; add face_to_camera to gates_pass. Animation loops left: 31-32; many shots are still storyboard cards.",
+  "next_hint": "Loop 32 (P4, last animation loop): re-apply state/patches/loop31_rejected.diff (render/holds.py + animatic hold moves + holds_check; 25 card shots get rendered key-pose holds, scored 77 with Story -1 / Look +1) with the loop 31 Evaluator fixes: per-shot cast overrides for holds that contradict their beats (s01 and s32 Harika asleep in bed, lamp off in s32; s02 and s31 framed on Harika, not an arm at the edge; s04 Harika at the breakfast table; s20 seated cross-legged), cap the s21 push so the head stays in frame, and a hold for the s19 mirror only once the black head disc is fixed. Loop 30's s05 patch (state/patches/loop30_rejected.diff) waits for P7.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
