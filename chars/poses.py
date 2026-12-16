@@ -83,6 +83,24 @@ def half_sit(arm, drop, out_m, knee_pole, heel_x=None, toe_out_deg=0.0):
     return round(worst, 2), targets
 
 
+def sit_legs(arm, sit):
+    """Loop 32: seated legs. Each thigh (knee_*) and shin (ankle_*) bone is aimed along a direction
+    in rest space (x toward the character's own side, mirrored for R); the foot keeps its rest
+    orientation turned by foot_pitch_deg about x. The hips stay where they are; add_cast puts them
+    on the seat (seat_z)."""
+    pb = arm.pose.bones
+    out = {}
+    for s, sg in SIDES:
+        th, sh, ft = pb[f"knee_{s}"], pb[f"ankle_{s}"], pb[f"toe_{s}"]
+        _aim(th, th.head.copy(), mirror(sit["thigh"], sg))
+        _aim(sh, th.tail.copy(), mirror(sit["shin"], sg))
+        pitch = Matrix.Rotation(math.radians(sit.get("foot_pitch_deg", 0.0)), 3, "X")
+        ft.matrix = Matrix.Translation(sh.tail.copy()) @ (pitch @ ft.bone.matrix_local.to_3x3()).to_4x4()
+        bpy.context.view_layer.update()
+        out[s] = [round(v, 3) for v in sh.tail]
+    return out
+
+
 def limb_residuals(arm, arm_targets, leg_targets):
     """Loop 23: IK error measured after the final depsgraph update from the posed bone tails, not
     from the solver's own numbers. Per limb: max of (end-bone tail to its target, gap between the
@@ -234,6 +252,8 @@ def pose_character(ch, name):
         _solver, legs = half_sit(arm, spec["half_sit_m"], spec.get("feet_out_m", 0.0), spec["knee_pole"],
                                  spec.get("heel_x_m"), spec.get("toe_out_deg", 0.0))
         rep["drop_m"] = spec["half_sit_m"]
+    if spec.get("sit"):
+        rep["sit_ankles"] = sit_legs(arm, spec["sit"])
     _solver, arms = pose_arms(arm, spec["arms"])
     if spec.get("mitten"):
         rep["mittens"] = add_mittens(ch, spec["mitten"])

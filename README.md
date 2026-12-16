@@ -205,6 +205,23 @@ once) and checks every name has a skeleton.
   `render_set.surface_contact` and lays contact shadows. The report has the click frame vs the h060 window,
   wrist-to-buckle misses, the look twist, face-to-camera angle while waving, feet and paw drift.
 
+## Rendered key-pose holds (loop 31)
+`xvfb-run -a python3 render/holds.py [--shots s01,s02]` renders one frame for every shot that has no animated
+render yet but has a set-sheet view naming it (`sets/<set>.json` "sheet" views): the set at the view's time of day,
+the cast in their sheet poses (the frames reviewed at the loop 25 check-in), at 1.2x preview size. Output:
+`state/previews/latest/holds/<id>.png`, `holds_build.json`, `holds.log`; the measured render seconds go to
+`state/loop_render_s.json` for G3 (no hand-entered numbers). `edit/animatic.py` plays a hold with the shot's
+camera move from `story/shots.json` as an eased crop window inside the frame (`hold_move`: push in, pan/track,
+crane up/down, orbit; static shots drift 4%), so no text card stays where a picture exists. Eval G1 checks the
+holds (`holds_check`). Holds are layout, not animation: shots move to full renders (`shots/build_shot.py`) as
+their staging is written. Shots with no view (s12, s14, s18, s24) and the end card s33 are still cards.
+Loop 32: a sheet view can stage its own shot. `"places"` overrides the set's cast for that view (null leaves a
+character out) and a place may carry `lie` + `lie_z` (on the back, head toward the turn), `seat_z` (hips on a seat,
+for the `sit_*` poses in `chars/poses.json`), `expr` (face shape keys) and `hold` (a prop between the wrists). The
+view may also give `cover` (a quilt over a sleeper), `lamp_off` and its own crop `move` ([zoom, x_bias, y_bias],
+recorded in holds_build.json). Every hold run in a loop is summed for G3; G1 fails if render/holds.py exists but
+holds_build.json is missing.
+
 ## Story bible
 
 `story/shots.json` (33 shots, 300 s) and `story/narration.json` (stable line IDs) are the

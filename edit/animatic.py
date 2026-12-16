@@ -1,5 +1,8 @@
 """Animatic stub: the whole 300 s film in shot order at 480x270, 6 fps.
-Rendered shots (state/previews/latest/<id>_preview.mp4) replace storyboard hold cards.
+Rendered shots (state/previews/latest/<id>_preview.mp4) replace storyboard hold cards. Loop 31: a shot
+with no animated render but a rendered key-pose hold (state/previews/latest/holds/<id>.png, render/holds.py)
+plays that frame with a camera move from shots.json done as a crop window inside the 1.2x render
+(hold_move); only shots with neither stay text cards.
 Temp narration: no TTS on the loop machines yet, so the spec's fallback is used: timed silence,
 each line placed at its narration.json start and lasting words / fallback_wps. The lines ride
 along as a subtitle track (soft subs + .srt) and are printed on the hold cards.
@@ -65,6 +68,48 @@ def card(shot, seg, lines, path):
     im.save(path)
 
 
+def hold_move(move):
+    """Crop window at the end of the shot, as (zoom, x_bias, y_bias); the shot starts on the full frame
+    (the framing reviewed at the loop 25 check-in). Bias -1..1 puts the end window left/top..right/bottom."""
+    m = move.lower()
+    if "crane down" in m:
+        return 1.10, 0.0, 1.0
+    if "crane up" in m:
+        return 1.10, 0.0, -1.0
+    if "orbit" in m:
+        return 1.08, 0.8, 0.0
+    if "pan" in m or "track" in m:
+        return 1.10, 1.0, 0.0
+    if "push" in m:
+        return 1.14, 0.0, -0.2
+    return 1.04, 0.0, 0.0                     # static: a slow drift so the hold is not a frozen frame
+
+
+def hold_override(sid):
+    """Loop 32: a sheet view's own crop move ([zoom, x_bias, y_bias]), recorded in holds_build.json."""
+    path = os.path.join(LATEST, "holds_build.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as fh:
+        return json.load(fh).get("shots", {}).get(sid, {}).get("move")
+
+
+def hold_frames(png, shot, out_dir):
+    im = Image.open(png).convert("RGB")
+    iw, ih = im.size
+    zoom, bx, by = hold_override(shot["id"]) or hold_move(shot["camera"]["move"])
+    n = max(1, int(round(shot["dur"] * FPS)))
+    for i in range(n):
+        p = i / max(1, n - 1)
+        e = p * p * (3 - 2 * p)                 # ease in/out
+        z = 1.0 + (zoom - 1.0) * e
+        w, h = iw / z, ih / z
+        x = (iw - w) * (0.5 + 0.5 * bx * e) if bx else (iw - w) / 2
+        y = (ih - h) * (0.5 + 0.5 * by * e) if by else (ih - h) / 2
+        im.crop((x, y, x + w, y + h)).resize((W, H), Image.LANCZOS).save(os.path.join(out_dir, f"h{i:04d}.png"))
+    return n
+
+
 def ff(args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + args, check=True)
 
@@ -78,6 +123,14 @@ def segment(shot, seg, lines, idx):
         vf = f"scale={W}:{H},fps={FPS},tpad=stop_mode=clone:stop_duration={shot['dur']}"
         ff(["-i", render, "-vf", vf] + common)
         return out, "render"
+    hold = os.path.join(LATEST, "holds", f"{shot['id']}.png")
+    if os.path.exists(hold):
+        d = os.path.join(TMP, f"hold{idx:03d}")
+        os.makedirs(d)
+        hold_frames(hold, shot, d)
+        ff(["-framerate", str(FPS), "-i", os.path.join(d, "h%04d.png"), "-vf",
+            f"tpad=stop_mode=clone:stop_duration={shot['dur']}"] + common)
+        return out, "hold"
     png = os.path.join(TMP, f"card{idx:03d}.png")
     card(shot, seg, lines, png)
     ff(["-loop", "1", "-i", png] + common)
@@ -133,12 +186,14 @@ def build_animatic():
     meta = {"file": "state/previews/latest/animatic.mp4", "duration_s": round(dur, 2),
             "planned_s": total, "fps": FPS, "res": [W, H],
             "rendered_shots": [e["shot"] for e in edl if e["source"] == "render"],
+            "hold_shots": [e["shot"] for e in edl if e["source"] == "hold"],
+            "card_shots": [e["shot"] for e in edl if e["source"] == "card"],
             "temp_narration": "timed silence at fallback_wps (no TTS available)",
             "narration": narr, "edl": edl}
     with open(os.path.join(LATEST, "animatic_edl.json"), "w") as fh:
         json.dump(meta, fh, indent=2)
         fh.write("\n")
-    print("ANIMATIC", json.dumps({k: meta[k] for k in ("duration_s", "planned_s", "rendered_shots")}))
+    print("ANIMATIC", json.dumps({k: meta[k] for k in ("duration_s", "planned_s", "rendered_shots", "hold_shots", "card_shots")}))
     return meta
 
 

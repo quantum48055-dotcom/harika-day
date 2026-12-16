@@ -187,7 +187,7 @@
     "note": "Loop 22 set sheet for s04 and s20-s24. Harika (home outfit) stands on the mat beside the tanpura clapping the tala (there is no sit pose yet, P4); Coco sits on the floor by the mat (dog_sit clip, loop 23); Luna sits on the window sill.",
     "views": [
       {
-        "label": "s20 music corner wide",
+        "label": "s20 music corner wide: cross-legged on the mat, plucking the tanpura",
         "shot": "s20",
         "tod": "warm_afternoon",
         "cam": [
@@ -199,10 +199,25 @@
           -0.1,
           1.2,
           0.8
-        ]
+        ],
+        "places": {
+          "harika": {
+            "at": [
+              0.42,
+              1.28,
+              0.0
+            ],
+            "turn": 0,
+            "pose": "sit_cross_pluck",
+            "seat_z": 0.02,
+            "expr": {
+              "smile": 0.6
+            }
+          }
+        }
       },
       {
-        "label": "s21 Harika and the tanpura",
+        "label": "s21 Harika and the tanpura: seated, clapping the tala",
         "shot": "s21",
         "tod": "warm_afternoon",
         "cam": [
@@ -211,10 +226,30 @@
           1.1
         ],
         "target": [
-          0.35,
-          1.2,
-          0.85
-        ]
+          0.5,
+          1.25,
+          0.55
+        ],
+        "move": [
+          1.06,
+          0.0,
+          0.3
+        ],
+        "places": {
+          "harika": {
+            "at": [
+              0.42,
+              1.28,
+              0.0
+            ],
+            "turn": 0,
+            "pose": "sit_cross_clap",
+            "seat_z": 0.02,
+            "expr": {
+              "smile": 0.6
+            }
+          }
+        }
       },
       {
         "label": "s22 Luna on the sill",
@@ -229,7 +264,22 @@
           -2.98,
           0.5,
           1.05
-        ]
+        ],
+        "places": {
+          "harika": {
+            "at": [
+              0.42,
+              1.28,
+              0.0
+            ],
+            "turn": 0,
+            "pose": "sit_cross_pluck",
+            "seat_z": 0.02,
+            "expr": {
+              "smile": 0.6
+            }
+          }
+        }
       },
       {
         "label": "s23 Coco joins in",
@@ -244,10 +294,25 @@
           -0.75,
           0.6,
           0.35
-        ]
+        ],
+        "places": {
+          "harika": {
+            "at": [
+              0.42,
+              1.28,
+              0.0
+            ],
+            "turn": 0,
+            "pose": "sit_cross_pluck",
+            "seat_z": 0.02,
+            "expr": {
+              "smile": 0.6
+            }
+          }
+        }
       },
       {
-        "label": "s04 breakfast table by the window",
+        "label": "s04 breakfast at the table, sketchbook in hand",
         "shot": "s04",
         "tod": "bright_morning",
         "cam": [
@@ -259,7 +324,50 @@
           -2.3,
           -0.8,
           0.75
-        ]
+        ],
+        "places": {
+          "harika": {
+            "at": [
+              -2.2,
+              -0.45,
+              0.0
+            ],
+            "turn": 0,
+            "pose": "sit_chair_reach",
+            "seat_z": 0.44,
+            "expr": {
+              "smile": 0.6
+            },
+            "hold": {
+              "prop": "sketchbook",
+              "size": [
+                0.24,
+                0.17,
+                0.014
+              ],
+              "color": "#F7F1E3",
+              "offset": [
+                0.0,
+                -0.02,
+                0.02
+              ],
+              "rot_deg": [
+                20,
+                0,
+                0
+              ]
+            }
+          },
+          "coco": {
+            "at": [
+              -1.55,
+              -0.3,
+              0.0
+            ],
+            "turn": -40,
+            "pose": "dog_sit"
+          }
+        }
       },
       {
         "label": "room from the window corner",

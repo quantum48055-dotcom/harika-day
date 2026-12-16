@@ -89,7 +89,32 @@ def gate_g1(env, touched):
         if n_keys != 8:
             ok = False
         notes.append(f"{shot_id}: {n_keys} keyframes")
-    return {"pass": ok, "notes": notes}
+    h_ok, h_notes = holds_check()
+    return {"pass": ok and h_ok, "notes": notes + h_notes}
+
+
+def holds_check():
+    """Loop 31: rendered key-pose holds (render/holds.py) must render headless: a clean holds.log and a png
+    for every shot in holds_build.json, each at most budget samples with Line Art from CAST."""
+    path = "state/previews/latest/holds_build.json"
+    if not os.path.exists(rel(path)):
+        # loop 32: holds are expected once render/holds.py exists; a missing build report fails G1
+        if os.path.exists(rel("render/holds.py")):
+            return False, ["holds: render/holds.py present but holds_build.json missing"]
+        return True, []
+    rep, ok, notes = load_json(path), True, []
+    log = rel("state/previews/latest/holds.log")
+    if not os.path.exists(log) or "Traceback" in open(log).read():
+        ok = False
+        notes.append("holds: missing holds.log or traceback")
+    missing = [sid for sid, h in rep.get("shots", {}).items() if not os.path.exists(rel(h["png"]))]
+    bad_la = [sid for sid, h in rep.get("shots", {}).items() if h.get("line_art") and h.get("line_art_source") != "CAST"]
+    over = [sid for sid, h in rep.get("shots", {}).items() if h.get("eevee_samples", 0) > MAX_SAMPLES
+            or h.get("tris", 0) > MAX_TRIS]
+    ok = ok and not missing and not bad_la and not over
+    notes.append(f"holds: {len(rep.get('shots', {}))} rendered, missing {missing}, line art off CAST {bad_la}, "
+                 f"over budget {over}, render {rep.get('render_s_total')}s")
+    return ok, notes
 
 
 KNOWN_SETS = ["bedroom", "street", "school_exterior", "classroom", "dance_hall", "music_room",
@@ -172,7 +197,8 @@ def gate_g2():
         meta = load_json(anim)
         if abs(meta.get("duration_s", 0) - FILM_S) > FILM_TOL_S:
             ok = False
-        notes.append(f"animatic {meta.get('duration_s')}s, rendered {meta.get('rendered_shots')}")
+        notes.append(f"animatic {meta.get('duration_s')}s, rendered {meta.get('rendered_shots')}, "
+                     f"holds {len(meta.get('hold_shots', []))}, cards {meta.get('card_shots')}")
         by_id = {s["id"]: s for s in shots}
         for n in meta.get("narration", []):
             sh = by_id.get(n["shot"])
@@ -189,7 +215,12 @@ def loop_preview_seconds(b, touched):
     """Loop 29: the 10-minute budget is per loop, touched shots only (spec G3). budget.json keeps every
     shot ever rendered, so sum only the touched shots' renders plus this loop's check renders
     (state/loop_render_s.json, written by hand or by the Student: {"loop": N, "check_render_s": s})."""
+    extra = rel("state/loop_render_s.json")
     if not touched:
+        # loop 31: a loop that renders only holds counts this loop's measured renders, not every shot ever
+        cur = load_json("state/STATE.json").get("loop")
+        if os.path.exists(extra) and load_json("state/loop_render_s.json").get("loop") == cur:
+            return round(load_json("state/loop_render_s.json").get("check_render_s", 0), 1)
         return b.get("preview_render_s", 0)
     tot = sum((b.get("shots", {}).get(s) or {}).get("preview_render_s", 0) for s in touched)
     extra = rel("state/loop_render_s.json")

@@ -1,0 +1,929 @@
+{
+  "kind": "rendered key-pose holds (one frame per shot, cast in set-sheet poses)",
+  "scale": 1.2,
+  "shots": {
+    "s01": {
+      "set": "bedroom",
+      "tod": "dawn",
+      "cam": [
+        1.3,
+        -1.7,
+        1.6
+      ],
+      "target": [
+        -1.15,
+        1.2,
+        0.6
+      ],
+      "lens_mm": 24,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 38316,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 80,
+      "render_s": 6.0,
+      "png": "state/previews/latest/holds/s01.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "asleep",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "lie": true
+        }
+      }
+    },
+    "s02": {
+      "set": "bedroom",
+      "tod": "dawn",
+      "cam": [
+        -0.45,
+        0.15,
+        1.12
+      ],
+      "target": [
+        -1.62,
+        1.2,
+        0.6
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 38316,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 31,
+      "render_s": 11.7,
+      "png": "state/previews/latest/holds/s02.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "asleep",
+        "coco": null,
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "lie": true
+        }
+      }
+    },
+    "s03": {
+      "set": "bedroom",
+      "tod": "bright_morning",
+      "cam": [
+        1.25,
+        -1.6,
+        1.35
+      ],
+      "target": [
+        -0.7,
+        0.9,
+        0.8
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 38172,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 122,
+      "render_s": 12.7,
+      "png": "state/previews/latest/holds/s03.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": null,
+        "coco": null,
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    },
+    "s31": {
+      "set": "bedroom",
+      "tod": "blue_night",
+      "cam": [
+        0.35,
+        -0.65,
+        1.3
+      ],
+      "target": [
+        -1.45,
+        1.3,
+        0.75
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 38506,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 69,
+      "render_s": 13.0,
+      "png": "state/previews/latest/holds/s31.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "sit_long_sketch",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "seat_z": 0.47,
+          "hold": "sketchbook"
+        }
+      }
+    },
+    "s32": {
+      "set": "bedroom",
+      "tod": "blue_night",
+      "cam": [
+        0.9,
+        -1.45,
+        2.0
+      ],
+      "target": [
+        -1.1,
+        1.25,
+        0.5
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 38494,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 69,
+      "render_s": 12.7,
+      "png": "state/previews/latest/holds/s32.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "asleep",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "lie": true
+        }
+      }
+    },
+    "s08": {
+      "set": "street",
+      "tod": "bright_morning",
+      "cam": [
+        38.2,
+        4.6,
+        1.5
+      ],
+      "target": [
+        45.0,
+        0.3,
+        0.8
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 59848,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 173,
+      "render_s": 13.8,
+      "png": "state/previews/latest/holds/s08.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": null,
+        "guard": null
+      },
+      "staging": {}
+    },
+    "s09": {
+      "set": "school_exterior",
+      "tod": "bright_morning",
+      "cam": [
+        -7.5,
+        -6.5,
+        1.7
+      ],
+      "target": [
+        0.5,
+        4.5,
+        2.0
+      ],
+      "lens_mm": 28,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 63802,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 162,
+      "render_s": 13.6,
+      "png": "state/previews/latest/holds/s09.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": null,
+        "classmate_1": null,
+        "classmate_3": null
+      },
+      "staging": {}
+    },
+    "s10": {
+      "set": "classroom",
+      "tod": "classroom",
+      "cam": [
+        -1.2,
+        -2.7,
+        1.35
+      ],
+      "target": [
+        1.3,
+        3.6,
+        1.35
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 105978,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 165,
+      "render_s": 12.2,
+      "png": "state/previews/latest/holds/s10.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": null,
+        "harika": "draw_reach",
+        "classmate_1": "hand_raised",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_behind",
+        "classmate_4": "arms_down"
+      },
+      "staging": {}
+    },
+    "s13": {
+      "set": "classroom",
+      "tod": "classroom",
+      "cam": [
+        3.7,
+        3.5,
+        1.9
+      ],
+      "target": [
+        -0.6,
+        -1.3,
+        0.75
+      ],
+      "lens_mm": 28,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 105978,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 206,
+      "render_s": 11.9,
+      "png": "state/previews/latest/holds/s13.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": null,
+        "harika": "draw_reach",
+        "classmate_1": "hand_raised",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_behind",
+        "classmate_4": "arms_down"
+      },
+      "staging": {}
+    },
+    "s11": {
+      "set": "classroom",
+      "tod": "classroom",
+      "cam": [
+        0.75,
+        -2.15,
+        1.4
+      ],
+      "target": [
+        -0.35,
+        -0.6,
+        0.65
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 105978,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 67,
+      "render_s": 12.6,
+      "png": "state/previews/latest/holds/s11.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": null,
+        "harika": "draw_reach",
+        "classmate_1": "hand_raised",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_behind",
+        "classmate_4": "arms_down"
+      },
+      "staging": {}
+    },
+    "s15": {
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cam": [
+        3.8,
+        -3.2,
+        2.3
+      ],
+      "target": [
+        -1.0,
+        2.2,
+        1.0
+      ],
+      "lens_mm": 24,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 112036,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 286,
+      "render_s": 31.7,
+      "png": "state/previews/latest/holds/s15.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": "clap",
+        "harika": "adavu_stance",
+        "classmate_1": "hands_behind",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_on_hips",
+        "classmate_4": "clap_open"
+      },
+      "staging": {}
+    },
+    "s16": {
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cam": [
+        0.95,
+        3.1,
+        0.5
+      ],
+      "target": [
+        0.15,
+        0.4,
+        0.5
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 112036,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 315,
+      "render_s": 17.3,
+      "png": "state/previews/latest/holds/s16.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": "clap",
+        "harika": "adavu_stance",
+        "classmate_1": "hands_behind",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_on_hips",
+        "classmate_4": "clap_open"
+      },
+      "staging": {}
+    },
+    "s17": {
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cam": [
+        2.5,
+        3.3,
+        1.0
+      ],
+      "target": [
+        -0.48,
+        0.85,
+        1.05
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 112036,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 200,
+      "render_s": 17.4,
+      "png": "state/previews/latest/holds/s17.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": "clap",
+        "harika": "adavu_stance",
+        "classmate_1": "hands_behind",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_on_hips",
+        "classmate_4": "clap_open"
+      },
+      "staging": {}
+    },
+    "s19": {
+      "set": "dance_hall",
+      "tod": "warm_afternoon",
+      "cam": [
+        0.75,
+        -0.9,
+        1.35
+      ],
+      "target": [
+        -0.1,
+        3.5,
+        0.95
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 112036,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 36,
+      "render_s": 20.1,
+      "png": "state/previews/latest/holds/s19.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "teacher": "clap",
+        "harika": "adavu_stance",
+        "classmate_1": "hands_behind",
+        "classmate_2": "arms_down",
+        "classmate_3": "hands_on_hips",
+        "classmate_4": "clap_open"
+      },
+      "staging": {}
+    },
+    "s20": {
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cam": [
+        1.6,
+        -2.1,
+        1.5
+      ],
+      "target": [
+        -0.1,
+        1.2,
+        0.8
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 37118,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 155,
+      "render_s": 12.4,
+      "png": "state/previews/latest/holds/s20.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "sit_cross_pluck",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "seat_z": 0.02
+        }
+      }
+    },
+    "s21": {
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cam": [
+        0.9,
+        -0.9,
+        1.1
+      ],
+      "target": [
+        0.5,
+        1.25,
+        0.55
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 39374,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 133,
+      "render_s": 11.4,
+      "png": "state/previews/latest/holds/s21.png",
+      "staged": true,
+      "move": [
+        1.06,
+        0.0,
+        0.3
+      ],
+      "cast_poses": {
+        "harika": "sit_cross_clap",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "seat_z": 0.02
+        }
+      }
+    },
+    "s22": {
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cam": [
+        -1.6,
+        -0.6,
+        1.25
+      ],
+      "target": [
+        -2.98,
+        0.5,
+        1.05
+      ],
+      "lens_mm": 85,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 37118,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 31,
+      "render_s": 10.7,
+      "png": "state/previews/latest/holds/s22.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "sit_cross_pluck",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "seat_z": 0.02
+        }
+      }
+    },
+    "s23": {
+      "set": "music_room",
+      "tod": "warm_afternoon",
+      "cam": [
+        0.2,
+        -1.2,
+        0.7
+      ],
+      "target": [
+        -0.75,
+        0.6,
+        0.35
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 37118,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 32,
+      "render_s": 10.5,
+      "png": "state/previews/latest/holds/s23.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "sit_cross_pluck",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "seat_z": 0.02
+        }
+      }
+    },
+    "s04": {
+      "set": "music_room",
+      "tod": "bright_morning",
+      "cam": [
+        -0.6,
+        -2.4,
+        1.6
+      ],
+      "target": [
+        -2.3,
+        -0.8,
+        0.75
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 37130,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 100,
+      "render_s": 11.6,
+      "png": "state/previews/latest/holds/s04.png",
+      "staged": true,
+      "move": null,
+      "cast_poses": {
+        "harika": "sit_chair_reach",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {
+        "harika": {
+          "fixed_z": true,
+          "seat_z": 0.44,
+          "hold": "sketchbook"
+        }
+      }
+    },
+    "s25": {
+      "set": "garden",
+      "tod": "golden_hour",
+      "cam": [
+        1.2,
+        -5.8,
+        2.3
+      ],
+      "target": [
+        -0.2,
+        1.8,
+        1.0
+      ],
+      "lens_mm": 24,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 58630,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 117,
+      "render_s": 11.8,
+      "png": "state/previews/latest/holds/s25.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": "adavu_stance",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    },
+    "s26": {
+      "set": "garden",
+      "tod": "golden_hour",
+      "cam": [
+        1.9,
+        -2.7,
+        1.05
+      ],
+      "target": [
+        0.05,
+        0.6,
+        0.75
+      ],
+      "lens_mm": 35,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 58630,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 109,
+      "render_s": 11.3,
+      "png": "state/previews/latest/holds/s26.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": "adavu_stance",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    },
+    "s27": {
+      "set": "garden",
+      "tod": "golden_hour",
+      "cam": [
+        -0.2,
+        -2.1,
+        0.45
+      ],
+      "target": [
+        -0.3,
+        0.6,
+        0.55
+      ],
+      "lens_mm": 28,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 58630,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 140,
+      "render_s": 11.9,
+      "png": "state/previews/latest/holds/s27.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": "adavu_stance",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    },
+    "s28": {
+      "set": "garden",
+      "tod": "golden_hour",
+      "cam": [
+        -0.6,
+        3.6,
+        1.0
+      ],
+      "target": [
+        6.0,
+        4.3,
+        1.25
+      ],
+      "lens_mm": 50,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 58630,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 32,
+      "render_s": 11.4,
+      "png": "state/previews/latest/holds/s28.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": "adavu_stance",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    },
+    "s29": {
+      "set": "garden",
+      "tod": "golden_hour",
+      "cam": [
+        -3.0,
+        -3.6,
+        1.8
+      ],
+      "target": [
+        0.6,
+        1.2,
+        1.1
+      ],
+      "lens_mm": 28,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 58630,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 124,
+      "render_s": 11.3,
+      "png": "state/previews/latest/holds/s29.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": "adavu_stance",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    },
+    "s30": {
+      "set": "garden",
+      "tod": "golden_hour",
+      "cam": [
+        0.4,
+        -6.4,
+        3.0
+      ],
+      "target": [
+        0.3,
+        1.4,
+        1.1
+      ],
+      "lens_mm": 24,
+      "res": [
+        576,
+        324
+      ],
+      "tris": 58630,
+      "eevee_samples": 8,
+      "line_art": true,
+      "line_art_source": "CAST",
+      "line_art_strokes": 101,
+      "render_s": 10.9,
+      "png": "state/previews/latest/holds/s30.png",
+      "staged": false,
+      "move": null,
+      "cast_poses": {
+        "harika": "adavu_stance",
+        "coco": "dog_sit",
+        "luna": "cat_sit"
+      },
+      "staging": {}
+    }
+  },
+  "render_s_total": 331.9,
+  "build_s_total": 37.4
+}

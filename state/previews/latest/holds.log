@@ -1,0 +1,51 @@
+00:02.270  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:08.197  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s01.png'
+00:21.742  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s02.png'
+00:36.319  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s03.png'
+00:51.186  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s31.png'
+find_node component: Could not find ID OBlamp_pool_wall0
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_wall0, GEOMETRY))
+find_node component: Could not find ID OBlamp_pool_wall0
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_wall0, TRANSFORM))
+find_node component: Could not find ID OBlamp_pool_wall1
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_wall1, GEOMETRY))
+find_node component: Could not find ID OBlamp_pool_wall1
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_wall1, TRANSFORM))
+find_node component: Could not find ID OBlamp_pool_wall2
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_wall2, GEOMETRY))
+find_node component: Could not find ID OBlamp_pool_wall2
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_wall2, TRANSFORM))
+find_node component: Could not find ID OBlamp_pool_floor0
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_floor0, GEOMETRY))
+find_node component: Could not find ID OBlamp_pool_floor0
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_floor0, TRANSFORM))
+find_node component: Could not find ID OBlamp_pool_floor1
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_floor1, GEOMETRY))
+find_node component: Could not find ID OBlamp_pool_floor1
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_floor1, TRANSFORM))
+find_node component: Could not find ID OBlamp_pool_floor2
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_floor2, GEOMETRY))
+find_node component: Could not find ID OBlamp_pool_floor2
+add_node_handle_relation(Line Art Modifier) - Could not find op_from (ComponentKey(OBlamp_pool_floor2, TRANSFORM))
+01:06.171  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s32.png'
+01:22.143  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s08.png'
+01:37.809  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s09.png'
+01:55.046  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s10.png'
+02:06.998  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s13.png'
+02:19.816  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s11.png'
+02:55.963  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s15.png'
+03:13.435  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s16.png'
+03:30.953  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s17.png'
+03:51.130  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s19.png'
+04:05.363  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s20.png'
+04:18.610  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s21.png'
+04:31.896  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s22.png'
+04:44.173  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s23.png'
+04:57.494  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s04.png'
+05:13.950  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s25.png'
+05:25.291  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s26.png'
+05:37.216  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s27.png'
+05:48.637  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s28.png'
+05:59.972  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s29.png'
+06:10.892  render           | Saved: '/home/user/harika-day/state/previews/latest/holds/s30.png'
+HOLDS {"n": 25, "render_s": 331.9, "build_s": 37.4}

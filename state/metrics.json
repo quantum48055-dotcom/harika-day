@@ -1,11 +1,11 @@
 {
-  "loop": 31,
+  "loop": 32,
   "gates": {
     "G1": {
       "pass": true,
       "notes": [
         "preview engine eevee",
-        "holds: 25 rendered, missing [], line art off CAST [], over budget [], render 205.9s"
+        "holds: 25 rendered, missing [], line art off CAST [], over budget [], render 331.9s"
       ]
     },
     "G2": {
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 50914, preview this loop 205.9s (touched all; all shots ever 667.5s)"
+        "samples 8, max tris 50914, preview this loop 417.8s (touched all; all shots ever 667.5s)"
       ]
     },
     "G4": {
@@ -123,7 +123,7 @@
     "beat_offset_f": null,
     "bike_sync_err_deg": 0.0,
     "lufs": null,
-    "preview_render_s": 205.9,
+    "preview_render_s": 417.8,
     "floor_contact": {
       "worst_cm": -0.67,
       "tol_cm": 2.0,

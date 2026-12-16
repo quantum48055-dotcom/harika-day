@@ -1,1 +1,1 @@
-{"loop": 29, "check_render_s": 110, "note": "s05 layout check frames: 13 frames over 3 check builds (about 8 s each)"}
+{"loop": 32, "check_render_s": 417.8, "runs": [{"n": 7, "render_s": 85.9}, {"n": 25, "render_s": 331.9}], "note": "2 hold run(s) this loop (render/holds.py), measured"}

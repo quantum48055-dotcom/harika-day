@@ -19,7 +19,7 @@ if ROOT not in sys.path:
 
 import bpy  # noqa: E402
 
-from chars import cast, factory, pets, poses, proxies  # noqa: E402
+from chars import cast, factory, faces, pets, poses, proxies  # noqa: E402
 from render import toon  # noqa: E402
 from sets import bedroom, classroom, dance_hall, garden, geo, music_room, school_exterior, street  # noqa: E402
 from story import story_io  # noqa: E402
@@ -41,10 +41,32 @@ def sheet_spec(set_name):
     lens = {s["id"]: s["camera"]["lens_mm"] for s in story_io.shots()}
     views = [[v["label"], v["tod"], v["cam"], v["target"], lens[v["shot"]] if v.get("shot") else v["lens_mm"]]
              for v in sh["views"]]
-    places = {n: (*p["at"], p.get("turn", 0), p.get("pose")) for n, p in sh["places"].items()}
+    places = {n: place_tuple(p) for n, p in sh["places"].items()}
     return {"views": views, "places": places, "outfits": sh.get("outfits", {}), "helmets": sh.get("helmets", []),
             "props": sh.get("props", {}),
             "scale_ref": sh.get("scale_ref", "harika"), "check_tods": sh.get("check_tods", CHECK_TODS)}
+
+
+PLACE_EXTRAS = ("lie", "lie_z", "seat_z", "hip_lift", "expr", "hold")
+
+
+def place_tuple(p):
+    """(x, y, z, turn, pose, extras) from a sheet place; extras (loop 32) carry per-shot staging:
+    lie (on the back, head along the turn), lie_z / seat_z (explicit body height, no settle),
+    expr (face shape keys), hold (a prop between the hands)."""
+    return (*p["at"], p.get("turn", 0), p.get("pose"), {k: p[k] for k in PLACE_EXTRAS if k in p})
+
+
+def view_places(set_name, view):
+    """Loop 32: a sheet view may override the set's cast for its own shot ("places": {name: place or
+    null to leave that character out}), so each hold shows its shot's key pose, not the generic sheet."""
+    places = dict(sheet_spec(set_name)["places"])
+    for name, p in view.get("places", {}).items():
+        if p is None:
+            places.pop(name, None)
+        else:
+            places[name] = place_tuple(p)
+    return places
 
 
 def reset():
@@ -211,7 +233,9 @@ def add_props(props, cast_coll, mat_fn, palette):
 
 def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=(), shadow_coll=None, seg=None):
     reports = {}
-    for name, (x, y, z, turn, pose) in places.items():
+    for name, pl in places.items():
+        x, y, z, turn, pose = pl[:5]
+        extra = pl[5] if len(pl) > 5 else {}
         before = set(bpy.data.objects)
         if name in ("coco", "luna"):
             ch = pets.build_pet(name, cast_coll, mat_fn)
@@ -227,12 +251,19 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=(), shadow_coll=
                 ch["report"]["stop_sign"] = cast.build_stop_sign(ch, props["stop_sign"], mat_fn, cast_coll)
             if pose:  # loop 20: named standing poses (chars/poses.py)
                 ch["report"]["pose_report"] = poses.pose_character(ch, pose)
+            if extra.get("expr") and ch.get("face"):
+                faces.set_expression(ch["face"], extra["expr"])
         new = [o for o in bpy.data.objects if o not in before]
         root = place(new, (x, y, z), turn, name)
+        staged = stage_extras(ch, root, extra, cast_coll, mat_fn)
+        if staged.get("hold_prop"):
+            new.append(staged["hold_prop"])
         cast_names = {o.name for o in cast_coll.all_objects} | {o.name for o in new}
         gap0, sz, cxy = surface_contact(new, cast_names)
         lift_cm = 0.0
-        if gap0 is not None and abs(gap0) > 0.2:
+        if staged.get("fixed_z"):
+            gap1 = gap0
+        elif gap0 is not None and abs(gap0) > 0.2:
             # loop 26: settle onto the surface actually under the feet (rug, mat, stone, sill, wall cap)
             root.location.z -= gap0 / 100.0
             lift_cm = -gap0
@@ -252,11 +283,42 @@ def add_cast(places, cast_coll, mat_fn, outfit_by_cast, helmets=(), shadow_coll=
                          "pose": pose, "at": [x, y, round(root.location.z, 4)],
                          "floor_contact_cm": gap1, "contact_before_settle_cm": gap0,
                          "settled_cm": round(lift_cm, 2), "contact_shadow": shadow,
-                         "pose_report": ch["report"].get("pose_report")}
+                         "pose_report": ch["report"].get("pose_report"),
+                         "staging": {k: v for k, v in staged.items() if k != "hold_prop"} or None}
     return reports
 
 
-def build(set_name, tod, with_cast=True):
+def stage_extras(ch, root, extra, cast_coll, mat_fn):
+    """Loop 32 per-shot staging after place(): lie on the back (head toward the turn direction, face
+    up, body height lie_z), or sit with the hips at seat_z + hip_lift (the pose bent the legs), and a
+    held prop between the wrists. Both fix the height, so the surface settle is skipped."""
+    out = {}
+    if extra.get("lie"):
+        root.rotation_euler = (math.radians(-90.0), 0.0, root.rotation_euler.z)
+        root.location.z = extra.get("lie_z", root.location.z)
+        out.update(fixed_z=True, lie=True)
+    elif "seat_z" in extra and ch.get("rig") is not None:
+        bpy.context.view_layer.update()
+        rig = ch["rig"]
+        hip = rig.matrix_world @ rig.pose.bones["knee_L"].head
+        root.location.z += extra["seat_z"] + extra.get("hip_lift", 0.08) - hip.z
+        out.update(fixed_z=True, seat_z=extra["seat_z"])
+    hold = extra.get("hold")
+    if hold and ch.get("rig") is not None:
+        bpy.context.view_layer.update()
+        rig = ch["rig"]
+        pts = [rig.matrix_world @ rig.pose.bones[f"wrist_{sd}"].tail for sd in ("L", "R")]
+        mid = (pts[0] + pts[1]) / 2
+        loc = (mid.x + hold.get("offset", [0, 0, 0])[0], mid.y + hold.get("offset", [0, 0, 0])[1],
+               mid.z + hold.get("offset", [0, 0, 0])[2])
+        rot = [math.radians(a) for a in hold.get("rot_deg", [0, 0, 0])]
+        ob = geo.box(f"hold_{hold['prop']}", hold["size"], loc, mat_fn(f"hold_{hold['prop']}", hold["color"]),
+                     cast_coll, rot=rot)
+        out.update(hold_prop=ob, hold=hold["prop"])
+    return out
+
+
+def build(set_name, tod, with_cast=True, places=None):
     style = story_io.load("style.json")
     cfg = story_io.config()
     seg = style["color_script"]["segments"][tod]
@@ -276,7 +338,7 @@ def build(set_name, tod, with_cast=True):
     scene.view_settings.exposure += info.get("exposure_offset", 0.0)
     spec = sheet_spec(set_name)
     seg = dict(seg, _name=tod)
-    placed = add_cast(spec["places"], cast_coll, mat_fn, spec["outfits"], spec["helmets"],
+    placed = add_cast(places if places is not None else spec["places"], cast_coll, mat_fn, spec["outfits"], spec["helmets"],
                       shadow_coll=set_coll, seg=seg) if with_cast else {}
     if with_cast:
         placed.update(add_props(spec["props"], cast_coll, mat_fn, style["palette"]))

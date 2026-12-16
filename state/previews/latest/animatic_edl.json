@@ -12,6 +12,40 @@
     "s06",
     "s07"
   ],
+  "hold_shots": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s13",
+    "s15",
+    "s16",
+    "s17",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s25",
+    "s26",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s31",
+    "s32"
+  ],
+  "card_shots": [
+    "s12",
+    "s14",
+    "s18",
+    "s24",
+    "s33"
+  ],
   "temp_narration": "timed silence at fallback_wps (no TTS available)",
   "narration": [
     {
@@ -299,7 +333,7 @@
       "shot": "s01",
       "start": 0.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n010"
       ]
@@ -308,7 +342,7 @@
       "shot": "s02",
       "start": 8.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n020",
         "h030"
@@ -318,7 +352,7 @@
       "shot": "s03",
       "start": 18.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n040"
       ]
@@ -327,7 +361,7 @@
       "shot": "s04",
       "start": 26.0,
       "dur": 9.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n050"
       ]
@@ -364,7 +398,7 @@
       "shot": "s08",
       "start": 60.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n100",
         "g110"
@@ -374,7 +408,7 @@
       "shot": "s09",
       "start": 70.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n120"
       ]
@@ -383,7 +417,7 @@
       "shot": "s10",
       "start": 80.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n130"
       ]
@@ -392,7 +426,7 @@
       "shot": "s11",
       "start": 88.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n140"
       ]
@@ -410,7 +444,7 @@
       "shot": "s13",
       "start": 110.0,
       "dur": 7.0,
-      "source": "card",
+      "source": "hold",
       "narration": []
     },
     {
@@ -426,7 +460,7 @@
       "shot": "s15",
       "start": 125.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "t170"
       ]
@@ -435,7 +469,7 @@
       "shot": "s16",
       "start": 133.0,
       "dur": 9.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n180"
       ]
@@ -444,7 +478,7 @@
       "shot": "s17",
       "start": 142.0,
       "dur": 7.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "h190"
       ]
@@ -462,7 +496,7 @@
       "shot": "s19",
       "start": 159.0,
       "dur": 11.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n210"
       ]
@@ -471,7 +505,7 @@
       "shot": "s20",
       "start": 170.0,
       "dur": 9.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n220"
       ]
@@ -480,21 +514,21 @@
       "shot": "s21",
       "start": 179.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": []
     },
     {
       "shot": "s22",
       "start": 189.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "hold",
       "narration": []
     },
     {
       "shot": "s23",
       "start": 197.0,
       "dur": 9.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n230"
       ]
@@ -512,7 +546,7 @@
       "shot": "s25",
       "start": 215.0,
       "dur": 9.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n250"
       ]
@@ -521,21 +555,21 @@
       "shot": "s26",
       "start": 224.0,
       "dur": 12.0,
-      "source": "card",
+      "source": "hold",
       "narration": []
     },
     {
       "shot": "s27",
       "start": 236.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": []
     },
     {
       "shot": "s28",
       "start": 246.0,
       "dur": 10.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n260"
       ]
@@ -544,7 +578,7 @@
       "shot": "s29",
       "start": 256.0,
       "dur": 12.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n270"
       ]
@@ -553,7 +587,7 @@
       "shot": "s30",
       "start": 268.0,
       "dur": 12.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "h280"
       ]
@@ -562,7 +596,7 @@
       "shot": "s31",
       "start": 280.0,
       "dur": 6.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "n290"
       ]
@@ -571,7 +605,7 @@
       "shot": "s32",
       "start": 286.0,
       "dur": 8.0,
-      "source": "card",
+      "source": "hold",
       "narration": [
         "h300"
       ]
