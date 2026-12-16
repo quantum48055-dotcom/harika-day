@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 32,
+  "loop": 33,
   "loop_budget": 50,
-  "phase": "P4",
-  "lock": {
-    "loop": 32,
-    "set_at": "2026-12-16T02:06:41Z"
-  },
+  "phase": "P5",
+  "lock": null,
   "last_kept": {
-    "loop": 29,
-    "score": 77,
-    "commit": "d1ab5c07976cefc81349cc6cdd7e9b1d063c53d5"
+    "loop": 32,
+    "score": 78,
+    "commit": "46fc29eee16c6ed810d1175488c5566be74cc2b7"
   },
   "best": {
-    "loop": 29,
-    "score": 77,
-    "commit": "d1ab5c07976cefc81349cc6cdd7e9b1d063c53d5"
+    "loop": 32,
+    "score": 78,
+    "commit": "46fc29eee16c6ed810d1175488c5566be74cc2b7"
   },
   "kept_commits": [
     {
@@ -132,6 +129,11 @@
       "loop": 29,
       "score": 77,
       "commit": "d1ab5c07976cefc81349cc6cdd7e9b1d063c53d5"
+    },
+    {
+      "loop": 32,
+      "score": 78,
+      "commit": "46fc29eee16c6ed810d1175488c5566be74cc2b7"
     }
   ],
   "needs_you_loops": [
@@ -140,6 +142,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 32 (P4, last animation loop): re-apply state/patches/loop31_rejected.diff (render/holds.py + animatic hold moves + holds_check; 25 card shots get rendered key-pose holds, scored 77 with Story -1 / Look +1) with the loop 31 Evaluator fixes: per-shot cast overrides for holds that contradict their beats (s01 and s32 Harika asleep in bed, lamp off in s32; s02 and s31 framed on Harika, not an arm at the edge; s04 Harika at the breakfast table; s20 seated cross-legged), cap the s21 push so the head stays in frame, and a hold for the s19 mirror only once the black head disc is fixed. Loop 30's s05 patch (state/patches/loop30_rejected.diff) waits for P7.",
+  "next_hint": "Loop 33 (P5 sound, first loop): audio/synth.py score + tanpura drone (original, seeded) on the Adi tala grid, mixed under the animatic so Sound moves off 1/10; keep it to the drone + light percussion this loop (swaras are loop 34). Holds leftovers for P7: quilt feet poke-through s01/s32, Coco on the s32 footboard, Luna over her head in s04, curl poses for pets, backpack in s04, s21 singing mouth. Loop 30's s05 patch (state/patches/loop30_rejected.diff) still waits for P7.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }

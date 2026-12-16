@@ -36,3 +36,16 @@ Score ≥ last_kept − 5 (= 72); target > 77.
   their own cameras; s21 move [1.06, 0, 0.3].
 - Results: 2 hold runs (7 shots 85.9 s while staging, then all 25 in 331.9 s) = 417.8 s measured; 0 tracebacks;
   animatic 300.0 s, 3 renders + 25 holds + 5 cards.
+
+## Evaluator (fresh separate subagent, artifacts + rubric only)
+G1–G4 pass. Story 19 (+1), Character 19, Animation 17, Look 13, Sound 1, Code 9 -> **78**.
+Acceptance: 1 pass (s01 eyes only ~22 px), 2 pass (no backpack in s04), 3 pass (s21 end frame: hair top y≈32 of 270),
+4 pass (holds_check fails on a copy without holds_build.json).
+Top penalties: beats still missing in holds (pets sit upright instead of curling, Coco not nudging in s02, no backpack
+s04, s21 singing does not read, s29 no floating drawings, s11 no pencil) (−1.0); staging artifacts (feet poke through
+the quilt s01/s32, Coco on the s32 footboard, Luna on top of her head in s04, s31 head at the frame top, sketchbook
+reads as a tablet) (−1.0); repeated generic poses (fists-up dance stance s16/s19/s25–s30, Coco front-on) (−1.0).
+
+## Decide
+Gates pass, 78 >= 72, acceptance passes and 78 > last_kept 77 -> **KEEP**, new best. Commit 46fc29eee16c6ed810d1175488c5566be74cc2b7 (main).
+Next loop (33, P5 sound starts): score + tanpura drone (audio/synth.py) mixed into the animatic; Sound is 1/10.
