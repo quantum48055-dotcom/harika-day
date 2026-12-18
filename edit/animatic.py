@@ -6,6 +6,8 @@ plays that frame with a camera move from shots.json done as a crop window inside
 Temp narration: no TTS on the loop machines yet, so the spec's fallback is used: timed silence,
 each line placed at its narration.json start and lasting words / fallback_wps. The lines ride
 along as a subtitle track (soft subs + .srt) and are printed on the hold cards.
+Loop 33: the soundtrack is the music bed from audio/synth.py + audio/mix.py when audio/out/music_bed.wav
+exists (silence otherwise).
 Usage: python3 edit/animatic.py   -> state/previews/latest/animatic.mp4, animatic.srt, animatic_edl.json
 Functions only."""
 import json
@@ -174,11 +176,14 @@ def build_animatic():
     write_srt(narr, srt)
     total = sum(s["dur"] for s in edl)
     out = os.path.join(LATEST, "animatic.mp4")
+    bed = os.path.join(ROOT, "audio", "out", "music_bed.wav")       # loop 33: audio/synth.py + audio/mix.py
+    audio_in = ["-i", bed] if os.path.exists(bed) else ["-f", "lavfi", "-t", f"{total:.3f}", "-i",
+                                                       "anullsrc=r=48000:cl=mono"]
     # Re-encode at a constant 6 fps: a stream-copy concat drops a few frames at the joins.
-    ff(["-f", "concat", "-safe", "0", "-i", lst, "-f", "lavfi", "-t", f"{total:.3f}", "-i",
-        "anullsrc=r=48000:cl=mono", "-i", srt, "-map", "0:v", "-map", "1:a", "-map", "2:s",
+    ff(["-f", "concat", "-safe", "0", "-i", lst] + audio_in + ["-i", srt, "-map", "0:v", "-map", "1:a", "-map", "2:s",
         "-vf", f"setpts=N/({FPS}*TB)", "-r", str(FPS), "-fps_mode", "cfr", "-c:v", "libx264",
-        "-pix_fmt", "yuv420p", "-crf", "30", "-c:a", "aac", "-b:a", "32k", "-c:s", "mov_text",
+        "-pix_fmt", "yuv420p", "-crf", "30", "-c:a", "aac", "-b:a", "96k" if os.path.exists(bed) else "32k",
+        "-c:s", "mov_text",
         "-metadata:s:s:0", "language=eng", "-t", f"{total:.3f}", out])
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
                             "default=nw=1:nk=1", out], capture_output=True, text=True)
@@ -189,6 +194,7 @@ def build_animatic():
             "hold_shots": [e["shot"] for e in edl if e["source"] == "hold"],
             "card_shots": [e["shot"] for e in edl if e["source"] == "card"],
             "temp_narration": "timed silence at fallback_wps (no TTS available)",
+            "audio": "audio/out/music_bed.wav (music bed, -14 LUFS)" if os.path.exists(bed) else "silence",
             "narration": narr, "edl": edl}
     with open(os.path.join(LATEST, "animatic_edl.json"), "w") as fh:
         json.dump(meta, fh, indent=2)

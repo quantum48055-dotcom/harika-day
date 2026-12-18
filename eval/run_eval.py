@@ -704,6 +704,146 @@ def pending_category(name, maxpts):
     return 0, [f"{name} ({maxpts}) pending artifacts"]
 
 
+# ---------------------------------------------------------------- sound (loop 33)
+
+def animatic_audio(sr=16000):
+    """Decoded animatic soundtrack as mono float32 at sr (None if no animatic or no audio)."""
+    import subprocess
+    import numpy as np
+    path = rel("state/previews/latest/animatic.mp4")
+    if not os.path.exists(path):
+        return None
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-map", "0:a:0", "-ac", "1", "-ar", str(sr),
+                        "-f", "f32le", "-"], capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return None
+    return np.frombuffer(r.stdout, dtype="<f4")
+
+
+def animatic_loudness():
+    import subprocess
+    path = rel("state/previews/latest/animatic.mp4")
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-map", "0:a:0", "-af",
+                        "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    txt = r.stderr[r.stderr.rfind("Summary:"):]
+    i = re.search(r"I:\s+(-?[\d.]+) LUFS", txt)
+    p = re.search(r"Peak:\s+(-?[\d.]+) dBFS", txt)
+    return (float(i.group(1)) if i else None), (float(p.group(1)) if p else None)
+
+
+def drone_check(x, sr, shots, tonic):
+    """Tanpura shots: Sa and Pa (+-2 %) stand >= 12 dB over the median 60-1000 Hz spectrum."""
+    import numpy as np
+    out, ok = {}, True
+    for s in shots:
+        if not any(a.startswith("music:") and "tanpura" in a for a in s["audio"]):
+            continue
+        seg = x[int((s["start"] + 0.5) * sr): int((s["start"] + s["dur"]) * sr)]
+        if len(seg) < sr:
+            continue
+        mag = np.abs(np.fft.rfft(seg * np.hanning(len(seg))))
+        f = np.fft.rfftfreq(len(seg), 1 / sr)
+        band = (f >= 60) & (f <= 1000)
+        med = np.median(mag[band]) + 1e-12
+        lvl = {}
+        for name, hz in (("sa", tonic), ("pa", tonic * 0.75)):
+            m = (f >= hz * 0.98) & (f <= hz * 1.02)
+            lvl[name] = round(float(20 * np.log10(mag[m].max() / med)), 1)
+        out[s["id"]] = lvl
+        ok = ok and min(lvl.values()) >= 12
+    return ok, out
+
+
+def tala_offsets(x, sr, build):
+    """Adi tala click regions: onsets in the click band (2-5 kHz, above most tanpura partials) matched to the beat
+    grid. Returns (offsets in frames of the onset nearest each beat found within +-3 frames, beats in the
+    regions, onsets that sit off the grid)."""
+    import numpy as np
+    from scipy.signal import butter, sosfilt, find_peaks
+    from motion import beat_grid
+    grid = build["grid"]
+    fps = int(grid.get("fps", 24))
+    sos = butter(4, [2000, 5000], "bandpass", fs=sr, output="sos")
+    offs, n_beats, off_grid = [], 0, 0
+    for reg in build["regions"]:
+        if reg["cue"] != "adi_tala_click":
+            continue
+        a, b = int(reg["start"] * sr), int(reg["end"] * sr)
+        k = int(0.004 * sr)
+        env = np.convolve(np.abs(sosfilt(sos, x[a:b])), np.ones(k) / k, "same")
+        pk, _ = find_peaks(env, height=env.max() * 0.15, distance=int(0.12 * sr))
+        onsets = []
+        for p in pk:                                   # onset = first rise above half the peak, before it
+            lo = max(0, p - int(0.05 * sr))
+            above = np.nonzero(env[lo:p + 1] >= env[p] * 0.5)[0]
+            onsets.append((lo + (above[0] if len(above) else p - lo)) / sr + reg["start"])
+        beats = beat_grid.beats(reg["start"], reg["end"], grid)
+        n_beats += len(beats)
+        for bt in beats:
+            near = [(t - bt["t"]) * fps for t in onsets if abs(t - bt["t"]) * fps <= 3]
+            if near:
+                offs.append(min(near, key=abs))
+        off_grid += sum(1 for t in onsets if abs(beat_grid.offset_frames(t, grid)) > 3)
+    return offs, n_beats, off_grid
+
+
+def duck_depth(x, sr, build):
+    """Median dB the music sits lower inside a narration window than in the 1 s before it (music shots only)."""
+    import numpy as np
+    music = [(r["start"], r["end"]) for r in build["regions"]]
+    wins = build.get("duck_windows", [])
+    diffs = []
+    for a, b, _ in wins:
+        if not any(ms <= a - 1.0 and b <= me for ms, me in music):
+            continue
+        if any(b2 > a - 1.0 and a2 < a for a2, b2, _ in wins if (a2, b2) != (a, b)):
+            continue
+        rin = np.sqrt(np.mean(x[int(a * sr): int(b * sr)] ** 2)) + 1e-9
+        rout = np.sqrt(np.mean(x[int((a - 1.0) * sr): int(a * sr)] ** 2)) + 1e-9
+        diffs.append(float(20 * np.log10(rout / rin)))
+    return (round(float(np.median(diffs)), 1) if diffs else None), len(diffs)
+
+
+def score_sound():
+    """Loop 33: music bed checks on the animatic soundtrack. Auto points are a floor (max 4 while narration,
+    swaras and SFX are pending); the Evaluator scores what it hears."""
+    pts, notes, metrics = 0.0, [], {}
+    bpath = "state/previews/latest/audio_build.json"
+    if not os.path.exists(rel(bpath)) or not os.path.exists(rel("audio/cues.json")):
+        return 0, ["sound + edit (10): no music bed yet"], metrics
+    build, cues = load_json(bpath), load_json("audio/cues.json")
+    shots = story_io.shots()
+    used = sorted({a[6:] for s in shots for a in s["audio"] if a.startswith("music:")})
+    unmapped = [c for c in used if c not in cues["cues"]]
+    if not unmapped and abs(build.get("duration_s", 0) - FILM_S) <= 0.05:
+        pts += 1
+    notes.append(f"music cues {len(used)}, unmapped {unmapped or 'none'}, bed {build.get('duration_s')}s")
+    x = animatic_audio()
+    if x is None or not len(x) or float(abs(x).max()) < 1e-4:
+        return pts, notes + ["animatic has no soundtrack"], metrics
+    lufs, tp = animatic_loudness()
+    metrics.update({"lufs": lufs, "true_peak_db": tp})
+    if lufs is not None and abs(lufs - cues["target_lufs"]) <= 1 and tp is not None and tp <= -1.0:
+        pts += 1
+    notes.append(f"animatic {lufs} LUFS, true peak {tp} dBTP")
+    d_ok, d = drone_check(x, 16000, shots, float(cues["tonic_hz"]))
+    metrics["drone_db_over_median"] = d
+    pts += 0.5 if d_ok else 0
+    notes.append(f"tanpura Sa/Pa over median: {'pass' if d_ok else 'FAIL'} {d}")
+    offs, n_beats, off_grid = tala_offsets(x, 16000, build)
+    worst = round(max(abs(o) for o in offs), 2) if offs else None
+    metrics.update({"beat_offset_f": worst, "tala_beats_hit": len(offs), "tala_beats": n_beats,
+                    "tala_off_grid_onsets": off_grid})
+    pts += 0.5 if offs and worst <= 1.0 and len(offs) >= 0.95 * n_beats else 0
+    notes.append(f"tala clicks on {len(offs)}/{n_beats} beats, worst offset {worst} f, {off_grid} onsets off the grid")
+    depth, n = duck_depth(x, 16000, build)
+    metrics.update({"duck_db": depth, "duck_windows_measured": n})
+    pts += 0.5 if depth is not None and depth >= 4 else 0
+    notes.append(f"music dips {depth} dB under narration ({n} windows)")
+    notes.append("pending: narration voice (35), swaras (34), SFX (36), lip sync (37)")
+    return round(pts, 1), notes, metrics
+
+
 # ---------------------------------------------------------------- main
 
 def parse_args(argv):
@@ -725,12 +865,13 @@ def evaluate(args):
     gates = {"G1": gate_g1(env, args["touched"]), "G2": gate_g2(), "G3": gate_g3(args["touched"]), "G4": gate_g4(cfg)}
     gates_pass = all(g["pass"] for g in gates.values())
     anim_pts, anim_notes, sync_worst = score_animation_auto()
+    snd_pts, snd_notes, snd_metrics = score_sound()
     cats = {
         "story": score_story(),
         "character": score_character(),
         "animation": (anim_pts, anim_notes),
         "look": score_look_plan(),
-        "sound": pending_category("sound + edit", 10),
+        "sound": (snd_pts, snd_notes),
         "code_health": score_code_health(),
     }
     raw = sum(v[0] for v in cats.values())
@@ -740,8 +881,8 @@ def evaluate(args):
         "gates_pass": gates_pass,
         "categories": {k: {"points": v[0], "notes": v[1]} for k, v in cats.items()},
         "score": raw if gates_pass else 0,
-        "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": None,
-                    "bike_sync_err_deg": sync_worst, "lufs": None, "preview_render_s": preview_seconds(args["touched"]),
+        "metrics": {"film_s": film_seconds(), "foot_slide_cm": foot_slide_worst(), "beat_offset_f": snd_metrics.get("beat_offset_f"),
+                    "bike_sync_err_deg": sync_worst, "lufs": snd_metrics.get("lufs"), "sound": snd_metrics, "preview_render_s": preview_seconds(args["touched"]),
                     "floor_contact": floor_contact()},
     }
 

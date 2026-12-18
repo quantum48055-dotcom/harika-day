@@ -1,2 +1,4 @@
 # audio/
-P5 (loops 33–39): synth.py, swaras.py, sfx.py, mix.py (−14 LUFS), tts_temp.py.
+P5 (loops 33–39). Loop 33: cues.json (music cue recipes, tonic, beat grid, duck, loudness targets), synth.py (whole
+300 s music bed, original numpy synthesis), mix.py (-14 LUFS by one linear gain, true peak <= -1.5 dBTP). Output in
+audio/out/ (not committed). Next: swaras.py (34), tts_temp.py (35), sfx.py (36).

@@ -5,3 +5,4 @@ __pycache__/
 renders/
 *.mp4
 !state/previews/**/*.mp4
+audio/out/

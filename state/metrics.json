@@ -1,5 +1,5 @@
 {
-  "loop": 32,
+  "loop": 33,
   "gates": {
     "G1": {
       "pass": true,
@@ -18,7 +18,7 @@
     "G3": {
       "pass": true,
       "notes": [
-        "samples 8, max tris 50914, preview this loop 417.8s (touched all; all shots ever 667.5s)"
+        "samples 8, max tris 50914, preview this loop 0.0s (touched all; all shots ever 667.5s)"
       ]
     },
     "G4": {
@@ -106,9 +106,14 @@
       ]
     },
     "sound": {
-      "points": 0,
+      "points": 3.5,
       "notes": [
-        "sound + edit (10) pending artifacts"
+        "music cues 14, unmapped none, bed 300.0s",
+        "animatic -14.1 LUFS, true peak -3.4 dBTP",
+        "tanpura Sa/Pa over median: pass {'s01': {'sa': 51.2, 'pa': 45.9}, 's20': {'sa': 51.8, 'pa': 46.0}, 's21': {'sa': 51.0, 'pa': 46.1}, 's22': {'sa': 49.6, 'pa': 43.6}, 's23': {'sa': 47.8, 'pa': 45.3}, 's24': {'sa': 49.3, 'pa': 42.0}, 's31': {'sa': 50.5, 'pa': 40.6}, 's32': {'sa': 49.4, 'pa': 45.7}}",
+        "tala clicks on 41/41 beats, worst offset 0.27 f, 37 onsets off the grid",
+        "music dips 6.0 dB under narration (18 windows)",
+        "pending: narration voice (35), swaras (34), SFX (36), lip sync (37)"
       ]
     },
     "code_health": {
@@ -116,14 +121,58 @@
       "notes": []
     }
   },
-  "score": 35,
+  "score": 38.5,
   "metrics": {
     "film_s": 300.0,
     "foot_slide_cm": 0.1,
-    "beat_offset_f": null,
+    "beat_offset_f": 0.27,
     "bike_sync_err_deg": 0.0,
-    "lufs": null,
-    "preview_render_s": 417.8,
+    "lufs": -14.1,
+    "sound": {
+      "lufs": -14.1,
+      "true_peak_db": -3.4,
+      "drone_db_over_median": {
+        "s01": {
+          "sa": 51.2,
+          "pa": 45.9
+        },
+        "s20": {
+          "sa": 51.8,
+          "pa": 46.0
+        },
+        "s21": {
+          "sa": 51.0,
+          "pa": 46.1
+        },
+        "s22": {
+          "sa": 49.6,
+          "pa": 43.6
+        },
+        "s23": {
+          "sa": 47.8,
+          "pa": 45.3
+        },
+        "s24": {
+          "sa": 49.3,
+          "pa": 42.0
+        },
+        "s31": {
+          "sa": 50.5,
+          "pa": 40.6
+        },
+        "s32": {
+          "sa": 49.4,
+          "pa": 45.7
+        }
+      },
+      "beat_offset_f": 0.27,
+      "tala_beats_hit": 41,
+      "tala_beats": 41,
+      "tala_off_grid_onsets": 37,
+      "duck_db": 6.0,
+      "duck_windows_measured": 18
+    },
+    "preview_render_s": 0.0,
     "floor_contact": {
       "worst_cm": -0.67,
       "tol_cm": 2.0,

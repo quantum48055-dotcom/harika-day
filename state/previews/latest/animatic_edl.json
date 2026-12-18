@@ -47,6 +47,7 @@
     "s33"
   ],
   "temp_narration": "timed silence at fallback_wps (no TTS available)",
+  "audio": "audio/out/music_bed.wav (music bed, -14 LUFS)",
   "narration": [
     {
       "line_id": "n010",

@@ -1,0 +1,262 @@
+{
+  "note": "Loop 33: every music: cue in story/shots.json maps to a recipe here. Original synthesis only (audio/synth.py), no samples. Scales are Carnatic ragas named for reference; every melody is generated from the seed, not copied.",
+  "seed": 20261212,
+  "sample_rate": 48000,
+  "tonic_hz": 146.83,
+  "tonic_name": "D (Sa)",
+  "grid": {
+    "bpm": 72,
+    "tala": "adi",
+    "beats_per_cycle": 8,
+    "origin_s": 0.0,
+    "fps": 24
+  },
+  "duck": {
+    "db": -8.0,
+    "ramp_s": 0.35,
+    "pad_s": 0.25
+  },
+  "target_lufs": -14.0,
+  "true_peak_db": -1.5,
+  "level_db": -26.0,
+  "limit_over_rms_db": 10.0,
+  "scales": {
+    "mohanam": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ],
+    "hamsadhwani": [
+      0,
+      2,
+      4,
+      7,
+      11
+    ],
+    "kalyani": [
+      0,
+      2,
+      4,
+      6,
+      7,
+      9,
+      11
+    ],
+    "neelambari": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "cues": {
+    "tanpura_dawn_drone": {
+      "tanpura": 0.55,
+      "fade_in_s": 3.0,
+      "tail_s": 5.0,
+      "melody": {
+        "scale": "mohanam",
+        "inst": "flute",
+        "gain": 0.16,
+        "octave": 1,
+        "beats_per_note": 4,
+        "density": 0.45
+      },
+      "level_db": -30.0
+    },
+    "morning_theme": {
+      "tanpura": 0.25,
+      "tail_s": 2.0,
+      "melody": {
+        "scale": "mohanam",
+        "inst": "veena",
+        "gain": 0.3,
+        "octave": 1,
+        "beats_per_note": 1,
+        "density": 0.8
+      },
+      "perc": {
+        "pattern": "soft_mridangam",
+        "gain": 0.2
+      },
+      "level_db": -26.0
+    },
+    "ride_theme": {
+      "tanpura": 0.2,
+      "tail_s": 2.0,
+      "melody": {
+        "scale": "mohanam",
+        "inst": "flute",
+        "gain": 0.3,
+        "octave": 1,
+        "beats_per_note": 0.5,
+        "density": 0.85
+      },
+      "perc": {
+        "pattern": "ride_shaker",
+        "gain": 0.2
+      },
+      "level_db": -25.0
+    },
+    "art_theme_pizzicato": {
+      "tanpura": 0.15,
+      "tail_s": 1.0,
+      "melody": {
+        "scale": "hamsadhwani",
+        "inst": "pizz",
+        "gain": 0.32,
+        "octave": 1,
+        "beats_per_note": 0.5,
+        "density": 0.7
+      },
+      "level_db": -27.0
+    },
+    "art_theme_end": {
+      "tanpura": 0.15,
+      "tail_s": 3.0,
+      "melody": {
+        "scale": "hamsadhwani",
+        "inst": "pizz",
+        "gain": 0.3,
+        "octave": 1,
+        "beats_per_note": 1,
+        "density": 0.6,
+        "cadence": true
+      },
+      "level_db": -28.0
+    },
+    "adi_tala_click": {
+      "tanpura": 0.2,
+      "tail_s": 0.5,
+      "perc": {
+        "pattern": "adi_tala_click",
+        "gain": 0.4
+      },
+      "level_db": -27.0,
+      "fade_in_s": 0.02
+    },
+    "dance_resolve": {
+      "tanpura": 0.35,
+      "tail_s": 3.0,
+      "melody": {
+        "scale": "mohanam",
+        "inst": "veena",
+        "gain": 0.3,
+        "octave": 1,
+        "beats_per_note": 1,
+        "density": 0.7,
+        "cadence": true
+      },
+      "perc": {
+        "pattern": "adi_tala_click",
+        "gain": 0.35
+      },
+      "level_db": -26.0
+    },
+    "tanpura_drone": {
+      "tanpura": 0.8,
+      "tail_s": 1.0,
+      "level_db": -28.0
+    },
+    "tanpura_drone_fade": {
+      "tanpura": 0.7,
+      "fade_out_s": 6.0,
+      "tail_s": 1.0,
+      "level_db": -30.0
+    },
+    "finale_song_intro": {
+      "tanpura": 0.4,
+      "fade_in_s": 2.0,
+      "tail_s": 0.5,
+      "melody": {
+        "scale": "kalyani",
+        "inst": "flute",
+        "gain": 0.26,
+        "octave": 1,
+        "beats_per_note": 2,
+        "density": 0.6
+      },
+      "level_db": -28.0
+    },
+    "finale_song": {
+      "tanpura": 0.35,
+      "tail_s": 0.5,
+      "melody": {
+        "scale": "kalyani",
+        "inst": "veena",
+        "gain": 0.3,
+        "octave": 1,
+        "beats_per_note": 1,
+        "density": 0.85
+      },
+      "counter": {
+        "scale": "kalyani",
+        "inst": "flute",
+        "gain": 0.16,
+        "octave": 1,
+        "beats_per_note": 4,
+        "density": 0.6
+      },
+      "perc": {
+        "pattern": "soft_mridangam",
+        "gain": 0.26
+      },
+      "level_db": -24.0
+    },
+    "finale_song_end": {
+      "tanpura": 0.35,
+      "tail_s": 3.0,
+      "fade_out_s": 5.0,
+      "melody": {
+        "scale": "kalyani",
+        "inst": "veena",
+        "gain": 0.28,
+        "octave": 1,
+        "beats_per_note": 2,
+        "density": 0.6,
+        "cadence": true
+      },
+      "level_db": -26.0
+    },
+    "lullaby_tanpura": {
+      "tanpura": 0.45,
+      "tail_s": 2.0,
+      "melody": {
+        "scale": "neelambari",
+        "inst": "flute",
+        "gain": 0.18,
+        "octave": 1,
+        "beats_per_note": 3,
+        "density": 0.55,
+        "bpm_scale": 0.5
+      },
+      "level_db": -31.0
+    },
+    "end_card_sting": {
+      "tanpura": 0.3,
+      "fade_out_s": 4.0,
+      "tail_s": 0.0,
+      "melody": {
+        "scale": "mohanam",
+        "inst": "veena",
+        "gain": 0.32,
+        "octave": 1,
+        "beats_per_note": 1,
+        "density": 1.0,
+        "fixed": [
+          0,
+          2,
+          4,
+          7,
+          12
+        ]
+      },
+      "level_db": -27.0
+    }
+  }
+}
