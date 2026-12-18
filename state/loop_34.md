@@ -50,3 +50,4 @@ lullaby starts louder than the finale end (−0.5). Swara notes labelled 16/16/1
 
 ## Decide
 Gates pass, 82.5 >= 76, acceptance passes and 82.5 > last_kept 81 -> **KEEP**, new best.
+Commit 08e68155f6739d2996abbcfdf94f44bf3a2d9330 (main). Next loop (35): temp narration + subtitles; cheap sound leftovers above.

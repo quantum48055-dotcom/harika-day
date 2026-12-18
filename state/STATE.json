@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 34,
+  "loop": 35,
   "loop_budget": 50,
   "phase": "P5",
-  "lock": {
-    "loop": 34,
-    "set_at": "2026-12-18T06:17:32Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 33,
-    "score": 81,
-    "commit": "d2720db27315c6e0cb4c798e2ff7dbce404a3dbe"
+    "loop": 34,
+    "score": 82.5,
+    "commit": "08e68155f6739d2996abbcfdf94f44bf3a2d9330"
   },
   "best": {
-    "loop": 33,
-    "score": 81,
-    "commit": "d2720db27315c6e0cb4c798e2ff7dbce404a3dbe"
+    "loop": 34,
+    "score": 82.5,
+    "commit": "08e68155f6739d2996abbcfdf94f44bf3a2d9330"
   },
   "kept_commits": [
     {
@@ -142,6 +139,11 @@
       "loop": 33,
       "score": 81,
       "commit": "d2720db27315c6e0cb4c798e2ff7dbce404a3dbe"
+    },
+    {
+      "loop": 34,
+      "score": 82.5,
+      "commit": "08e68155f6739d2996abbcfdf94f44bf3a2d9330"
     }
   ],
   "needs_you_loops": [
@@ -150,6 +152,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 34 (P5 swaras): first set region levels by K-weighted LUFS, not RMS (drone ~-20 LUFS and dipped under sing: windows, lullaby quietest and fading out), give the limiter ~4 dB more room (finale is squashed), then audio/swaras.py: sarali varisai on the beat grid in s21-s23 (onsets within +-1 frame, pitch within +-10 cents of Sa 146.83 Hz x2), formant-synth fallback if no TTS. Dance cuts at t 133/142/149/159 sit 4-8 f off the tala: consider snapping cuts to beats in P7. Holds leftovers for P7 as before; loop 30 s05 patch still waits.",
+  "next_hint": "Loop 35 (P5 temp narration + subtitles): no TTS here, so a formant/timed fallback voice or timed silence per spec; narration windows already duck the music. Cheap sound leftovers from loop 34 PENALTIES: end-card sting enters ~46 dB over the faded lullaby under n310 (start it after the line or soften + let the lullaby tail into s33), swara voice legato (no 36 ms gaps), swaras -20 -> -23 LUFS and sing dip -6 -> -4, swara notes labelled by cue but should carry the shot they fall in (22/19/7) for lip sync. Dance cuts off the beat stay for P7; loop 30 s05 patch still waits.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
