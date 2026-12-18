@@ -1,5 +1,5 @@
 {
-  "note": "Loop 33: every music: cue in story/shots.json maps to a recipe here. Original synthesis only (audio/synth.py), no samples. Scales are Carnatic ragas named for reference; every melody is generated from the seed, not copied.",
+  "note": "Loop 33: every music: cue in story/shots.json maps to a recipe here. Original synthesis only (audio/synth.py), no samples. Scales are Carnatic ragas named for reference; every melody is generated from the seed, not copied. Loop 34: each cue's level is 'lufs' (K-weighted, gated loudness of the region before ducking; mix.py then shifts the whole film to target_lufs, so these are relative), 'ramp_db' tilts a region's level from start to end; 'swaras' is the sung practice (audio/swaras.py).",
   "seed": 20261212,
   "sample_rate": 48000,
   "tonic_hz": 146.83,
@@ -14,12 +14,12 @@
   "duck": {
     "db": -8.0,
     "ramp_s": 0.35,
-    "pad_s": 0.25
+    "pad_s": 0.25,
+    "sing_db": -6.0
   },
   "target_lufs": -14.0,
   "true_peak_db": -1.5,
-  "level_db": -26.0,
-  "limit_over_rms_db": 10.0,
+  "limit_over_rms_db": 12.5,
   "scales": {
     "mohanam": [
       0,
@@ -67,7 +67,7 @@
         "beats_per_note": 4,
         "density": 0.45
       },
-      "level_db": -30.0
+      "lufs": -24
     },
     "morning_theme": {
       "tanpura": 0.25,
@@ -84,7 +84,7 @@
         "pattern": "soft_mridangam",
         "gain": 0.2
       },
-      "level_db": -26.0
+      "lufs": -19
     },
     "ride_theme": {
       "tanpura": 0.2,
@@ -101,7 +101,7 @@
         "pattern": "ride_shaker",
         "gain": 0.2
       },
-      "level_db": -25.0
+      "lufs": -18
     },
     "art_theme_pizzicato": {
       "tanpura": 0.15,
@@ -114,7 +114,7 @@
         "beats_per_note": 0.5,
         "density": 0.7
       },
-      "level_db": -27.0
+      "lufs": -20
     },
     "art_theme_end": {
       "tanpura": 0.15,
@@ -128,7 +128,7 @@
         "density": 0.6,
         "cadence": true
       },
-      "level_db": -28.0
+      "lufs": -21
     },
     "adi_tala_click": {
       "tanpura": 0.2,
@@ -137,8 +137,8 @@
         "pattern": "adi_tala_click",
         "gain": 0.4
       },
-      "level_db": -27.0,
-      "fade_in_s": 0.02
+      "fade_in_s": 0.02,
+      "lufs": -19
     },
     "dance_resolve": {
       "tanpura": 0.35,
@@ -156,18 +156,18 @@
         "pattern": "adi_tala_click",
         "gain": 0.35
       },
-      "level_db": -26.0
+      "lufs": -19
     },
     "tanpura_drone": {
       "tanpura": 0.8,
       "tail_s": 1.0,
-      "level_db": -28.0
+      "lufs": -26
     },
     "tanpura_drone_fade": {
       "tanpura": 0.7,
       "fade_out_s": 6.0,
       "tail_s": 1.0,
-      "level_db": -30.0
+      "lufs": -24
     },
     "finale_song_intro": {
       "tanpura": 0.4,
@@ -181,7 +181,7 @@
         "beats_per_note": 2,
         "density": 0.6
       },
-      "level_db": -28.0
+      "lufs": -20
     },
     "finale_song": {
       "tanpura": 0.35,
@@ -204,9 +204,9 @@
       },
       "perc": {
         "pattern": "soft_mridangam",
-        "gain": 0.26
+        "gain": 0.16
       },
-      "level_db": -24.0
+      "lufs": -17.0
     },
     "finale_song_end": {
       "tanpura": 0.35,
@@ -221,7 +221,7 @@
         "density": 0.6,
         "cadence": true
       },
-      "level_db": -26.0
+      "lufs": -18.5
     },
     "lullaby_tanpura": {
       "tanpura": 0.45,
@@ -235,7 +235,9 @@
         "density": 0.55,
         "bpm_scale": 0.5
       },
-      "level_db": -31.0
+      "lufs": -23.0,
+      "ramp_db": -16.0,
+      "fade_out_s": 4.0
     },
     "end_card_sting": {
       "tanpura": 0.3,
@@ -256,7 +258,44 @@
           12
         ]
       },
-      "level_db": -27.0
+      "lufs": -21
     }
+  },
+  "lufs": -21.0,
+  "tala_thom_gain": 0.4,
+  "ragas": {
+    "mayamalavagowla": {
+      "semitones": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        8,
+        11
+      ],
+      "note": "the raga beginners learn sarali varisai in (S R1 G3 M1 P D1 N3)"
+    }
+  },
+  "swaras": {
+    "raga": "mayamalavagowla",
+    "sa_octave_mult": 2.0,
+    "speed": 2,
+    "lufs": -20.0,
+    "note": "second speed (2 swaras per beat, one Adi tala cycle per line); varisai 2 and 3 sing their ascending line",
+    "parts": [
+      {
+        "cue": "sarali_varisai_1",
+        "swaras": "s r g m p d n S S n d p m g r s"
+      },
+      {
+        "cue": "sarali_varisai_2",
+        "swaras": "s r s r s r g m s r g m p d n S"
+      },
+      {
+        "cue": "sarali_varisai_3",
+        "swaras": "s r g s r g s r s r g m p d n S"
+      }
+    ]
   }
 }

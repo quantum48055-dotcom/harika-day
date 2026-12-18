@@ -11,6 +11,10 @@ Consecutive shots with the same cue are one region, so a theme never restarts at
 cues.json duck.db inside every narration window (words / fallback_wps, as the animatic places the lines),
 so loop 35's voice has room. Writes audio/out/music_bed_raw.wav (16-bit stereo) and
 state/previews/latest/audio_build.json. audio/mix.py then normalises to -14 LUFS.
+Loop 34: each region's level is set by K-weighted gated loudness (audio/loudness.py, cues.json "lufs") instead of
+RMS, with an optional level tilt ("ramp_db"); the limiter has more room and reports how long each region is
+limited; audio/swaras.py adds the sung sarali varisai in s21-s23 (the music dips under it by duck.sing_db) and
+writes its own stem audio/out/swaras.wav.
 Usage: python3 audio/synth.py
 Functions only, fixed seeds."""
 import hashlib
@@ -27,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from audio import loudness, swaras  # noqa: E402
 from motion import beat_grid  # noqa: E402
 from story import story_io  # noqa: E402
 
@@ -241,7 +246,7 @@ def perc_events(cfg, reg, perc):
             kind = {"clap": "clap", "wave": "wave"}.get(b["action"], "finger")
             ev.append((b["t"], kind, 1.0 if b["beat_in_cycle"] == 1 else 0.8))
             if b["beat_in_cycle"] == 1:
-                ev.append((b["t"], "thom", 0.6))
+                ev.append((b["t"], "thom", float(cfg.get("tala_thom_gain", 0.6))))
         else:
             for kind in PATTERNS[perc["pattern"]][(b["beat_in_cycle"] - 1) % 8]:
                 half = kind.startswith("+")
@@ -291,11 +296,12 @@ def narration_windows(cfg):
             for ln in doc["lines"]]
 
 
-def duck_env(cfg, n_total, sr):
+def duck_env(cfg, n_total, sr, windows=None, db=None):
+    """Gain curve that dips by db (default duck.db) inside each (start, end, ...) window, with duck.ramp_s ramps."""
     env = np.ones(n_total)
-    g = 10 ** (float(cfg["duck"]["db"]) / 20)
+    g = 10 ** (float(cfg["duck"]["db"] if db is None else db) / 20)
     ramp = int(float(cfg["duck"]["ramp_s"]) * sr)
-    for a, b, _ in narration_windows(cfg):
+    for a, b, *_ in (narration_windows(cfg) if windows is None else windows):
         ia, ib = max(0, int(a * sr)), min(n_total, int(b * sr))
         seg = np.full(ib - ia, g)
         env[ia:ib] = np.minimum(env[ia:ib], seg)
@@ -323,7 +329,7 @@ def limit(x, sr, over_db):
     want = 1.0 - np.minimum(1.0, thr / np.maximum(mono, 1e-12))      # needed reduction per sample
     held = maximum_filter1d(want, size=2 * look + int(0.06 * sr), origin=-int(0.03 * sr))
     g = 1.0 - uniform_filter1d(maximum_filter1d(held, size=2 * look + 1), size=look)
-    return x * g[:, None], round(float(20 * np.log10(max(g.min(), 1e-6))), 2)
+    return x * g[:, None], round(float(20 * np.log10(max(g.min(), 1e-6))), 2), g
 
 
 def write_wav(path, stereo, sr):
@@ -355,23 +361,43 @@ def synth_score():
         env = env_region(n_total, sr, reg, rec)
         layer, c = region_layer(cfg, reg, rec, n_total, sr)
         part = (drone[lo:hi] * float(rec.get("tanpura", 0.0)) + layer) * env[:, None]
-        # balance: each cue sits at its own level (cues.json level_db, RMS over the region's shots)
-        body = part[: int(reg["end"] * sr) - lo]
-        rms_db = 20 * np.log10(np.sqrt(np.mean(body ** 2)) + 1e-12)
-        target = float(rec.get("level_db", cfg.get("level_db", -26.0)))
-        part *= 10 ** ((target - rms_db) / 20)
+        # level tilt over the region (e.g. the lullaby softens as she falls asleep), then balance: each cue sits
+        # at its own perceived loudness (cues.json lufs, K-weighted + gated over the region's shots)
+        nb = int(reg["end"] * sr) - lo
+        if rec.get("ramp_db"):
+            tilt = np.ones(hi - lo)
+            tilt[:nb] = 10 ** (np.linspace(0, float(rec["ramp_db"]), nb) / 20)
+            tilt[nb:] = tilt[nb - 1]
+            part *= tilt[:, None]
+        measured = loudness.lufs(part[:nb], sr)
+        target = float(rec.get("lufs", cfg.get("lufs", -21.0)))
+        part *= 10 ** ((target - measured) / 20)
         mix[lo:hi] += part
         clicks += c
         report.append({"cue": reg["cue"], "start": reg["start"], "end": reg["end"], "shots": reg["shots"],
-                       "level_db": target, "gain_db": round(target - rms_db, 2),
+                       "lufs": target, "gain_db": round(target - measured, 2), "ramp_db": rec.get("ramp_db", 0.0),
                        "layers": [k for k in ("tanpura", "melody", "counter", "perc") if rec.get(k)]})
     mix *= duck_env(cfg, n_total, sr)[:, None]
-    mix, limit_gr_db = limit(mix, sr, float(cfg.get("limit_over_rms_db", 10.0)))
+    voice, sung = swaras.sing_track(cfg, shots, n_total, sr)
+    spans = swaras.sing_windows(sung)
+    if sung:
+        mix *= duck_env(cfg, n_total, sr, spans, float(cfg["duck"].get("sing_db", -6.0)))[:, None]
+        a, b = int(spans[0][0] * sr), int(spans[-1][1] * sr)
+        voice *= 10 ** ((float(cfg["swaras"]["lufs"]) - loudness.lufs(voice[a:b], sr)) / 20)
+        mix += voice[:, None] * np.array([0.5, 0.5]) * np.sqrt(2)      # centre, same loudness in both channels
+    mix, limit_gr_db, gr = limit(mix, sr, float(cfg.get("limit_over_rms_db", 10.0)))
+    for r in report:                                    # how long each region is held down by > 3 dB
+        a, b = int(r["start"] * sr), int(r["end"] * sr)
+        r["limited_over_3db_pct"] = round(100 * float(np.mean(gr[a:b] < 10 ** (-3 / 20))), 1)
+        r["limiter_max_gr_db"] = round(float(20 * np.log10(max(gr[a:b].min(), 1e-6))), 2)
     peak = float(np.max(np.abs(mix))) or 1.0
-    mix *= 0.5 / peak                                   # headroom; mix.py sets the loudness
+    scale = 0.5 / peak
+    mix *= scale                                        # headroom; mix.py sets the loudness
     os.makedirs(OUT_DIR, exist_ok=True)
     raw = os.path.join(OUT_DIR, "music_bed_raw.wav")
     write_wav(raw, mix, sr)
+    if sung:                                            # the voice alone, same scale as in the bed (for checks)
+        write_wav(os.path.join(OUT_DIR, "swaras.wav"), np.repeat((voice * scale * np.sqrt(2) * 0.5)[:, None], 2, 1), sr)
     with open(raw, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
     build = {"file": "audio/out/music_bed_raw.wav", "duration_s": round(n_total / sr, 3), "sample_rate": sr,
@@ -380,6 +406,9 @@ def synth_score():
              "music_shots": sorted({s for r in report for s in r["shots"]}),
              "no_music_shots": [s["id"] for s in shots if music_cue(s) is None],
              "tala_clicks_s": clicks,
+             "swaras": {"file": "audio/out/swaras.wav" if sung else None, "raga": cfg.get("swaras", {}).get("raga"),
+                        "sa_hz": round(float(cfg["tonic_hz"]) * float(cfg.get("swaras", {}).get("sa_octave_mult", 2)), 3),
+                        "notes": sung, "sing_windows": [[round(a, 3), round(b, 3)] for a, b in spans]},
              "duck_windows": [[round(a, 3), round(b, 3), lid] for a, b, lid in narration_windows(cfg)],
              "limiter_max_gr_db": limit_gr_db, "synth_s": round(time.time() - t_start, 1)}
     os.makedirs(LATEST, exist_ok=True)

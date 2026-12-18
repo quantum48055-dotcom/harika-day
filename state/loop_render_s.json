@@ -1,1 +1,1 @@
-{"loop": 33, "check_render_s": 0.0, "runs": [], "note": "loop 33 rendered no Blender frames: the music bed is numpy synthesis (audio/synth.py) and the animatic re-uses the loop 32 renders and holds"}
+{"loop": 34, "check_render_s": 0.0, "runs": [], "note": "loop 34 rendered no Blender frames: loudness levels and swaras are numpy synthesis (audio/synth.py, audio/swaras.py); the animatic re-uses the loop 32 renders and holds"}

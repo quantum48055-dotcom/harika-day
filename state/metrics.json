@@ -1,5 +1,5 @@
 {
-  "loop": 33,
+  "loop": 34,
   "gates": {
     "G1": {
       "pass": true,
@@ -106,14 +106,17 @@
       ]
     },
     "sound": {
-      "points": 3.5,
+      "points": 5.0,
       "notes": [
         "music cues 14, unmapped none, bed 300.0s",
-        "animatic -14.1 LUFS, true peak -3.4 dBTP",
-        "tanpura Sa/Pa over median: pass {'s01': {'sa': 51.2, 'pa': 45.9}, 's20': {'sa': 51.8, 'pa': 46.0}, 's21': {'sa': 51.0, 'pa': 46.1}, 's22': {'sa': 49.6, 'pa': 43.6}, 's23': {'sa': 47.8, 'pa': 45.3}, 's24': {'sa': 49.3, 'pa': 42.0}, 's31': {'sa': 50.5, 'pa': 40.6}, 's32': {'sa': 49.4, 'pa': 45.7}}",
-        "tala clicks on 41/41 beats, worst offset 0.27 f, 37 onsets off the grid",
-        "music dips 6.0 dB under narration (18 windows)",
-        "pending: narration voice (35), swaras (34), SFX (36), lip sync (37)"
+        "animatic -14.1 LUFS, true peak -2.5 dBTP",
+        "tanpura Sa/Pa over median: pass {'s01': {'sa': 51.1, 'pa': 45.9}, 's20': {'sa': 51.9, 'pa': 46.1}, 's21': {'sa': 34.3, 'pa': 30.0}, 's22': {'sa': 33.7, 'pa': 28.0}, 's23': {'sa': 44.5, 'pa': 43.0}, 's24': {'sa': 49.5, 'pa': 42.2}, 's31': {'sa': 50.6, 'pa': 40.6}, 's32': {'sa': 48.2, 'pa': 45.1}}",
+        "tala clicks on 41/41 beats, worst offset 0.28 f, 14 onsets off the grid",
+        "music dips 7.0 dB under narration (18 windows)",
+        "balance (LUFS): {'lullaby_soft': True, 'drone_under': True, 'finale_loudest': True, 'dawn_soft': True}, loudest music shot s26 -11.4",
+        "finale limited > 3 dB 11.6 % of the time",
+        "swaras 48 notes {'sarali_varisai_1': 16, 'sarali_varisai_2': 16, 'sarali_varisai_3': 16}: pitch worst 0.3 cents (median 0.2), onsets worst 0.56 f in the mix (48 found), 0.55 f on the stem: pass",
+        "pending: narration voice (35), SFX (36), lip sync (37)"
       ]
     },
     "code_health": {
@@ -121,56 +124,121 @@
       "notes": []
     }
   },
-  "score": 38.5,
+  "score": 40.0,
   "metrics": {
     "film_s": 300.0,
     "foot_slide_cm": 0.1,
-    "beat_offset_f": 0.27,
+    "beat_offset_f": 0.28,
     "bike_sync_err_deg": 0.0,
     "lufs": -14.1,
     "sound": {
       "lufs": -14.1,
-      "true_peak_db": -3.4,
+      "true_peak_db": -2.5,
       "drone_db_over_median": {
         "s01": {
-          "sa": 51.2,
+          "sa": 51.1,
           "pa": 45.9
         },
         "s20": {
-          "sa": 51.8,
-          "pa": 46.0
-        },
-        "s21": {
-          "sa": 51.0,
+          "sa": 51.9,
           "pa": 46.1
         },
+        "s21": {
+          "sa": 34.3,
+          "pa": 30.0
+        },
         "s22": {
-          "sa": 49.6,
-          "pa": 43.6
+          "sa": 33.7,
+          "pa": 28.0
         },
         "s23": {
-          "sa": 47.8,
-          "pa": 45.3
+          "sa": 44.5,
+          "pa": 43.0
         },
         "s24": {
-          "sa": 49.3,
-          "pa": 42.0
+          "sa": 49.5,
+          "pa": 42.2
         },
         "s31": {
-          "sa": 50.5,
+          "sa": 50.6,
           "pa": 40.6
         },
         "s32": {
-          "sa": 49.4,
-          "pa": 45.7
+          "sa": 48.2,
+          "pa": 45.1
         }
       },
-      "beat_offset_f": 0.27,
+      "beat_offset_f": 0.28,
       "tala_beats_hit": 41,
       "tala_beats": 41,
-      "tala_off_grid_onsets": 37,
-      "duck_db": 6.0,
-      "duck_windows_measured": 18
+      "tala_off_grid_onsets": 14,
+      "duck_db": 7.0,
+      "duck_windows_measured": 18,
+      "shot_lufs": {
+        "s01": -22.1,
+        "s03": -15.4,
+        "s04": -16.8,
+        "s06": -14.4,
+        "s11": -15.4,
+        "s12": -14.6,
+        "s13": -12.8,
+        "s14": -15.0,
+        "s15": -15.5,
+        "s16": -14.7,
+        "s17": -13.7,
+        "s18": -13.7,
+        "s19": -14.0,
+        "s20": -19.8,
+        "s21": -12.7,
+        "s22": -12.6,
+        "s23": -15.0,
+        "s24": -19.5,
+        "s25": -17.9,
+        "s26": -11.4,
+        "s27": -11.4,
+        "s28": -12.9,
+        "s29": -13.6,
+        "s30": -13.2,
+        "s31": -20.5,
+        "s32": -22.2,
+        "s33": -19.4
+      },
+      "balance": {
+        "lullaby_soft": true,
+        "drone_under": true,
+        "finale_loudest": true,
+        "dawn_soft": true
+      },
+      "limited_over_3db_pct": {
+        "tanpura_dawn_drone": 0.0,
+        "morning_theme": 0.7,
+        "ride_theme": 0.0,
+        "art_theme_pizzicato": 0.0,
+        "art_theme_end": 1.4,
+        "adi_tala_click": 5.0,
+        "dance_resolve": 0.7,
+        "tanpura_drone": 0.0,
+        "tanpura_drone_fade": 0.0,
+        "finale_song_intro": 0.0,
+        "finale_song": 11.6,
+        "finale_song_end": 4.7,
+        "lullaby_tanpura": 0.0,
+        "end_card_sting": 0.0
+      },
+      "swaras": {
+        "notes": 48,
+        "by_cue": {
+          "sarali_varisai_1": 16,
+          "sarali_varisai_2": 16,
+          "sarali_varisai_3": 16
+        },
+        "pitch_worst_cents": 0.3,
+        "pitch_median_cents": 0.2,
+        "pitch_measured": 48,
+        "onset_worst_f_stem": 0.55,
+        "onset_worst_f_mix": 0.56,
+        "onsets_found_mix": 48
+      }
     },
     "preview_render_s": 0.0,
     "floor_contact": {

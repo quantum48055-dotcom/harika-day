@@ -230,13 +230,25 @@ synthesis from the film seed (no samples): one free-running tanpura (Pa, Sa, Sa,
 per cue, original phrases walking the scale on the beat grid (A A' B A' per 8-beat cycle, phrase ends on Sa or Pa),
 light percussion (Adi tala click: clap / finger / wave per beat, soft mridangam-like pattern, ride shaker).
 Consecutive shots with the same cue are one region, so a theme never restarts at a cut; each region is balanced to
-its `level_db`; a look-ahead limiter keeps peaks 10 dB over the music's RMS; the music dips by `duck.db` in every
+its `lufs` (loop 34: K-weighted gated loudness, `audio/loudness.py`, with an optional `ramp_db` tilt, so the lullaby
+softens and the bare drone sits under the finale); a look-ahead limiter keeps peaks `limit_over_rms_db` (12.5) over the
+music's RMS and reports per region how long it holds more than 3 dB; the music dips by `duck.db` in every
 narration window. `mix.py` measures with ffmpeg ebur128 and applies one linear gain to -14 LUFS (true peak capped
 at -1.5 dBTP). `motion/beat_grid.py` is the one grid (72 bpm = 20 frames per beat at 24 fps, Adi tala 8 beats with
 the hand action per beat) that dance, tala hands and swaras will read. Output: `audio/out/` (wav, not committed),
 `state/previews/latest/audio_build.json` (regions, click times, duck windows, sha256, mix loudness). Eval
 `score_sound` decodes the animatic: LUFS + true peak, Sa/Pa over the spectrum in tanpura shots, tala clicks vs the
-grid (beat_offset_f), music dip under narration.
+grid (beat_offset_f), music dip under narration, per-shot LUFS balance, and the swaras.
+
+## Swaras (P5, loop 34)
+`audio/swaras.py` sings sarali varisai 1–3 (Mayamalavagowla, second speed = 2 swaras per beat, one Adi tala cycle per
+line) in s21–s23 from cues.json `swaras`: the first line starts on the first downbeat in s21 (t 180.0) and the next
+follow straight on to t 200.0 (48 notes). No TTS here, so the voice is the spec's formant-synth fallback: harmonics of
+f0 shaped by child vowel formants ("a", "i"), hiss / nasal hum / a short burst before the vowel, so the vowel onset
+lands on the grid slot; Sa = 146.83 × 2 = 293.66 Hz, equal-tempered. The drone dips by `duck.sing_db` under the
+singing. Stem `audio/out/swaras.wav`; note events (t, frame, syllable, Hz, tala hand action) in audio_build.json
+`swaras.notes` for lip sync (loop 37). Eval: YIN pitch per note on the stem (±10 cents), vowel onsets on the animatic
+(±1 frame).
 
 ## Story bible
 
@@ -255,7 +267,7 @@ source of truth; edit them, then run `python3 story/make_script.py` to regenerat
 | sets/ | geo.py (mesh helpers), street.py + street.json (blockout, L3); bedroom.py + bedroom.json + render_set.py (L16); street crossing + school_exterior.py (L18); classroom.py (L19); dance_hall.py (L20–23); music_room.py (L22–23); garden.py (L23); props | L3, P2 (12–22) |
 | shots/ | build_shot.py, cameras.py, layout.json | L3, P3 |
 | render/ | probe_eevee.py, toon.py (ramp materials, sky, lights, Line Art), preview.py, contact_sheet.py | L1, L3 |
-| audio/ | cues.json + synth.py (music bed), mix.py (-14 LUFS) from L33; swaras.py, sfx.py, tts_temp.py next | P5 (33–39) |
+| audio/ | cues.json + synth.py (music bed), mix.py (-14 LUFS) from L33; loudness.py (LUFS levels) + swaras.py (sung sarali varisai) L34; tts_temp.py, sfx.py next | P5 (33–39) |
 | edit/ | animatic.py, assemble.py, subtitles.py | L3, P5 |
 | colab/ | render_l4.ipynb | stub L1, real P6 (40) |
 | eval/ | run_eval.py | L1, grows each phase |

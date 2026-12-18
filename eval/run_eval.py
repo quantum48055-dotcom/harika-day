@@ -804,9 +804,105 @@ def duck_depth(x, sr, build):
     return (round(float(np.median(diffs)), 1) if diffs else None), len(diffs)
 
 
+def read_wav_mono(path):
+    """16-bit wav -> (mono float, sr)."""
+    import wave
+    import numpy as np
+    with wave.open(path) as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768
+    return x.reshape(-1, ch).mean(axis=1), sr
+
+
+def yin_f0(seg, sr, fmin=150.0, fmax=800.0):
+    """Fundamental of a short voiced segment (YIN difference function, 0.15 threshold, parabolic refine)."""
+    import numpy as np
+    lo, hi = int(sr / fmax), int(sr / fmin)
+    n = len(seg) - hi
+    if n <= hi:
+        return None
+    d = np.array([np.sum((seg[:n] - seg[k:k + n]) ** 2) for k in range(hi + 1)])
+    cm = d[1:] * np.arange(1, hi + 1) / np.maximum(np.cumsum(d[1:]), 1e-12)
+    cm = np.concatenate([[1.0], cm])
+    cand = np.nonzero(cm[lo:hi] < 0.15)[0]
+    k = lo + (cand[0] if len(cand) else int(np.argmin(cm[lo:hi])))
+    while k + 1 < hi and cm[k + 1] < cm[k]:
+        k += 1
+    if 1 <= k < hi:
+        a, b, c = cm[k - 1], cm[k], cm[k + 1]
+        den = a - 2 * b + c
+        k = k + (0.5 * (a - c) / den if den else 0)
+    return sr / k
+
+
+def vowel_onsets(x, sr, notes, fps):
+    """Signed frame offset of each sung vowel onset from its grid slot: voiced band (250-1500 Hz) envelope, onset =
+    first rise past half-way from the dip before the slot to the note's peak, searched within +-3 frames."""
+    import numpy as np
+    from scipy.signal import butter, sosfilt
+    env = np.abs(sosfilt(butter(4, [250, 1500], "bandpass", fs=sr, output="sos"), x))
+    k = int(0.008 * sr)
+    env = np.convolve(env, np.ones(k) / k, "same")
+    win = 3.0 / fps
+    out = []
+    for ev in notes:
+        a, t, b = int((ev["t"] - win) * sr), int(ev["t"] * sr), int((ev["t"] + win) * sr)
+        dip_i = a + int(np.argmin(env[a:t + 1]))
+        peak = float(env[t:t + int(0.2 * sr)].max())
+        thr = env[dip_i] + 0.5 * (peak - env[dip_i])
+        up = np.nonzero(env[dip_i:b] >= thr)[0]
+        out.append(None if not len(up) else round((dip_i + up[0] - t) / sr * fps, 2))
+    return out
+
+
+def swara_check(build, x_anim, sr_anim):
+    """Sung swaras (loop 34): pitch of each note on the voice stem (YIN over the note's middle) against its raga
+    pitch, and vowel onsets against the grid on both the stem and the animatic mix."""
+    import numpy as np
+    sw = build.get("swaras") or {}
+    notes = sw.get("notes") or []
+    if not notes or not sw.get("file") or not os.path.exists(rel(sw["file"])):
+        return None
+    fps = int(build["grid"].get("fps", 24))
+    stem, sr = read_wav_mono(rel(sw["file"]))
+    cents = []
+    for ev in notes:
+        a = int((ev["t"] + 0.3 * ev["dur"]) * sr)
+        b = int((ev["t"] + 0.8 * ev["dur"]) * sr)
+        f = yin_f0(stem[a:b], sr)
+        cents.append(None if not f else round(1200 * float(np.log2(f / ev["hz"])), 1))
+    on_stem = vowel_onsets(stem, sr, notes, fps)
+    on_mix = vowel_onsets(x_anim, sr_anim, notes, fps) if x_anim is not None else []
+    good = [c for c in cents if c is not None]
+    mix_ok = [o for o in on_mix if o is not None]
+    return {"notes": len(notes), "by_cue": {c: sum(1 for e in notes if e["cue"] == c) for c in
+                                             sorted({e["cue"] for e in notes})},
+            "pitch_worst_cents": max((abs(c) for c in good), default=None),
+            "pitch_median_cents": round(float(np.median(np.abs(good))), 1) if good else None,
+            "pitch_measured": len(good),
+            "onset_worst_f_stem": max((abs(o) for o in on_stem if o is not None), default=None),
+            "onset_worst_f_mix": max((abs(o) for o in mix_ok), default=None),
+            "onsets_found_mix": len(mix_ok), "cents": cents, "onsets_mix_f": on_mix}
+
+
+def shot_lufs():
+    """Loudness (LUFS) of each music shot in the mixed bed, K-weighted + gated (audio/loudness.py)."""
+    from audio import loudness
+    path = rel("audio/out/music_bed.wav")
+    if not os.path.exists(path):
+        return {}
+    import wave
+    import numpy as np
+    with wave.open(path) as w:
+        sr = w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").reshape(-1, 2) / 32768
+    return {s["id"]: round(loudness.lufs(x[int(s["start"] * sr): int((s["start"] + s["dur"]) * sr)], sr), 1)
+            for s in story_io.shots() if any(a.startswith("music:") for a in s["audio"])}
+
+
 def score_sound():
-    """Loop 33: music bed checks on the animatic soundtrack. Auto points are a floor (max 4 while narration,
-    swaras and SFX are pending); the Evaluator scores what it hears."""
+    """Loop 33: music bed checks on the animatic soundtrack; loop 34 adds the loudness balance and the sung swaras.
+    Auto points are a floor (max 5.5 while narration and SFX are pending); the Evaluator scores what it hears."""
     pts, notes, metrics = 0.0, [], {}
     bpath = "state/previews/latest/audio_build.json"
     if not os.path.exists(rel(bpath)) or not os.path.exists(rel("audio/cues.json")):
@@ -840,7 +936,35 @@ def score_sound():
     metrics.update({"duck_db": depth, "duck_windows_measured": n})
     pts += 0.5 if depth is not None and depth >= 4 else 0
     notes.append(f"music dips {depth} dB under narration ({n} windows)")
-    notes.append("pending: narration voice (35), swaras (34), SFX (36), lip sync (37)")
+    lv = shot_lufs()                                   # loop 34: designed balance holds in perceived loudness
+    metrics["shot_lufs"] = lv
+    if lv:
+        music_ids = [k for k, v in lv.items() if v > -60]
+        loudest = max(music_ids, key=lambda k: lv[k])
+        bal = {"lullaby_soft": lv.get("s32", 0) <= lv.get("s31", 0) <= -20,
+               "drone_under": lv.get("s20", 0) <= -19,
+               "finale_loudest": lv.get("s27", -99) >= max(v for k, v in lv.items() if k not in ("s21", "s22")) - 0.05,
+               "dawn_soft": lv.get("s01", 0) < lv.get("s03", 0)}
+        metrics["balance"] = bal
+        pts += 0.5 if all(bal.values()) else 0
+        notes.append(f"balance (LUFS): {bal}, loudest music shot {loudest} {lv[loudest]}")
+    lim = {r["cue"]: r.get("limited_over_3db_pct") for r in build["regions"]}
+    metrics["limited_over_3db_pct"] = lim
+    if lim.get("finale_song") is not None:
+        notes.append(f"finale limited > 3 dB {lim['finale_song']} % of the time")
+    sw = swara_check(build, x, 16000)
+    metrics["swaras"] = {k: v for k, v in (sw or {}).items() if k not in ("cents", "onsets_mix_f")}
+    if sw:
+        ok = (sw["notes"] >= 48 and sw["pitch_measured"] == sw["notes"] and sw["pitch_worst_cents"] <= 10
+              and sw["onsets_found_mix"] == sw["notes"] and sw["onset_worst_f_mix"] <= 1.0)
+        pts += 1.0 if ok else 0
+        notes.append(f"swaras {sw['notes']} notes {sw['by_cue']}: pitch worst {sw['pitch_worst_cents']} cents "
+                     f"(median {sw['pitch_median_cents']}), onsets worst {sw['onset_worst_f_mix']} f in the mix "
+                     f"({sw['onsets_found_mix']} found), {sw['onset_worst_f_stem']} f on the stem: "
+                     f"{'pass' if ok else 'FAIL'}")
+    else:
+        notes.append("swaras: none")
+    notes.append("pending: narration voice (35), SFX (36), lip sync (37)")
     return round(pts, 1), notes, metrics
 
 
