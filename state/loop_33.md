@@ -45,6 +45,6 @@ Top penalties: region levels by RMS not LUFS (lullaby rises s31 −22.3 → s32 
 (−1.0); limiter squashes the finale (>3 dB on 47 % of t 224–268) (−0.5); dance cuts 4–8 frames off the tala (−0.5).
 
 ## Decide
-Gates pass, 81 >= 73, acceptance passes and 81 > last_kept 78 -> **KEEP**, new best.
+Gates pass, 81 >= 73, acceptance passes and 81 > last_kept 78 -> **KEEP**, new best. Commit d2720db27315c6e0cb4c798e2ff7dbce404a3dbe (main).
 Next loop (34): levels by LUFS (drone ~−20 LUFS, dipped under sing: windows; lullaby quietest), limiter +4 dB room,
 then swaras (sarali varisai) on the grid, onsets within ±1 frame, pitch within ±10 cents of Sa.

@@ -1,21 +1,18 @@
 {
   "film": "Harika's Day",
-  "loop": 33,
+  "loop": 34,
   "loop_budget": 50,
   "phase": "P5",
-  "lock": {
-    "loop": 33,
-    "set_at": "2026-12-18T05:55:18Z"
-  },
+  "lock": null,
   "last_kept": {
-    "loop": 32,
-    "score": 78,
-    "commit": "46fc29eee16c6ed810d1175488c5566be74cc2b7"
+    "loop": 33,
+    "score": 81,
+    "commit": "d2720db27315c6e0cb4c798e2ff7dbce404a3dbe"
   },
   "best": {
-    "loop": 32,
-    "score": 78,
-    "commit": "46fc29eee16c6ed810d1175488c5566be74cc2b7"
+    "loop": 33,
+    "score": 81,
+    "commit": "d2720db27315c6e0cb4c798e2ff7dbce404a3dbe"
   },
   "kept_commits": [
     {
@@ -137,6 +134,11 @@
       "loop": 32,
       "score": 78,
       "commit": "46fc29eee16c6ed810d1175488c5566be74cc2b7"
+    },
+    {
+      "loop": 33,
+      "score": 81,
+      "commit": "d2720db27315c6e0cb4c798e2ff7dbce404a3dbe"
     }
   ],
   "needs_you_loops": [
@@ -145,6 +147,6 @@
     40,
     50
   ],
-  "next_hint": "Loop 33 (P5 sound, first loop): audio/synth.py score + tanpura drone (original, seeded) on the Adi tala grid, mixed under the animatic so Sound moves off 1/10; keep it to the drone + light percussion this loop (swaras are loop 34). Holds leftovers for P7: quilt feet poke-through s01/s32, Coco on the s32 footboard, Luna over her head in s04, curl poses for pets, backpack in s04, s21 singing mouth. Loop 30's s05 patch (state/patches/loop30_rejected.diff) still waits for P7.",
+  "next_hint": "Loop 34 (P5 swaras): first set region levels by K-weighted LUFS, not RMS (drone ~-20 LUFS and dipped under sing: windows, lullaby quietest and fading out), give the limiter ~4 dB more room (finale is squashed), then audio/swaras.py: sarali varisai on the beat grid in s21-s23 (onsets within +-1 frame, pitch within +-10 cents of Sa 146.83 Hz x2), formant-synth fallback if no TTS. Dance cuts at t 133/142/149/159 sit 4-8 f off the tala: consider snapping cuts to beats in P7. Holds leftovers for P7 as before; loop 30 s05 patch still waits.",
   "look_approved": "user kept the loop-3 warm toon look (2026-12-13)"
 }
